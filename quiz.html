@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+﻿<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,16 +17,16 @@
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
     :root {
-      --color-deep-navy: #1A2332;
-      --color-teal: #2D8B8B;
-      --color-teal-hover: #236E6E;
-      --color-seafoam: #A8DADC;
-      --color-seafoam-light: #E8F4F4;
-      --color-cream: #F1FAEE;
-      --color-bg-base: #F4F8F6;
-      --color-card: #FFFFFF;
-      --color-text-main: #1A2332;
-      --color-text-muted: #4A5B6E;
+      --color-deep-navy: #F2F0EC;
+      --color-teal: #D9B08C;
+      --color-teal-hover: #F3D5B5;
+      --color-seafoam: #D9B08C;
+      --color-seafoam-light: #1E2836;
+      --color-cream: #F2F0EC;
+      --color-bg-base: #11161D;
+      --color-card: #18202B;
+      --color-text-main: #F2F0EC;
+      --color-text-muted: #9BA6B5;
     }
 
     body {
@@ -36,21 +36,21 @@
     }
 
     .ocean-card {
-      background: #FFFFFF;
+      background: rgba(24, 32, 43, 0.88); backdrop-filter: blur(12px);
       border: 1px solid rgba(45, 139, 139, 0.18);
       border-radius: 1.25rem;
       box-shadow: 0 4px 20px -4px rgba(26, 35, 50, 0.05);
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .ocean-card:hover {
-      border-color: rgba(45, 139, 139, 0.35);
+      border-color: rgba(217, 176, 140, 0.42);
       box-shadow: 0 12px 30px -8px rgba(26, 35, 50, 0.1);
     }
 
     .badge-seafoam {
       background-color: var(--color-seafoam-light);
       color: var(--color-deep-navy);
-      border: 1px solid rgba(45, 139, 139, 0.25);
+      border: 1px solid rgba(217, 176, 140, 0.25);
     }
 
     .badge-teal {
@@ -67,45 +67,48 @@
       background-color: var(--color-teal-hover);
       transform: translateY(-1px);
     }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-bottom: 4px; }
+    pre { max-width: 100%; }
   </style>
 </head>
-<body class="min-h-screen relative overflow-x-hidden selection:bg-[#A8DADC]/40 selection:text-[#1A2332]">
+<body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#F2F0EC]">
 
-  <div class="fixed top-0 left-0 right-0 h-1 bg-[#2D8B8B] z-50"></div>
+  <div class="fixed top-0 left-0 right-0 h-1 bg-[#D9B08C] z-50"></div>
 
   <!-- DECORATIVE CORNER GRADIENTS & FOAM SPRAY -->
-  <div class="absolute top-0 right-0 w-[420px] md:w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
-    <div class="absolute -top-24 -right-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2D8B8B]/30 via-[#A8DADC]/35 to-transparent blur-3xl"></div>
-    <svg class="absolute top-0 right-0 w-full h-full text-[#2D8B8B] opacity-45" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="absolute top-0 right-0 w-full max-w-[420px] md:max-w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
+    <div class="absolute -top-24 -right-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#D9B08C]/15 via-[#6B676D]/15 to-transparent blur-3xl"></div>
+    <svg class="absolute top-0 right-0 w-full h-full text-[#D9B08C] opacity-45" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="quizWaveGradTop" x1="600" y1="0" x2="200" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#1A2332" stop-opacity="0.75" />
-          <stop offset="35%" stop-color="#2D8B8B" stop-opacity="0.65" />
-          <stop offset="70%" stop-color="#A8DADC" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#F4F8F6" stop-opacity="0" />
+          <stop offset="0%" stop-color="#0D1218" stop-opacity="0.75" />
+          <stop offset="35%" stop-color="#D9B08C" stop-opacity="0.65" />
+          <stop offset="70%" stop-color="#F3D5B5" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#11161D" stop-opacity="0" />
         </linearGradient>
       </defs>
       <path d="M600 0H280C340 90 410 140 460 210C510 280 530 380 600 440V0Z" fill="url(#quizWaveGradTop)" />
-      <g fill="#2D8B8B" fill-opacity="0.65">
+      <g fill="#D9B08C" fill-opacity="0.65">
         <circle cx="490" cy="80" r="3.5" /><circle cx="460" cy="110" r="2" /><circle cx="530" cy="120" r="4" />
         <circle cx="440" cy="140" r="2.5" /><circle cx="475" cy="170" r="3" /><circle cx="510" cy="190" r="4.5" />
       </g>
     </svg>
   </div>
 
-  <div class="absolute bottom-0 left-0 w-[420px] md:w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
-    <div class="absolute -bottom-24 -left-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-[#2D8B8B]/30 via-[#A8DADC]/35 to-transparent blur-3xl"></div>
-    <svg class="absolute bottom-0 left-0 w-full h-full text-[#2D8B8B] opacity-45 transform rotate-180" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="absolute bottom-0 left-0 w-full max-w-[420px] md:max-w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
+    <div class="absolute -bottom-24 -left-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-[#D9B08C]/15 via-[#6B676D]/15 to-transparent blur-3xl"></div>
+    <svg class="absolute bottom-0 left-0 w-full h-full text-[#D9B08C] opacity-45 transform rotate-180" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="quizWaveGradBottom" x1="600" y1="0" x2="200" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#1A2332" stop-opacity="0.75" />
-          <stop offset="35%" stop-color="#2D8B8B" stop-opacity="0.65" />
-          <stop offset="70%" stop-color="#A8DADC" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#F4F8F6" stop-opacity="0" />
+          <stop offset="0%" stop-color="#0D1218" stop-opacity="0.75" />
+          <stop offset="35%" stop-color="#D9B08C" stop-opacity="0.65" />
+          <stop offset="70%" stop-color="#F3D5B5" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#11161D" stop-opacity="0" />
         </linearGradient>
       </defs>
       <path d="M600 0H280C340 90 410 140 460 210C510 280 530 380 600 440V0Z" fill="url(#quizWaveGradBottom)" />
-      <g fill="#2D8B8B" fill-opacity="0.65">
+      <g fill="#D9B08C" fill-opacity="0.65">
         <circle cx="490" cy="80" r="3.5" /><circle cx="460" cy="110" r="2" /><circle cx="530" cy="120" r="4" />
         <circle cx="440" cy="140" r="2.5" /><circle cx="475" cy="170" r="3" /><circle cx="510" cy="190" r="4.5" />
       </g>
@@ -113,29 +116,29 @@
   </div>
 
   <!-- HEADER -->
-  <header class="border-b border-[#2D8B8B]/15 bg-white/95 backdrop-blur-md sticky top-0 z-40 shadow-xs">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/85 backdrop-blur-md sticky top-0 z-40 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
       <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-[#2D8B8B] flex items-center justify-center font-bold text-white shadow-md shadow-[#2D8B8B]/20 text-lg group-hover:scale-105 transition-transform">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] shadow-md shadow-[#D9B08C]/20 text-lg group-hover:scale-105 transition-transform">
           ?
         </div>
         <div>
-          <span class="text-xl font-bold tracking-tight text-[#1A2332] group-hover:text-[#2D8B8B] transition-colors">Portal<span class="text-[#2D8B8B]">Algoritmos</span></span>
-          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#4A5B6E]">Simulador de Parcial</span>
+          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
+          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5]">Simulador de Parcial</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-[#4A5B6E]">
-        <a href="index.html" class="hover:text-[#2D8B8B] transition-colors">← Volver al Hub</a>
-        <a href="teorema-maestro.html" class="hover:text-[#2D8B8B] transition-colors">Teorema Maestro</a>
-        <a href="invariantes.html" class="hover:text-[#2D8B8B] transition-colors">Invariantes</a>
-        <a href="recurrencias-arbol-sustitucion.html" class="hover:text-[#2D8B8B] transition-colors">Árbol & Sustitución</a>
-        <a href="algoritmos-ordenamiento.html" class="hover:text-[#2D8B8B] transition-colors">Ordenamientos</a>
-        <a href="vpl-python.html" class="hover:text-[#2D8B8B] transition-colors">VPL Python</a>
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-[#9BA6B5]">
+        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Volver al Hub</a>
+        <a href="teorema-maestro.html" class="hover:text-[#D9B08C] transition-colors">Teorema Maestro</a>
+        <a href="invariantes.html" class="hover:text-[#D9B08C] transition-colors">Invariantes</a>
+        <a href="recurrencias-arbol-sustitucion.html" class="hover:text-[#D9B08C] transition-colors">Árbol & Sustitución</a>
+        <a href="algoritmos-ordenamiento.html" class="hover:text-[#D9B08C] transition-colors">Ordenamientos</a>
+        <a href="vpl-python.html" class="hover:text-[#D9B08C] transition-colors">VPL Python</a>
       </nav>
 
-      <button onclick="resetQuiz()" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#E8F4F4] hover:bg-[#D5EBEB] text-[#1A2332] transition border border-[#2D8B8B]/20 flex items-center gap-1.5 cursor-pointer">
-        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#2D8B8B]"></i> Reiniciar Test
+      <button onclick="resetQuiz()" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#D9B08C]/12 hover:bg-[#D5EBEB] text-[#F2F0EC] transition border border-[#D9B08C]/20 flex items-center gap-1.5 cursor-pointer">
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#D9B08C]"></i> Reiniciar Test
       </button>
     </div>
   </header>
@@ -147,10 +150,10 @@
       <span class="px-3.5 py-1 rounded-full badge-seafoam text-xs font-mono font-bold mb-4 inline-block">
         Autoevaluación Teórica & Práctica
       </span>
-      <h1 class="text-3xl md:text-5xl font-extrabold text-[#1A2332] mb-3 tracking-tight">
+      <h1 class="text-3xl md:text-5xl font-extrabold text-[#F2F0EC] mb-3 tracking-tight">
         Simulador de Examen (Parcial 2)
       </h1>
-      <p class="text-[#4A5B6E] text-sm leading-relaxed max-w-xl mx-auto">
+      <p class="text-[#9BA6B5] text-sm leading-relaxed max-w-xl mx-auto">
         Preguntas rigurosas diseñadas con el mismo estilo conceptual y trampas típicas del profesor de la Universidad Nacional de Colombia. Con justificación matemática inmediata.
       </p>
     </div>
@@ -159,17 +162,17 @@
     <div class="ocean-card p-8 md:p-10 mb-16">
       <div id="quizContainer">
         <!-- Header Info -->
-        <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#2D8B8B]/15">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#D9B08C]/15">
           <span id="quizBadge" class="px-3 py-1 rounded-full badge-seafoam text-xs font-mono font-bold">
             Pregunta 1 de 8
           </span>
-          <span id="quizScore" class="text-xs font-mono text-[#1A2332] font-bold bg-[#E8F4F4] px-3 py-1 rounded-full border border-[#2D8B8B]/20">
+          <span id="quizScore" class="text-xs font-mono text-[#F2F0EC] font-bold bg-[#D9B08C]/12 px-3 py-1 rounded-full border border-[#D9B08C]/20">
             Puntaje: 0 / 8
           </span>
         </div>
 
         <!-- Question Title -->
-        <h2 id="quizQuestion" class="text-lg md:text-xl font-bold text-[#1A2332] mb-6 leading-relaxed">
+        <h2 id="quizQuestion" class="text-lg md:text-xl font-bold text-[#F2F0EC] mb-6 leading-relaxed">
           <!-- Populated by JS -->
         </h2>
 
@@ -184,8 +187,8 @@
         </div>
 
         <!-- Footer Button -->
-        <div class="flex justify-between items-center pt-4 border-t border-[#2D8B8B]/15">
-          <span class="text-xs text-[#4A5B6E] font-mono">Selecciona una respuesta para validar</span>
+        <div class="flex justify-between items-center pt-4 border-t border-[#D9B08C]/15">
+          <span class="text-xs text-[#9BA6B5] font-mono">Selecciona una respuesta para validar</span>
           <button onclick="nextQuizQuestion()" id="btnNextQuiz" class="hidden px-6 py-2.5 rounded-xl text-xs font-bold btn-teal shadow-md cursor-pointer">
             Siguiente Pregunta →
           </button>
@@ -195,14 +198,14 @@
 
   </main>
 
-  <footer class="border-t border-[#2D8B8B]/15 bg-white/75 backdrop-blur-md py-10 text-center text-xs text-[#4A5B6E] relative z-10">
+  <footer class="border-t border-[#D9B08C]/15 bg-[#0D1218]/90 backdrop-blur-md py-10 text-center text-xs text-[#9BA6B5] relative z-10">
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2">
-        <span class="font-bold text-[#1A2332]">Portal de Algoritmos UNAL</span>
+        <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
       </div>
       <div class="flex items-center gap-4 text-xs">
-        <a href="index.html" class="text-[#2D8B8B] font-semibold hover:underline">← Hub Principal</a>
-        <span class="text-[#4A5B6E] font-medium">• Portal de aprendizaje UNAL</span>
+        <a href="index.html" class="text-[#D9B08C] font-semibold hover:underline">← Hub Principal</a>
+        <span class="text-[#9BA6B5] font-medium">• Portal de aprendizaje UNAL</span>
       </div>
     </div>
   </footer>
@@ -317,8 +320,8 @@
 
       q.options.forEach((opt, idx) => {
         const btn = document.createElement('button');
-        btn.className = "w-full text-left p-4 rounded-xl bg-white hover:bg-[#E8F4F4] border border-[#2D8B8B]/20 text-xs font-medium text-[#1A2332] transition flex items-center justify-between shadow-xs cursor-pointer";
-        btn.innerHTML = `<span><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</span> <i data-lucide="chevron-right" class="w-4 h-4 text-[#2D8B8B]"></i>`;
+        btn.className = "w-full text-left p-4 rounded-xl bg-[#18202B] hover:bg-[#D9B08C]/20 border border-[#D9B08C]/20 text-xs font-medium text-[#F2F0EC] transition flex items-center justify-between shadow-xs cursor-pointer";
+        btn.innerHTML = `<span><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</span> <i data-lucide="chevron-right" class="w-4 h-4 text-[#D9B08C]"></i>`;
         btn.onclick = () => selectQuizAnswer(idx);
         optContainer.appendChild(btn);
       });
@@ -332,9 +335,9 @@
 
       for (let i = 0; i < optButtons.length; i++) {
         optButtons[i].disabled = true;
-        optButtons[i].classList.remove('cursor-pointer', 'hover:bg-[#E8F4F4]');
+        optButtons[i].classList.remove('cursor-pointer', 'hover:bg-[#D9B08C]/20');
         if (i === q.answer) {
-          optButtons[i].className = "w-full text-left p-4 rounded-xl bg-[#E8F8F5] border-2 border-[#2D8B8B] text-[#145A5A] text-xs font-bold transition flex items-center justify-between";
+          optButtons[i].className = "w-full text-left p-4 rounded-xl bg-[#E8F8F5] border-2 border-[#D9B08C] text-[#145A5A] text-xs font-bold transition flex items-center justify-between";
         } else if (i === selectedIdx) {
           optButtons[i].className = "w-full text-left p-4 rounded-xl bg-[#FDF2F2] border-2 border-[#E05D5D] text-[#8A1F1F] text-xs font-bold transition flex items-center justify-between";
         }
@@ -342,7 +345,7 @@
 
       if (selectedIdx === q.answer) {
         quizScore++;
-        feedback.className = "p-4 rounded-xl text-xs mb-6 bg-[#E8F8F5] border border-[#2D8B8B]/40 text-[#145A5A]";
+        feedback.className = "p-4 rounded-xl text-xs mb-6 bg-[#E8F8F5] border border-[#D9B08C]/40 text-[#145A5A]";
         feedback.innerHTML = `<strong>¡Correcto! 🎉</strong> ${q.explanation}`;
       } else {
         feedback.className = "p-4 rounded-xl text-xs mb-6 bg-[#FDF2F2] border border-[#E05D5D]/40 text-[#8A1F1F]";
@@ -364,15 +367,15 @@
         if (percentage < 60) note = "Te recomendamos repasar los módulos temáticos del portal.";
         container.innerHTML = `
           <div class="text-center py-10">
-            <div class="w-16 h-16 rounded-full bg-[#E8F4F4] text-[#2D8B8B] mx-auto flex items-center justify-center text-3xl font-bold mb-4 shadow-sm">🏆</div>
-            <h3 class="text-2xl font-black text-[#1A2332] mb-2">¡Simulación de Parcial Finalizada!</h3>
-            <p class="text-[#4A5B6E] text-sm mb-4">Obtuviste <strong>${quizScore}</strong> de <strong>${quizData.length}</strong> respuestas correctas (${percentage}%).</p>
-            <p class="text-xs text-[#2D8B8B] font-mono font-bold mb-8">${note}</p>
+            <div class="w-16 h-16 rounded-full bg-[#D9B08C]/12 text-[#D9B08C] mx-auto flex items-center justify-center text-3xl font-bold mb-4 shadow-sm">🏆</div>
+            <h3 class="text-2xl font-black text-[#F2F0EC] mb-2">¡Simulación de Parcial Finalizada!</h3>
+            <p class="text-[#9BA6B5] text-sm mb-4">Obtuviste <strong>${quizScore}</strong> de <strong>${quizData.length}</strong> respuestas correctas (${percentage}%).</p>
+            <p class="text-xs text-[#D9B08C] font-mono font-bold mb-8">${note}</p>
             <div class="flex justify-center gap-4">
               <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-full text-xs font-bold btn-teal shadow-md cursor-pointer">
                 Repetir Simulador
               </button>
-              <a href="index.html" class="px-6 py-2.5 rounded-full text-xs font-bold bg-[#E8F4F4] hover:bg-[#D5EBEB] text-[#1A2332] transition border border-[#2D8B8B]/20">
+              <a href="index.html" class="px-6 py-2.5 rounded-full text-xs font-bold bg-[#D9B08C]/12 hover:bg-[#D5EBEB] text-[#F2F0EC] transition border border-[#D9B08C]/20">
                 Volver al Hub
               </a>
             </div>

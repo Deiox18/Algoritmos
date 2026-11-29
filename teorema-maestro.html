@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+﻿<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teorema Maestro & Calculadora | Ocean Depths Theme</title>
+  <title>Teorema Maestro & Calculadora | Portal Algoritmos UNAL</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -14,12 +14,12 @@
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
     
     :root {
-      --color-deep-navy: #1A2332;
-      --color-teal: #2D8B8B;
-      --color-teal-hover: #236E6E;
-      --color-seafoam: #A8DADC;
-      --color-cream: #F1FAEE;
-      --color-bg-base: #F4F8F6;
+      --color-deep-navy: #F2F0EC;
+      --color-teal: #D9B08C;
+      --color-teal-hover: #F3D5B5;
+      --color-seafoam: #D9B08C;
+      --color-cream: #F2F0EC;
+      --color-bg-base: #11161D;
     }
 
     body {
@@ -29,112 +29,116 @@
     }
 
     .ocean-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(45, 139, 139, 0.15);
+      background: rgba(24, 32, 43, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 176, 140, 0.16);
       border-radius: 1.25rem;
+      min-width: 0;
       box-shadow: 0 4px 20px -4px rgba(26, 35, 50, 0.05);
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .ocean-card:hover {
-      border-color: rgba(45, 139, 139, 0.35);
+      border-color: rgba(217, 176, 140, 0.42);
       box-shadow: 0 16px 32px -8px rgba(26, 35, 50, 0.08);
     }
 
     .badge-teal {
-      background-color: rgba(45, 139, 139, 0.12);
-      color: #2D8B8B;
-      border: 1px solid rgba(45, 139, 139, 0.2);
+      background-color: rgba(217, 176, 140, 0.12);
+      color: #D9B08C;
+      border: 1px solid rgba(217, 176, 140, 0.25);
     }
 
     .btn-teal {
-      background-color: #2D8B8B;
+      background-color: #D9B08C;
       color: #FFFFFF;
       transition: all 0.2s;
     }
     .btn-teal:hover {
-      background-color: #236E6E;
+      background-color: #F3D5B5;
     }
 
     input[type=range] {
-      accent-color: #2D8B8B;
+      accent-color: #D9B08C;
     }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-bottom: 4px; }
+    pre { max-width: 100%; }
   </style>
 </head>
-<body class="min-h-screen relative overflow-x-hidden selection:bg-[#A8DADC] selection:text-[#1A2332]">
+<body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#F2F0EC]">
 
-  <div class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#2D8B8B] via-[#A8DADC] to-[#2D8B8B] z-50"></div>
+  <div class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D9B08C]/40 via-[#F3D5B5]/70 to-[#D9B08C]/40 z-50"></div>
 
   <!-- DECORATIVE CORNER GRADIENTS & FOAM SPRAY -->
-  <div class="absolute top-0 right-0 w-[420px] md:w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
-    <div class="absolute -top-24 -right-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2D8B8B]/30 via-[#A8DADC]/35 to-transparent blur-3xl"></div>
-    <svg class="absolute top-0 right-0 w-full h-full text-[#2D8B8B] opacity-45" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="absolute top-0 right-0 w-full max-w-[420px] md:max-w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
+    <div class="absolute -top-24 -right-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#D9B08C]/15 via-[#6B676D]/15 to-transparent blur-3xl"></div>
+    <svg class="absolute top-0 right-0 w-full h-full text-[#D9B08C] opacity-45" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="tmWaveGradTop" x1="600" y1="0" x2="200" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#1A2332" stop-opacity="0.75" />
-          <stop offset="35%" stop-color="#2D8B8B" stop-opacity="0.65" />
-          <stop offset="70%" stop-color="#A8DADC" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#F4F8F6" stop-opacity="0" />
+          <stop offset="0%" stop-color="#0D1218" stop-opacity="0.75" />
+          <stop offset="35%" stop-color="#D9B08C" stop-opacity="0.65" />
+          <stop offset="70%" stop-color="#F3D5B5" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#11161D" stop-opacity="0" />
         </linearGradient>
       </defs>
       <path d="M600 0H280C340 90 410 140 460 210C510 280 530 380 600 440V0Z" fill="url(#tmWaveGradTop)" />
-      <g fill="#2D8B8B" fill-opacity="0.65">
+      <g fill="#D9B08C" fill-opacity="0.65">
         <circle cx="490" cy="80" r="3.5" /><circle cx="460" cy="110" r="2" /><circle cx="530" cy="120" r="4" />
         <circle cx="440" cy="140" r="2.5" /><circle cx="475" cy="170" r="3" /><circle cx="510" cy="190" r="4.5" />
         <circle cx="420" cy="280" r="3" /><circle cx="480" cy="290" r="4" /><circle cx="440" cy="340" r="3.5" />
       </g>
-      <g fill="#A8DADC" fill-opacity="0.8">
+      <g fill="#F3D5B5" fill-opacity="0.8">
         <circle cx="420" cy="100" r="2.5" /><circle cx="380" cy="130" r="2" /><circle cx="340" cy="170" r="1.5" />
         <circle cx="390" cy="190" r="2" /><circle cx="360" cy="240" r="2.2" /><circle cx="450" cy="310" r="2.5" />
       </g>
     </svg>
   </div>
 
-  <div class="absolute bottom-0 left-0 w-[420px] md:w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
-    <div class="absolute -bottom-24 -left-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-[#2D8B8B]/30 via-[#A8DADC]/35 to-transparent blur-3xl"></div>
-    <svg class="absolute bottom-0 left-0 w-full h-full text-[#2D8B8B] opacity-45 transform rotate-180" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="absolute bottom-0 left-0 w-full max-w-[420px] md:max-w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
+    <div class="absolute -bottom-24 -left-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-[#D9B08C]/15 via-[#6B676D]/15 to-transparent blur-3xl"></div>
+    <svg class="absolute bottom-0 left-0 w-full h-full text-[#D9B08C] opacity-45 transform rotate-180" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="tmWaveGradBottom" x1="600" y1="0" x2="200" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#1A2332" stop-opacity="0.75" />
-          <stop offset="35%" stop-color="#2D8B8B" stop-opacity="0.65" />
-          <stop offset="70%" stop-color="#A8DADC" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#F4F8F6" stop-opacity="0" />
+          <stop offset="0%" stop-color="#0D1218" stop-opacity="0.75" />
+          <stop offset="35%" stop-color="#D9B08C" stop-opacity="0.65" />
+          <stop offset="70%" stop-color="#F3D5B5" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#11161D" stop-opacity="0" />
         </linearGradient>
       </defs>
       <path d="M600 0H280C340 90 410 140 460 210C510 280 530 380 600 440V0Z" fill="url(#tmWaveGradBottom)" />
-      <g fill="#2D8B8B" fill-opacity="0.65">
+      <g fill="#D9B08C" fill-opacity="0.65">
         <circle cx="490" cy="80" r="3.5" /><circle cx="460" cy="110" r="2" /><circle cx="530" cy="120" r="4" />
         <circle cx="440" cy="140" r="2.5" /><circle cx="475" cy="170" r="3" /><circle cx="510" cy="190" r="4.5" />
       </g>
-      <g fill="#A8DADC" fill-opacity="0.8">
+      <g fill="#F3D5B5" fill-opacity="0.8">
         <circle cx="420" cy="100" r="2.5" /><circle cx="380" cy="130" r="2" /><circle cx="340" cy="170" r="1.5" />
       </g>
     </svg>
   </div>
 
   <!-- HEADER -->
-  <header class="border-b border-[#2D8B8B]/15 bg-white/90 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-[#2D8B8B] flex items-center justify-center font-bold text-white shadow-md shadow-[#2D8B8B]/20 text-lg group-hover:scale-105 transition-transform">
+  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/80 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] shadow-md shadow-[#D9B08C]/20 text-base sm:text-lg group-hover:scale-105 transition-transform">
           𝒪
         </div>
-        <div>
-          <span class="text-xl font-bold tracking-tight text-[#1A2332] group-hover:text-[#2D8B8B] transition-colors">Portal<span class="text-[#2D8B8B]">Algoritmos</span></span>
-          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#4A5B6E]">Teorema Maestro</span>
+        <div class="min-w-0">
+          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors block truncate">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
+          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5] truncate">Teorema Maestro</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#4A5B6E]">
-        <a href="index.html" class="hover:text-[#2D8B8B] transition-colors">← Volver al Hub</a>
-        <a href="#que-es" class="hover:text-[#2D8B8B] transition-colors">¿Qué es?</a>
-        <a href="#paso-a-paso" class="hover:text-[#2D8B8B] transition-colors">Paso a Paso</a>
-        <a href="#los-3-casos" class="hover:text-[#2D8B8B] transition-colors">Los 3 Casos</a>
-        <a href="#calculadora" class="hover:text-[#2D8B8B] transition-colors">Calculadora</a>
-        <a href="#cormen-ejercicios" class="hover:text-[#2D8B8B] transition-colors">Ejercicios Cormen</a>
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#9BA6B5]">
+        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Volver al Hub</a>
+        <a href="#que-es" class="hover:text-[#D9B08C] transition-colors">¿Qué es?</a>
+        <a href="#paso-a-paso" class="hover:text-[#D9B08C] transition-colors">Paso a Paso</a>
+        <a href="#los-3-casos" class="hover:text-[#D9B08C] transition-colors">Los 3 Casos</a>
+        <a href="#calculadora" class="hover:text-[#D9B08C] transition-colors">Calculadora</a>
+        <a href="#cormen-ejercicios" class="hover:text-[#D9B08C] transition-colors">Ejercicios Cormen</a>
       </nav>
 
-      <a href="quiz.html" class="px-4 py-2 rounded-full text-xs font-bold bg-[#E8F4F4] text-[#2D8B8B] hover:bg-[#A8DADC]/40 transition border border-[#2D8B8B]/20 flex items-center gap-1.5">
-        <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#2D8B8B]"></i> Probar Quiz
+      <a href="quiz.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-[#D9B08C]/12 text-[#D9B08C] hover:bg-[#D9B08C]/25 transition border border-[#D9B08C]/20 flex items-center gap-1.5">
+        <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#D9B08C]"></i> Probar Quiz
       </a>
     </div>
   </header>
@@ -143,13 +147,13 @@
     
     <!-- HERO -->
     <div class="mb-14 text-center max-w-3xl mx-auto">
-      <span class="px-3 py-1 rounded-full bg-[#E8F4F4] border border-[#2D8B8B]/30 text-[#2D8B8B] text-xs font-mono font-bold mb-4 inline-block">
-        Módulo Temático 01 • Ocean Depths Theme
+      <span class="px-3 py-1 rounded-full bg-[#D9B08C]/12 border border-[#D9B08C]/30 text-[#D9B08C] text-xs font-mono font-bold mb-4 inline-block">
+        Módulo Temático 01 • Guía UNAL
       </span>
-      <h1 class="text-4xl md:text-5xl font-black text-[#1A2332] mb-4">
+      <h1 class="text-4xl md:text-5xl font-black text-[#F2F0EC] mb-4">
         El Teorema Maestro a Profundidad
       </h1>
-      <p class="text-[#4A5B6E] text-sm md:text-base leading-relaxed">
+      <p class="text-[#9BA6B5] text-sm md:text-base leading-relaxed">
         El método formal más rápido y elegante para resolver recurrencias de <i>Divide and Conquer</i> de forma analítica sin desplegar sumatorias a mano.
       </p>
     </div>
@@ -157,19 +161,19 @@
     <!-- SECCIÓN: ¿QUÉ ES Y PARA QUÉ SIRVE? -->
     <section id="que-es" class="ocean-card p-8 md:p-10 mb-16 scroll-mt-28">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-[#E8F4F4] text-[#2D8B8B] flex items-center justify-center text-xl font-bold font-mono">
+        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center text-xl font-bold font-mono">
           ?
         </div>
         <div>
-          <h2 class="text-2xl font-bold text-[#1A2332]">¿Qué es y para qué sirve?</h2>
-          <span class="text-xs text-[#4A5B6E] font-mono">Fundamento Teórico de Ciencias de la Computación</span>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">¿Qué es y para qué sirve?</h2>
+          <span class="text-xs text-[#9BA6B5] font-mono">Fundamento Teórico de Ciencias de la Computación</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-[#4A5B6E] leading-relaxed mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-[#9BA6B5] leading-relaxed mb-6">
         <div>
-          <h3 class="text-[#1A2332] font-bold text-sm mb-2 flex items-center gap-1.5">
-            <i data-lucide="crosshair" class="w-4 h-4 text-[#2D8B8B]"></i> ¿Qué es exactamente?
+          <h3 class="text-[#F2F0EC] font-bold text-sm mb-2 flex items-center gap-1.5">
+            <i data-lucide="crosshair" class="w-4 h-4 text-[#D9B08C]"></i> ¿Qué es exactamente?
           </h3>
           <p class="mb-3">
             Es un teorema algebraico formulado originalmente por Jon Bentley, Dorothea Haken y James B. Saxe, y popularizado mundialmente en el libro <strong>Cormen (CLRS)</strong>. Proporciona una solución asintótica "recetaria" (\(\Theta\)) para relaciones de recurrencia que surgen al analizar algoritmos que dividen un problema en subproblemas de igual tamaño.
@@ -180,8 +184,8 @@
         </div>
 
         <div>
-          <h3 class="text-[#1A2332] font-bold text-sm mb-2 flex items-center gap-1.5">
-            <i data-lucide="zap" class="w-4 h-4 text-[#2D8B8B]"></i> ¿Para qué sirve en ingeniería?
+          <h3 class="text-[#F2F0EC] font-bold text-sm mb-2 flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-4 h-4 text-[#D9B08C]"></i> ¿Para qué sirve en ingeniería?
           </h3>
           <p class="mb-3">
             Permite determinar en cuestión de segundos si una optimización algorítmica vale la pena en la práctica:
@@ -195,22 +199,22 @@
       </div>
 
       <!-- Fórmula General -->
-      <div class="p-5 rounded-2xl bg-[#F4F8F6] border border-[#2D8B8B]/15 text-center">
-        <div class="text-xs text-[#4A5B6E] font-mono mb-2 uppercase font-semibold">Ecuación Estándar de Recurrencia</div>
-        <div class="text-2xl md:text-3xl font-mono font-bold text-[#1A2332] mb-3">
+      <div class="p-5 rounded-2xl bg-[#11161D]/85 border border-[#D9B08C]/15 text-center">
+        <div class="text-xs text-[#9BA6B5] font-mono mb-2 uppercase font-semibold">Ecuación Estándar de Recurrencia</div>
+        <div class="text-2xl md:text-3xl font-mono font-bold text-[#F2F0EC] mb-3">
           $$T(n) = a \, T(n/b) + f(n)$$
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono max-w-xl mx-auto text-left">
-          <div class="p-3 rounded-lg bg-white border border-[#2D8B8B]/15">
-            <span class="text-[#2D8B8B] font-bold block">a ≥ 1:</span>
+          <div class="p-3 rounded-lg bg-[#18202B] border border-[#D9B08C]/15">
+            <span class="text-[#D9B08C] font-bold block">a ≥ 1:</span>
             Número de llamadas recursivas en cada paso.
           </div>
-          <div class="p-3 rounded-lg bg-white border border-[#2D8B8B]/15">
-            <span class="text-[#2D8B8B] font-bold block">b > 1:</span>
+          <div class="p-3 rounded-lg bg-[#18202B] border border-[#D9B08C]/15">
+            <span class="text-[#D9B08C] font-bold block">b > 1:</span>
             Factor por el cual se reduce el tamaño del problema.
           </div>
-          <div class="p-3 rounded-lg bg-white border border-[#2D8B8B]/15">
-            <span class="text-[#2D8B8B] font-bold block">f(n):</span>
+          <div class="p-3 rounded-lg bg-[#18202B] border border-[#D9B08C]/15">
+            <span class="text-[#D9B08C] font-bold block">f(n):</span>
             Costo de dividir el problema y combinar las soluciones.
           </div>
         </div>
@@ -219,24 +223,24 @@
 
     <!-- SECCIÓN: PASO A PASO RIGUROSO PARA PARCIALES -->
     <section id="paso-a-paso" class="mb-16 scroll-mt-28">
-      <div class="mb-8 pb-4 border-b border-[#2D8B8B]/15 flex items-center justify-between">
+      <div class="mb-8 pb-4 border-b border-[#D9B08C]/15 flex items-center justify-between">
         <div>
-          <span class="text-xs font-mono uppercase text-[#2D8B8B] font-bold block mb-1">Metodología de Examen</span>
-          <h2 class="text-2xl md:text-3xl font-black text-[#1A2332]">Protocolo de 4 Pasos para Resolver Ejercicios</h2>
+          <span class="text-xs font-mono uppercase text-[#D9B08C] font-bold block mb-1">Metodología de Examen</span>
+          <h2 class="text-2xl md:text-3xl font-black text-[#F2F0EC]">Protocolo de 4 Pasos para Resolver Ejercicios</h2>
         </div>
-        <span class="text-xs font-mono bg-white border border-[#2D8B8B]/15 px-3 py-1.5 rounded-full text-[#4A5B6E] hidden sm:block">
+        <span class="text-xs font-mono bg-[#18202B] border border-[#D9B08C]/15 px-3 py-1.5 rounded-full text-[#9BA6B5] hidden sm:block">
           Guía de Papel y Lápiz
         </span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- Paso 1 -->
-        <div class="ocean-card p-6 bg-white">
+        <div class="ocean-card p-6 bg-[#18202B]">
           <div class="flex items-center gap-2 mb-3">
-            <span class="w-8 h-8 rounded-lg bg-[#E8F4F4] text-[#2D8B8B] flex items-center justify-center font-mono font-bold text-sm">1</span>
-            <h3 class="text-lg font-bold text-[#1A2332]">Validar si califica</h3>
+            <span class="w-8 h-8 rounded-lg bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center font-mono font-bold text-sm">1</span>
+            <h3 class="text-lg font-bold text-[#F2F0EC]">Validar si califica</h3>
           </div>
-          <p class="text-xs text-[#4A5B6E] mb-3 leading-relaxed">
+          <p class="text-xs text-[#9BA6B5] mb-3 leading-relaxed">
             Verifica que \(a \ge 1\), que \(b > 1\) sea constante y que los subproblemas tengan tamaño uniforme \(n/b\).
           </p>
           <div class="p-3 rounded-lg bg-[#FFF5F5] border border-rose-200 text-rose-800 text-xs">
@@ -250,15 +254,15 @@
         </div>
 
         <!-- Paso 2 -->
-        <div class="ocean-card p-6 bg-white">
+        <div class="ocean-card p-6 bg-[#18202B]">
           <div class="flex items-center gap-2 mb-3">
-            <span class="w-8 h-8 rounded-lg bg-[#E8F4F4] text-[#2D8B8B] flex items-center justify-center font-mono font-bold text-sm">2</span>
-            <h3 class="text-lg font-bold text-[#1A2332]">Aislar a, b y f(n)</h3>
+            <span class="w-8 h-8 rounded-lg bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center font-mono font-bold text-sm">2</span>
+            <h3 class="text-lg font-bold text-[#F2F0EC]">Aislar a, b y f(n)</h3>
           </div>
-          <p class="text-xs text-[#4A5B6E] mb-3 leading-relaxed">
+          <p class="text-xs text-[#9BA6B5] mb-3 leading-relaxed">
             Escribe explícitamente los valores. Expresa \(f(n)\) en términos de potencias y logaritmos: \(f(n) = \Theta(n^c \lg^k n)\).
           </p>
-          <div class="p-3 rounded-lg bg-[#F4F8F6] border border-[#2D8B8B]/15 text-xs font-mono text-[#1A2332] space-y-1">
+          <div class="p-3 rounded-lg bg-[#11161D]/85 border border-[#D9B08C]/15 text-xs font-mono text-[#F2F0EC] space-y-1">
             <div>• Si \(f(n) = 1 \implies c = 0, k = 0\)</div>
             <div>• Si \(f(n) = \sqrt{n} \implies c = 0.5, k = 0\)</div>
             <div>• Si \(f(n) = \sqrt{n} \lg^2 n \implies c = 0.5, k = 2\)</div>
@@ -267,33 +271,33 @@
         </div>
 
         <!-- Paso 3 -->
-        <div class="ocean-card p-6 bg-white">
+        <div class="ocean-card p-6 bg-[#18202B]">
           <div class="flex items-center gap-2 mb-3">
-            <span class="w-8 h-8 rounded-lg bg-[#E8F4F4] text-[#2D8B8B] flex items-center justify-center font-mono font-bold text-sm">3</span>
-            <h3 class="text-lg font-bold text-[#1A2332]">Calcular el exponente crítico de hojas</h3>
+            <span class="w-8 h-8 rounded-lg bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center font-mono font-bold text-sm">3</span>
+            <h3 class="text-lg font-bold text-[#F2F0EC]">Calcular el exponente crítico de hojas</h3>
           </div>
-          <p class="text-xs text-[#4A5B6E] mb-3 leading-relaxed">
+          <p class="text-xs text-[#9BA6B5] mb-3 leading-relaxed">
             Calcula \(p = \log_b a\). Esto define la función de las hojas: \(n^{\log_b a}\).
           </p>
-          <div class="p-3 rounded-lg bg-[#E8F4F4] border border-[#2D8B8B]/20 text-[#1A2332] text-xs font-mono">
+          <div class="p-3 rounded-lg bg-[#D9B08C]/12 border border-[#D9B08C]/20 text-[#F2F0EC] text-xs font-mono">
             <strong>Ejemplo:</strong> Si \(T(n) = 2T(n/4) + n\) <br>
             \(a=2, b=4 \implies \log_4(2) = 0.5 \implies n^{\log_b a} = n^{0.5} = \sqrt{n}\).
           </div>
         </div>
 
         <!-- Paso 4 -->
-        <div class="ocean-card p-6 bg-white">
+        <div class="ocean-card p-6 bg-[#18202B]">
           <div class="flex items-center gap-2 mb-3">
-            <span class="w-8 h-8 rounded-lg bg-[#E8F4F4] text-[#2D8B8B] flex items-center justify-center font-mono font-bold text-sm">4</span>
-            <h3 class="text-lg font-bold text-[#1A2332]">Comparar f(n) vs n^{\log_b a}</h3>
+            <span class="w-8 h-8 rounded-lg bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center font-mono font-bold text-sm">4</span>
+            <h3 class="text-lg font-bold text-[#F2F0EC]">Comparar f(n) vs n^{\log_b a}</h3>
           </div>
-          <p class="text-xs text-[#4A5B6E] mb-3 leading-relaxed">
+          <p class="text-xs text-[#9BA6B5] mb-3 leading-relaxed">
             Compara el exponente \(c\) de \(f(n)\) contra \(\log_b a\):
           </p>
-          <div class="p-3 rounded-lg bg-[#F4F8F6] border border-[#2D8B8B]/15 text-xs font-mono space-y-1.5 text-[#1A2332]">
-            <div>• Si \(c < \log_b a \implies\) <strong class="text-[#2D8B8B]">Caso 1:</strong> \(T(n) = \Theta(n^{\log_b a})\)</div>
-            <div>• Si \(c == \log_b a \implies\) <strong class="text-[#2D8B8B]">Caso 2:</strong> \(T(n) = \Theta(n^{\log_b a} \lg^{k+1} n)\)</div>
-            <div>• Si \(c > \log_b a \implies\) <strong class="text-[#2D8B8B]">Caso 3:</strong> \(T(n) = \Theta(f(n))\)</div>
+          <div class="p-3 rounded-lg bg-[#11161D]/85 border border-[#D9B08C]/15 text-xs font-mono space-y-1.5 text-[#F2F0EC]">
+            <div>• Si \(c < \log_b a \implies\) <strong class="text-[#D9B08C]">Caso 1:</strong> \(T(n) = \Theta(n^{\log_b a})\)</div>
+            <div>• Si \(c == \log_b a \implies\) <strong class="text-[#D9B08C]">Caso 2:</strong> \(T(n) = \Theta(n^{\log_b a} \lg^{k+1} n)\)</div>
+            <div>• Si \(c > \log_b a \implies\) <strong class="text-[#D9B08C]">Caso 3:</strong> \(T(n) = \Theta(f(n))\)</div>
           </div>
         </div>
       </div>
@@ -301,10 +305,10 @@
 
     <!-- SECCIÓN: LOS 3 CASOS FORMALES DETALLADOS -->
     <section id="los-3-casos" class="mb-16 scroll-mt-28">
-      <div class="mb-8 pb-4 border-b border-[#2D8B8B]/15 flex items-center justify-between">
+      <div class="mb-8 pb-4 border-b border-[#D9B08C]/15 flex items-center justify-between">
         <div>
-          <span class="text-xs font-mono uppercase text-[#2D8B8B] font-bold block mb-1">Teoría Formal</span>
-          <h2 class="text-2xl md:text-3xl font-black text-[#1A2332]">Los 3 Casos del Teorema Maestro (CLRS)</h2>
+          <span class="text-xs font-mono uppercase text-[#D9B08C] font-bold block mb-1">Teoría Formal</span>
+          <h2 class="text-2xl md:text-3xl font-black text-[#F2F0EC]">Los 3 Casos del Teorema Maestro (CLRS)</h2>
         </div>
       </div>
 
@@ -313,25 +317,25 @@
         <div class="ocean-card p-7">
           <div class="flex items-start justify-between mb-4">
             <div>
-              <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#E8F4F4] text-[#2D8B8B] border border-[#2D8B8B]/20 uppercase">
+              <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#D9B08C]/12 text-[#D9B08C] border border-[#D9B08C]/20 uppercase">
                 Caso 1: Las Hojas Dominan
               </span>
-              <h3 class="text-xl font-bold text-[#1A2332] mt-2">Condición Polinomial: \(f(n) = \mathcal{O}(n^{\log_b a - \epsilon})\) para algún \(\epsilon > 0\)</h3>
+              <h3 class="text-xl font-bold text-[#F2F0EC] mt-2">Condición Polinomial: \(f(n) = \mathcal{O}(n^{\log_b a - \epsilon})\) para algún \(\epsilon > 0\)</h3>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-[#E8F4F4] text-[#2D8B8B] flex items-center justify-center font-bold">
+            <div class="w-12 h-12 rounded-xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center font-bold">
               <i data-lucide="leaf" class="w-6 h-6"></i>
             </div>
           </div>
           
           <div class="grid md:grid-cols-3 gap-4 text-xs mb-5">
-            <div class="p-4 rounded-xl bg-[#F4F8F6] border border-[#2D8B8B]/15 md:col-span-2 text-[#4A5B6E]">
+            <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15 md:col-span-2 text-[#9BA6B5]">
               <strong>Intuición física:</strong> El costo de dividir y combinar problemas en la raíz es despreciable frente a la enorme cantidad de subproblemas que se acumulan en las hojas del árbol. La solución depende enteramente del número de hojas:
-              <div class="text-lg font-mono font-black text-[#1A2332] mt-2 bg-white py-2 px-3 rounded-lg border border-[#2D8B8B]/20 text-center">
+              <div class="text-lg font-mono font-black text-[#F2F0EC] mt-2 bg-[#18202B] py-2 px-3 rounded-lg border border-[#D9B08C]/20 text-center">
                 $$T(n) = \Theta(n^{\log_b a})$$
               </div>
             </div>
-            <div class="p-4 rounded-xl bg-white border border-[#2D8B8B]/15 font-mono text-[#1A2332]">
-              <span class="text-[#2D8B8B] font-bold block mb-1">Ejemplo Breve (Taller 7a):</span>
+            <div class="p-4 rounded-xl bg-[#18202B] border border-[#D9B08C]/15 font-mono text-[#F2F0EC]">
+              <span class="text-[#D9B08C] font-bold block mb-1">Ejemplo Breve (Taller 7a):</span>
               \(T(n) = 2T(n/4) + 1\)<br>
               \(\log_4 2 = 0.5\)<br>
               \(f(n) = 1 = n^0 \implies 0 < 0.5\)<br>
@@ -340,18 +344,18 @@
           </div>
 
           <!-- EJEMPLO GUIADO PASO A PASO DESDE CERO CASO 1 -->
-          <div class="p-5 rounded-xl bg-[#E8F4F4]/60 border border-[#2D8B8B]/30 text-xs">
-            <div class="flex items-center gap-2 mb-3 text-[#2D8B8B] font-bold uppercase tracking-wider font-mono">
+          <div class="p-5 rounded-xl bg-[#D9B08C]/12/60 border border-[#D9B08C]/30 text-xs">
+            <div class="flex items-center gap-2 mb-3 text-[#D9B08C] font-bold uppercase tracking-wider font-mono">
               <i data-lucide="check-circle" class="w-4 h-4"></i> Ejemplo Guiado Paso a Paso desde Cero (Caso 1)
             </div>
-            <p class="text-[#1A2332] font-semibold mb-3">
+            <p class="text-[#F2F0EC] font-semibold mb-3">
               Problema del Parcial: Resolver analíticamente la recurrencia \(T(n) = 8T(n/2) + 1000n^2\).
             </p>
-            <div class="space-y-2 text-[#4A5B6E] pl-2 border-l-2 border-[#2D8B8B]">
+            <div class="space-y-2 text-[#9BA6B5] pl-2 border-l-2 border-[#D9B08C]">
               <div><strong>Paso 1 (Extraer parámetros):</strong> \(a = 8\), \(b = 2\), \(f(n) = 1000n^2\).</div>
               <div><strong>Paso 2 (Calcular exponente de hojas):</strong> \(\log_b a = \log_2(8) = 3\). Por ende, el trabajo en las hojas es \(n^{\log_2 8} = n^3\).</div>
               <div><strong>Paso 3 (Comparar \(f(n)\) con \(n^{\log_b a}\)):</strong> Comparamos \(f(n) = 1000n^2\) contra \(n^3\). Como \(2 < 3\), existe \(\epsilon = 3 - 2 = 1 > 0\) tal que \(f(n) = \mathcal{O}(n^{3 - 1}) = \mathcal{O}(n^2)\). La condición polinomial se cumple estrictamente.</div>
-              <div><strong>Paso 4 (Conclusión formal):</strong> Aplica el <strong>Caso 1</strong> del Teorema Maestro (CLRS). El trabajo en las hojas domina asintóticamente a la constante 1000 de la raíz. Por lo tanto: <strong class="text-[#2D8B8B] text-sm">\(T(n) = \Theta(n^3)\)</strong>.</div>
+              <div><strong>Paso 4 (Conclusión formal):</strong> Aplica el <strong>Caso 1</strong> del Teorema Maestro (CLRS). El trabajo en las hojas domina asintóticamente a la constante 1000 de la raíz. Por lo tanto: <strong class="text-[#D9B08C] text-sm">\(T(n) = \Theta(n^3)\)</strong>.</div>
             </div>
           </div>
         </div>
@@ -360,25 +364,25 @@
         <div class="ocean-card p-7">
           <div class="flex items-start justify-between mb-4">
             <div>
-              <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#E8F4F4] text-[#2D8B8B] border border-[#2D8B8B]/20 uppercase">
+              <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#D9B08C]/12 text-[#D9B08C] border border-[#D9B08C]/20 uppercase">
                 Caso 2: Balance Perfecto por Niveles
               </span>
-              <h3 class="text-xl font-bold text-[#1A2332] mt-2">Condición: \(f(n) = \Theta(n^{\log_b a} \lg^k n)\) con \(k \ge 0\)</h3>
+              <h3 class="text-xl font-bold text-[#F2F0EC] mt-2">Condición: \(f(n) = \Theta(n^{\log_b a} \lg^k n)\) con \(k \ge 0\)</h3>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-[#E8F4F4] text-[#2D8B8B] flex items-center justify-center font-bold">
+            <div class="w-12 h-12 rounded-xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center font-bold">
               <i data-lucide="scale" class="w-6 h-6"></i>
             </div>
           </div>
           
           <div class="grid md:grid-cols-3 gap-4 text-xs mb-5">
-            <div class="p-4 rounded-xl bg-[#F4F8F6] border border-[#2D8B8B]/15 md:col-span-2 text-[#4A5B6E]">
+            <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15 md:col-span-2 text-[#9BA6B5]">
               <strong>Intuición física:</strong> El costo de combinar subproblemas crece exactamente al mismo ritmo que la cantidad de subproblemas. Por ende, cada nivel del árbol cuesta lo mismo. Multiplicamos el costo por la altura del árbol (\(\lg n\)):
-              <div class="text-lg font-mono font-black text-[#1A2332] mt-2 bg-white py-2 px-3 rounded-lg border border-[#2D8B8B]/20 text-center">
+              <div class="text-lg font-mono font-black text-[#F2F0EC] mt-2 bg-[#18202B] py-2 px-3 rounded-lg border border-[#D9B08C]/20 text-center">
                 $$T(n) = \Theta(n^{\log_b a} \lg^{k+1} n)$$
               </div>
             </div>
-            <div class="p-4 rounded-xl bg-white border border-[#2D8B8B]/15 font-mono text-[#1A2332]">
-              <span class="text-[#2D8B8B] font-bold block mb-1">Ejemplo Breve (Taller 7b):</span>
+            <div class="p-4 rounded-xl bg-[#18202B] border border-[#D9B08C]/15 font-mono text-[#F2F0EC]">
+              <span class="text-[#D9B08C] font-bold block mb-1">Ejemplo Breve (Taller 7b):</span>
               \(T(n) = 2T(n/4) + \sqrt{n}\)<br>
               \(\log_4 2 = 0.5\)<br>
               \(f(n) = n^{0.5} \implies k = 0\)<br>
@@ -387,18 +391,18 @@
           </div>
 
           <!-- EJEMPLO GUIADO PASO A PASO DESDE CERO CASO 2 -->
-          <div class="p-5 rounded-xl bg-[#E8F4F4]/60 border border-[#2D8B8B]/30 text-xs">
-            <div class="flex items-center gap-2 mb-3 text-[#2D8B8B] font-bold uppercase tracking-wider font-mono">
+          <div class="p-5 rounded-xl bg-[#D9B08C]/12/60 border border-[#D9B08C]/30 text-xs">
+            <div class="flex items-center gap-2 mb-3 text-[#D9B08C] font-bold uppercase tracking-wider font-mono">
               <i data-lucide="check-circle" class="w-4 h-4"></i> Ejemplo Guiado Paso a Paso desde Cero (Caso 2)
             </div>
-            <p class="text-[#1A2332] font-semibold mb-3">
+            <p class="text-[#F2F0EC] font-semibold mb-3">
               Problema del Parcial: Resolver analíticamente la recurrencia de MergeSort \(T(n) = 2T(n/2) + 7n\).
             </p>
-            <div class="space-y-2 text-[#4A5B6E] pl-2 border-l-2 border-[#2D8B8B]">
+            <div class="space-y-2 text-[#9BA6B5] pl-2 border-l-2 border-[#D9B08C]">
               <div><strong>Paso 1 (Extraer parámetros):</strong> \(a = 2\), \(b = 2\), \(f(n) = 7n\).</div>
               <div><strong>Paso 2 (Calcular exponente de hojas):</strong> \(\log_b a = \log_2(2) = 1\). Por ende, el trabajo de hojas es \(n^1 = n\).</div>
               <div><strong>Paso 3 (Comparar \(f(n)\) con \(n^{\log_b a}\)):</strong> \(f(n) = 7n = \Theta(n^1) = \Theta(n^{\log_2 2} \lg^0 n)\), donde \(k = 0\). Ambos términos crecen con el mismo orden polinomial. Hay un empate exacto de trabajo en cada nivel del árbol.</div>
-              <div><strong>Paso 4 (Conclusión formal):</strong> Aplica el <strong>Caso 2</strong> del Teorema Maestro con \(k = 0\). Se multiplica el costo de un nivel por la altura del árbol (\(\lg n\)): <strong class="text-[#2D8B8B] text-sm">\(T(n) = \Theta(n \lg n)\)</strong>.</div>
+              <div><strong>Paso 4 (Conclusión formal):</strong> Aplica el <strong>Caso 2</strong> del Teorema Maestro con \(k = 0\). Se multiplica el costo de un nivel por la altura del árbol (\(\lg n\)): <strong class="text-[#D9B08C] text-sm">\(T(n) = \Theta(n \lg n)\)</strong>.</div>
             </div>
           </div>
         </div>
@@ -407,28 +411,28 @@
         <div class="ocean-card p-7">
           <div class="flex items-start justify-between mb-4">
             <div>
-              <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#E8F4F4] text-[#2D8B8B] border border-[#2D8B8B]/20 uppercase">
+              <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#D9B08C]/12 text-[#D9B08C] border border-[#D9B08C]/20 uppercase">
                 Caso 3: La Raíz Domina
               </span>
-              <h3 class="text-xl font-bold text-[#1A2332] mt-2">Condición: \(f(n) = \Omega(n^{\log_b a + \epsilon})\) Y Condición de Regularidad</h3>
+              <h3 class="text-xl font-bold text-[#F2F0EC] mt-2">Condición: \(f(n) = \Omega(n^{\log_b a + \epsilon})\) Y Condición de Regularidad</h3>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-[#E8F4F4] text-[#2D8B8B] flex items-center justify-center font-bold">
+            <div class="w-12 h-12 rounded-xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center font-bold">
               <i data-lucide="crown" class="w-6 h-6"></i>
             </div>
           </div>
           
           <div class="grid md:grid-cols-3 gap-4 text-xs mb-5">
-            <div class="p-4 rounded-xl bg-[#F4F8F6] border border-[#2D8B8B]/15 md:col-span-2 text-[#4A5B6E]">
+            <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15 md:col-span-2 text-[#9BA6B5]">
               <strong>Intuición física:</strong> El trabajo en la raíz es tan gigantesco que forma una serie geométrica decreciente donde los niveles inferiores son despreciables.
-              <div class="text-lg font-mono font-black text-[#1A2332] mt-2 bg-white py-2 px-3 rounded-lg border border-[#2D8B8B]/20 text-center mb-2">
+              <div class="text-lg font-mono font-black text-[#F2F0EC] mt-2 bg-[#18202B] py-2 px-3 rounded-lg border border-[#D9B08C]/20 text-center mb-2">
                 $$T(n) = \Theta(f(n))$$
               </div>
-              <div class="p-2.5 rounded bg-white text-[11px] text-[#2D8B8B] font-mono border border-[#2D8B8B]/15">
+              <div class="p-2.5 rounded bg-[#18202B] text-[11px] text-[#D9B08C] font-mono border border-[#D9B08C]/15">
                 Condición de regularidad obligatoria: \(a \cdot f(n/b) \le c \cdot f(n)\) para alguna constante \(c < 1\) y \(n\) suficientemente grande.
               </div>
             </div>
-            <div class="p-4 rounded-xl bg-white border border-[#2D8B8B]/15 font-mono text-[#1A2332]">
-              <span class="text-[#2D8B8B] font-bold block mb-1">Ejemplo Breve (Taller 7e):</span>
+            <div class="p-4 rounded-xl bg-[#18202B] border border-[#D9B08C]/15 font-mono text-[#F2F0EC]">
+              <span class="text-[#D9B08C] font-bold block mb-1">Ejemplo Breve (Taller 7e):</span>
               \(T(n) = 2T(n/4) + n^2\)<br>
               \(\log_4 2 = 0.5 < 2\)<br>
               Regularidad: \(2(n/4)^2 = n^2/8 \le c n^2\) (con \(c = 1/8 < 1\)) \(\checkmark\)<br>
@@ -437,21 +441,21 @@
           </div>
 
           <!-- EJEMPLO GUIADO PASO A PASO DESDE CERO CASO 3 -->
-          <div class="p-5 rounded-xl bg-[#E8F4F4]/60 border border-[#2D8B8B]/30 text-xs">
-            <div class="flex items-center gap-2 mb-3 text-[#2D8B8B] font-bold uppercase tracking-wider font-mono">
+          <div class="p-5 rounded-xl bg-[#D9B08C]/12/60 border border-[#D9B08C]/30 text-xs">
+            <div class="flex items-center gap-2 mb-3 text-[#D9B08C] font-bold uppercase tracking-wider font-mono">
               <i data-lucide="check-circle" class="w-4 h-4"></i> Ejemplo Guiado Paso a Paso desde Cero (Caso 3)
             </div>
-            <p class="text-[#1A2332] font-semibold mb-3">
+            <p class="text-[#F2F0EC] font-semibold mb-3">
               Problema del Parcial: Resolver analíticamente la recurrencia \(T(n) = 3T(n/4) + n^2\).
             </p>
-            <div class="space-y-2 text-[#4A5B6E] pl-2 border-l-2 border-[#2D8B8B]">
+            <div class="space-y-2 text-[#9BA6B5] pl-2 border-l-2 border-[#D9B08C]">
               <div><strong>Paso 1 (Extraer parámetros):</strong> \(a = 3\), \(b = 4\), \(f(n) = n^2\).</div>
               <div><strong>Paso 2 (Calcular exponente de hojas):</strong> \(\log_b a = \log_4(3) \approx 0.792\). El trabajo de hojas es \(n^{\log_4 3} \approx n^{0.792}\).</div>
               <div><strong>Paso 3 (Comparación polinomial):</strong> Comparamos \(f(n) = n^2\) contra \(n^{0.792}\). Como \(2 > 0.792\), existe \(\epsilon = 2 - 0.792 \approx 1.208 > 0\) tal que \(f(n) = \Omega(n^{\log_4 3 + \epsilon})\). La raíz crece polinomialmente más rápido.</div>
               <div><strong>Paso 4 (Demostración de Condición de Regularidad):</strong> Debemos probar que \(a \cdot f(n/b) \le c \cdot f(n)\) con \(c < 1\):<br>
               \(3 \cdot \left(\frac{n}{4}\right)^2 = 3 \cdot \frac{n^2}{16} = \frac{3}{16} n^2 \le c \cdot n^2\).<br>
               Eligiendo la constante \(c = \frac{3}{16} \approx 0.1875 < 1\), la desigualdad se cumple para todo \(n \ge 1\). \(\checkmark\)</div>
-              <div><strong>Paso 5 (Conclusión formal):</strong> Se cumplen ambas condiciones del <strong>Caso 3</strong>. El costo de la raíz absorbe a toda la sumatoria geométrica decreciente. Por tanto: <strong class="text-[#2D8B8B] text-sm">\(T(n) = \Theta(n^2)\)</strong>.</div>
+              <div><strong>Paso 5 (Conclusión formal):</strong> Se cumplen ambas condiciones del <strong>Caso 3</strong>. El costo de la raíz absorbe a toda la sumatoria geométrica decreciente. Por tanto: <strong class="text-[#D9B08C] text-sm">\(T(n) = \Theta(n^2)\)</strong>.</div>
             </div>
           </div>
         </div>
@@ -459,13 +463,13 @@
     </section>
 
     <!-- SECCIÓN: CALCULADORA INTERACTIVA -->
-    <section id="calculadora" class="ocean-card p-8 md:p-10 mb-16 scroll-mt-28 border-[#2D8B8B]/30 bg-white">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#2D8B8B]/15">
+    <section id="calculadora" class="ocean-card p-8 md:p-10 mb-16 scroll-mt-28 border-[#D9B08C]/30 bg-[#18202B]">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#D9B08C]/15">
         <div>
           <span class="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase badge-teal font-bold">
             Laboratorio Interactivo
           </span>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-[#1A2332] mt-1">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#F2F0EC] mt-1">
             Calculadora y Evaluador de Complejidad
           </h2>
         </div>
@@ -474,12 +478,12 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Controles -->
         <div class="lg:col-span-5 space-y-6">
-          <div class="p-4 rounded-xl bg-[#F4F8F6] border border-[#2D8B8B]/15">
-            <div class="text-xs text-[#4A5B6E] font-mono mb-2 uppercase flex justify-between font-bold">
+          <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+            <div class="text-xs text-[#9BA6B5] font-mono mb-2 uppercase flex justify-between font-bold">
               <span>Recurrencia evaluada:</span>
-              <span id="algorithmNameTag" class="text-[#2D8B8B]">Personalizado</span>
+              <span id="algorithmNameTag" class="text-[#D9B08C]">Personalizado</span>
             </div>
-            <div class="text-lg font-mono text-[#1A2332] font-bold" id="equationPreview">
+            <div class="text-lg font-mono text-[#F2F0EC] font-bold" id="equationPreview">
               T(n) = 2T(n/4) + Θ(√n)
             </div>
           </div>
@@ -487,68 +491,68 @@
           <!-- a -->
           <div>
             <div class="flex justify-between items-center mb-1 text-xs">
-              <label for="paramA" class="font-bold text-[#1A2332]">Subproblemas (a ≥ 1):</label>
-              <span id="valA" class="font-mono font-bold text-[#2D8B8B]">2</span>
+              <label for="paramA" class="font-bold text-[#F2F0EC]">Subproblemas (a ≥ 1):</label>
+              <span id="valA" class="font-mono font-bold text-[#D9B08C]">2</span>
             </div>
-            <input type="range" id="paramA" min="1" max="16" value="2" class="w-full h-2 bg-[#E8F4F4] rounded-lg cursor-pointer" oninput="calculate()">
+            <input type="range" id="paramA" min="1" max="16" value="2" class="w-full h-2 bg-[#D9B08C]/12 rounded-lg cursor-pointer" oninput="calculate()">
           </div>
           <!-- b -->
           <div>
             <div class="flex justify-between items-center mb-1 text-xs">
-              <label for="paramB" class="font-bold text-[#1A2332]">División (b > 1):</label>
-              <span id="valB" class="font-mono font-bold text-[#2D8B8B]">4</span>
+              <label for="paramB" class="font-bold text-[#F2F0EC]">División (b > 1):</label>
+              <span id="valB" class="font-mono font-bold text-[#D9B08C]">4</span>
             </div>
-            <input type="range" id="paramB" min="2" max="8" value="4" class="w-full h-2 bg-[#E8F4F4] rounded-lg cursor-pointer" oninput="calculate()">
+            <input type="range" id="paramB" min="2" max="8" value="4" class="w-full h-2 bg-[#D9B08C]/12 rounded-lg cursor-pointer" oninput="calculate()">
           </div>
           <!-- c -->
           <div>
             <div class="flex justify-between items-center mb-1 text-xs">
-              <label for="paramC" class="font-bold text-[#1A2332]">Exponente c de f(n) = Θ(nᶜ):</label>
-              <span id="valC" class="font-mono font-bold text-[#2D8B8B]">0.5</span>
+              <label for="paramC" class="font-bold text-[#F2F0EC]">Exponente c de f(n) = Θ(nᶜ):</label>
+              <span id="valC" class="font-mono font-bold text-[#D9B08C]">0.5</span>
             </div>
-            <input type="range" id="paramC" min="0" max="4" step="0.5" value="0.5" class="w-full h-2 bg-[#E8F4F4] rounded-lg cursor-pointer" oninput="calculate()">
+            <input type="range" id="paramC" min="0" max="4" step="0.5" value="0.5" class="w-full h-2 bg-[#D9B08C]/12 rounded-lg cursor-pointer" oninput="calculate()">
           </div>
           <!-- k -->
           <div>
             <div class="flex justify-between items-center mb-1 text-xs">
-              <label for="paramK" class="font-bold text-[#1A2332]">Exponente k de lgᵏ n:</label>
-              <span id="valK" class="font-mono font-bold text-[#2D8B8B]">0</span>
+              <label for="paramK" class="font-bold text-[#F2F0EC]">Exponente k de lgᵏ n:</label>
+              <span id="valK" class="font-mono font-bold text-[#D9B08C]">0</span>
             </div>
-            <input type="range" id="paramK" min="0" max="2" step="1" value="0" class="w-full h-2 bg-[#E8F4F4] rounded-lg cursor-pointer" oninput="calculate()">
+            <input type="range" id="paramK" min="0" max="2" step="1" value="0" class="w-full h-2 bg-[#D9B08C]/12 rounded-lg cursor-pointer" oninput="calculate()">
           </div>
         </div>
 
         <!-- Resultados -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="p-6 md:p-8 rounded-2xl bg-[#F4F8F6] border border-[#2D8B8B]/20 shadow-sm">
+          <div class="p-6 md:p-8 rounded-2xl bg-[#11161D]/85 border border-[#D9B08C]/20 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <span id="caseBadge" class="text-xs font-mono font-bold px-3 py-1 rounded-full uppercase badge-teal">
                 Caso 2: Balance Perfecto
               </span>
-              <span class="text-xs font-mono text-[#4A5B6E]">Paso a paso resuelto</span>
+              <span class="text-xs font-mono text-[#9BA6B5]">Paso a paso resuelto</span>
             </div>
 
-            <div class="text-xs text-[#4A5B6E] font-mono uppercase tracking-wider mb-2 font-bold">Solución Asintótica Final</div>
-            <div id="resultComplexity" class="text-3xl md:text-5xl font-black font-mono text-[#1A2332] mb-6 tracking-tight">
+            <div class="text-xs text-[#9BA6B5] font-mono uppercase tracking-wider mb-2 font-bold">Solución Asintótica Final</div>
+            <div id="resultComplexity" class="text-3xl md:text-5xl font-black font-mono text-[#F2F0EC] mb-6 tracking-tight">
               Θ(√n lg n)
             </div>
 
-            <div class="space-y-3 pt-6 border-t border-[#2D8B8B]/15 text-xs md:text-sm">
+            <div class="space-y-3 pt-6 border-t border-[#D9B08C]/15 text-xs md:text-sm">
               <div class="flex items-center justify-between font-mono">
-                <span class="text-[#4A5B6E]">Exponente hojas \(\log_b a\):</span>
-                <span id="stepLog" class="text-[#1A2332] font-bold">log₄(2) = 0.500</span>
+                <span class="text-[#9BA6B5]">Exponente hojas \(\log_b a\):</span>
+                <span id="stepLog" class="text-[#F2F0EC] font-bold">log₄(2) = 0.500</span>
               </div>
               <div class="flex items-center justify-between font-mono">
-                <span class="text-[#4A5B6E]">Exponente raíz \(c\):</span>
-                <span id="stepC" class="text-[#1A2332] font-bold">c = 0.500</span>
+                <span class="text-[#9BA6B5]">Exponente raíz \(c\):</span>
+                <span id="stepC" class="text-[#F2F0EC] font-bold">c = 0.500</span>
               </div>
               <div class="flex items-center justify-between font-mono">
-                <span class="text-[#4A5B6E]">Comparación:</span>
-                <span id="stepComparison" class="font-bold text-[#2D8B8B]">c == log_b a</span>
+                <span class="text-[#9BA6B5]">Comparación:</span>
+                <span id="stepComparison" class="font-bold text-[#D9B08C]">c == log_b a</span>
               </div>
             </div>
 
-            <div id="stepIntuition" class="mt-6 p-4 rounded-xl bg-white border border-[#2D8B8B]/15 text-xs text-[#4A5B6E] leading-relaxed">
+            <div id="stepIntuition" class="mt-6 p-4 rounded-xl bg-[#18202B] border border-[#D9B08C]/15 text-xs text-[#9BA6B5] leading-relaxed">
             </div>
           </div>
         </div>
@@ -559,16 +563,16 @@
     <section id="cormen-ejercicios" class="mb-20 scroll-mt-28">
       <div class="mb-6 flex items-center justify-between">
         <div>
-          <span class="text-xs font-mono uppercase text-[#2D8B8B] font-bold block mb-1">Punto 7 del Taller Preparcial #2</span>
-          <h2 class="text-2xl md:text-3xl font-black text-[#1A2332]">Los 10 Ejercicios Oficiales del Cormen Resueltos</h2>
-          <p class="text-[#4A5B6E] text-sm mt-1">Haz clic en "Cargar en Calculadora" para simular cualquiera de los ejercicios del parcial.</p>
+          <span class="text-xs font-mono uppercase text-[#D9B08C] font-bold block mb-1">Punto 7 del Taller Preparcial #2</span>
+          <h2 class="text-2xl md:text-3xl font-black text-[#F2F0EC]">Los 10 Ejercicios Oficiales del Cormen Resueltos</h2>
+          <p class="text-[#9BA6B5] text-sm mt-1">Haz clic en "Cargar en Calculadora" para simular cualquiera de los ejercicios del parcial.</p>
         </div>
       </div>
 
-      <div class="ocean-card p-6 overflow-x-auto bg-white">
+      <div class="ocean-card p-6 overflow-x-auto bg-[#18202B]">
         <table class="w-full text-left text-sm">
           <thead>
-            <tr class="border-b border-[#2D8B8B]/15 text-xs font-mono uppercase text-[#4A5B6E]">
+            <tr class="border-b border-[#D9B08C]/15 text-xs font-mono uppercase text-[#9BA6B5]">
               <th class="pb-3 pl-2">Ítem</th>
               <th class="pb-3">Recurrencia</th>
               <th class="pb-3">a, b, f(n)</th>
@@ -578,96 +582,96 @@
               <th class="pb-3 text-right pr-2">Acción</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#2D8B8B]/10 font-mono text-xs">
-            <tr class="hover:bg-[#F4F8F6]">
-              <td class="py-3.5 pl-2 font-bold text-[#1A2332]">7a</td>
-              <td class="py-3.5 text-[#2D8B8B] font-bold">T(n) = 2T(n/4) + 1</td>
-              <td class="py-3.5 text-[#4A5B6E]">a=2, b=4, c=0</td>
-              <td class="py-3.5 text-[#1A2332]">0 &lt; log₄(2) = 0.5</td>
+          <tbody class="divide-y divide-[#D9B08C]/15 font-mono text-xs">
+            <tr class="hover:bg-[#11161D]/85">
+              <td class="py-3.5 pl-2 font-bold text-[#F2F0EC]">7a</td>
+              <td class="py-3.5 text-[#D9B08C] font-bold">T(n) = 2T(n/4) + 1</td>
+              <td class="py-3.5 text-[#9BA6B5]">a=2, b=4, c=0</td>
+              <td class="py-3.5 text-[#F2F0EC]">0 &lt; log₄(2) = 0.5</td>
               <td class="py-3.5"><span class="px-2 py-0.5 rounded badge-teal">Caso 1</span></td>
-              <td class="py-3.5 font-bold text-[#1A2332] text-sm">Θ(√n)</td>
-              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 0, 0, '7a')" class="text-[#2D8B8B] font-bold hover:underline cursor-pointer">Cargar</button></td>
+              <td class="py-3.5 font-bold text-[#F2F0EC] text-sm">Θ(√n)</td>
+              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 0, 0, '7a')" class="text-[#D9B08C] font-bold hover:underline cursor-pointer">Cargar</button></td>
             </tr>
-            <tr class="hover:bg-[#F4F8F6]">
-              <td class="py-3.5 pl-2 font-bold text-[#1A2332]">7b</td>
-              <td class="py-3.5 text-[#2D8B8B] font-bold">T(n) = 2T(n/4) + √n</td>
-              <td class="py-3.5 text-[#4A5B6E]">a=2, b=4, c=0.5</td>
-              <td class="py-3.5 text-[#1A2332]">0.5 == log₄(2) = 0.5</td>
+            <tr class="hover:bg-[#11161D]/85">
+              <td class="py-3.5 pl-2 font-bold text-[#F2F0EC]">7b</td>
+              <td class="py-3.5 text-[#D9B08C] font-bold">T(n) = 2T(n/4) + √n</td>
+              <td class="py-3.5 text-[#9BA6B5]">a=2, b=4, c=0.5</td>
+              <td class="py-3.5 text-[#F2F0EC]">0.5 == log₄(2) = 0.5</td>
               <td class="py-3.5"><span class="px-2 py-0.5 rounded badge-teal">Caso 2 (k=0)</span></td>
-              <td class="py-3.5 font-bold text-[#1A2332] text-sm">Θ(√n lg n)</td>
-              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 0.5, 0, '7b')" class="text-[#2D8B8B] font-bold hover:underline cursor-pointer">Cargar</button></td>
+              <td class="py-3.5 font-bold text-[#F2F0EC] text-sm">Θ(√n lg n)</td>
+              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 0.5, 0, '7b')" class="text-[#D9B08C] font-bold hover:underline cursor-pointer">Cargar</button></td>
             </tr>
-            <tr class="hover:bg-[#F4F8F6]">
-              <td class="py-3.5 pl-2 font-bold text-[#1A2332]">7c</td>
-              <td class="py-3.5 text-[#2D8B8B] font-bold">T(n) = 2T(n/4) + lg n</td>
-              <td class="py-3.5 text-[#4A5B6E]">a=2, b=4, f(n)=lg n</td>
-              <td class="py-3.5 text-[#1A2332]">lg n = O(n<sup>0.5 - ε</sup>)</td>
+            <tr class="hover:bg-[#11161D]/85">
+              <td class="py-3.5 pl-2 font-bold text-[#F2F0EC]">7c</td>
+              <td class="py-3.5 text-[#D9B08C] font-bold">T(n) = 2T(n/4) + lg n</td>
+              <td class="py-3.5 text-[#9BA6B5]">a=2, b=4, f(n)=lg n</td>
+              <td class="py-3.5 text-[#F2F0EC]">lg n = O(n<sup>0.5 - ε</sup>)</td>
               <td class="py-3.5"><span class="px-2 py-0.5 rounded badge-teal">Caso 1</span></td>
-              <td class="py-3.5 font-bold text-[#1A2332] text-sm">Θ(√n)</td>
-              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 0, 1, '7c')" class="text-[#2D8B8B] font-bold hover:underline cursor-pointer">Cargar</button></td>
+              <td class="py-3.5 font-bold text-[#F2F0EC] text-sm">Θ(√n)</td>
+              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 0, 1, '7c')" class="text-[#D9B08C] font-bold hover:underline cursor-pointer">Cargar</button></td>
             </tr>
-            <tr class="hover:bg-[#F4F8F6]">
-              <td class="py-3.5 pl-2 font-bold text-[#1A2332]">7d</td>
-              <td class="py-3.5 text-[#2D8B8B] font-bold">T(n) = 2T(n/4) + n</td>
-              <td class="py-3.5 text-[#4A5B6E]">a=2, b=4, c=1</td>
-              <td class="py-3.5 text-[#1A2332]">1 &gt; log₄(2) = 0.5</td>
+            <tr class="hover:bg-[#11161D]/85">
+              <td class="py-3.5 pl-2 font-bold text-[#F2F0EC]">7d</td>
+              <td class="py-3.5 text-[#D9B08C] font-bold">T(n) = 2T(n/4) + n</td>
+              <td class="py-3.5 text-[#9BA6B5]">a=2, b=4, c=1</td>
+              <td class="py-3.5 text-[#F2F0EC]">1 &gt; log₄(2) = 0.5</td>
               <td class="py-3.5"><span class="px-2 py-0.5 rounded badge-teal">Caso 3</span></td>
-              <td class="py-3.5 font-bold text-[#1A2332] text-sm">Θ(n)</td>
-              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 1, 0, '7d')" class="text-[#2D8B8B] font-bold hover:underline cursor-pointer">Cargar</button></td>
+              <td class="py-3.5 font-bold text-[#F2F0EC] text-sm">Θ(n)</td>
+              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 1, 0, '7d')" class="text-[#D9B08C] font-bold hover:underline cursor-pointer">Cargar</button></td>
             </tr>
-            <tr class="hover:bg-[#F4F8F6]">
-              <td class="py-3.5 pl-2 font-bold text-[#1A2332]">7e</td>
-              <td class="py-3.5 text-[#2D8B8B] font-bold">T(n) = 2T(n/4) + n²</td>
-              <td class="py-3.5 text-[#4A5B6E]">a=2, b=4, c=2</td>
-              <td class="py-3.5 text-[#1A2332]">2 &gt; log₄(2) = 0.5</td>
+            <tr class="hover:bg-[#11161D]/85">
+              <td class="py-3.5 pl-2 font-bold text-[#F2F0EC]">7e</td>
+              <td class="py-3.5 text-[#D9B08C] font-bold">T(n) = 2T(n/4) + n²</td>
+              <td class="py-3.5 text-[#9BA6B5]">a=2, b=4, c=2</td>
+              <td class="py-3.5 text-[#F2F0EC]">2 &gt; log₄(2) = 0.5</td>
               <td class="py-3.5"><span class="px-2 py-0.5 rounded badge-teal">Caso 3</span></td>
-              <td class="py-3.5 font-bold text-[#1A2332] text-sm">Θ(n²)</td>
-              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 2, 0, '7e')" class="text-[#2D8B8B] font-bold hover:underline cursor-pointer">Cargar</button></td>
+              <td class="py-3.5 font-bold text-[#F2F0EC] text-sm">Θ(n²)</td>
+              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 2, 0, '7e')" class="text-[#D9B08C] font-bold hover:underline cursor-pointer">Cargar</button></td>
             </tr>
-            <tr class="hover:bg-[#F4F8F6]">
-              <td class="py-3.5 pl-2 font-bold text-[#1A2332]">7f</td>
-              <td class="py-3.5 text-[#2D8B8B] font-bold">T(n) = 2T(n/4) + √n lg²n</td>
-              <td class="py-3.5 text-[#4A5B6E]">a=2, b=4, c=0.5, k=2</td>
-              <td class="py-3.5 text-[#1A2332]">c == 0.5, k = 2</td>
+            <tr class="hover:bg-[#11161D]/85">
+              <td class="py-3.5 pl-2 font-bold text-[#F2F0EC]">7f</td>
+              <td class="py-3.5 text-[#D9B08C] font-bold">T(n) = 2T(n/4) + √n lg²n</td>
+              <td class="py-3.5 text-[#9BA6B5]">a=2, b=4, c=0.5, k=2</td>
+              <td class="py-3.5 text-[#F2F0EC]">c == 0.5, k = 2</td>
               <td class="py-3.5"><span class="px-2 py-0.5 rounded badge-teal">Caso 2 Ext.</span></td>
-              <td class="py-3.5 font-bold text-[#1A2332] text-sm">Θ(√n lg³n)</td>
-              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 0.5, 2, '7f')" class="text-[#2D8B8B] font-bold hover:underline cursor-pointer">Cargar</button></td>
+              <td class="py-3.5 font-bold text-[#F2F0EC] text-sm">Θ(√n lg³n)</td>
+              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(2, 4, 0.5, 2, '7f')" class="text-[#D9B08C] font-bold hover:underline cursor-pointer">Cargar</button></td>
             </tr>
-            <tr class="hover:bg-[#F4F8F6]">
-              <td class="py-3.5 pl-2 font-bold text-[#1A2332]">7g</td>
-              <td class="py-3.5 text-[#2D8B8B] font-bold">T(n) = 8T(n/4) + n²</td>
-              <td class="py-3.5 text-[#4A5B6E]">a=8, b=4, c=2</td>
-              <td class="py-3.5 text-[#1A2332]">2 &gt; log₄(8) = 1.5</td>
+            <tr class="hover:bg-[#11161D]/85">
+              <td class="py-3.5 pl-2 font-bold text-[#F2F0EC]">7g</td>
+              <td class="py-3.5 text-[#D9B08C] font-bold">T(n) = 8T(n/4) + n²</td>
+              <td class="py-3.5 text-[#9BA6B5]">a=8, b=4, c=2</td>
+              <td class="py-3.5 text-[#F2F0EC]">2 &gt; log₄(8) = 1.5</td>
               <td class="py-3.5"><span class="px-2 py-0.5 rounded badge-teal">Caso 3</span></td>
-              <td class="py-3.5 font-bold text-[#1A2332] text-sm">Θ(n²)</td>
-              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(8, 4, 2, 0, '7g')" class="text-[#2D8B8B] font-bold hover:underline cursor-pointer">Cargar</button></td>
+              <td class="py-3.5 font-bold text-[#F2F0EC] text-sm">Θ(n²)</td>
+              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(8, 4, 2, 0, '7g')" class="text-[#D9B08C] font-bold hover:underline cursor-pointer">Cargar</button></td>
             </tr>
-            <tr class="hover:bg-[#F4F8F6]">
-              <td class="py-3.5 pl-2 font-bold text-[#1A2332]">7h</td>
-              <td class="py-3.5 text-[#2D8B8B] font-bold">T(n) = 6T(n/3) + n²</td>
-              <td class="py-3.5 text-[#4A5B6E]">a=6, b=3, c=2</td>
-              <td class="py-3.5 text-[#1A2332]">2 &gt; log₃(6) ≈ 1.63</td>
+            <tr class="hover:bg-[#11161D]/85">
+              <td class="py-3.5 pl-2 font-bold text-[#F2F0EC]">7h</td>
+              <td class="py-3.5 text-[#D9B08C] font-bold">T(n) = 6T(n/3) + n²</td>
+              <td class="py-3.5 text-[#9BA6B5]">a=6, b=3, c=2</td>
+              <td class="py-3.5 text-[#F2F0EC]">2 &gt; log₃(6) ≈ 1.63</td>
               <td class="py-3.5"><span class="px-2 py-0.5 rounded badge-teal">Caso 3</span></td>
-              <td class="py-3.5 font-bold text-[#1A2332] text-sm">Θ(n²)</td>
-              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(6, 3, 2, 0, '7h')" class="text-[#2D8B8B] font-bold hover:underline cursor-pointer">Cargar</button></td>
+              <td class="py-3.5 font-bold text-[#F2F0EC] text-sm">Θ(n²)</td>
+              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(6, 3, 2, 0, '7h')" class="text-[#D9B08C] font-bold hover:underline cursor-pointer">Cargar</button></td>
             </tr>
-            <tr class="hover:bg-[#F4F8F6]">
-              <td class="py-3.5 pl-2 font-bold text-[#1A2332]">7i</td>
-              <td class="py-3.5 text-[#2D8B8B] font-bold">T(n) = 4T(n/2) + n²lg²n</td>
-              <td class="py-3.5 text-[#4A5B6E]">a=4, b=2, c=2, k=2</td>
-              <td class="py-3.5 text-[#1A2332]">c == log₂(4) = 2</td>
+            <tr class="hover:bg-[#11161D]/85">
+              <td class="py-3.5 pl-2 font-bold text-[#F2F0EC]">7i</td>
+              <td class="py-3.5 text-[#D9B08C] font-bold">T(n) = 4T(n/2) + n²lg²n</td>
+              <td class="py-3.5 text-[#9BA6B5]">a=4, b=2, c=2, k=2</td>
+              <td class="py-3.5 text-[#F2F0EC]">c == log₂(4) = 2</td>
               <td class="py-3.5"><span class="px-2 py-0.5 rounded badge-teal">Caso 2 Ext.</span></td>
-              <td class="py-3.5 font-bold text-[#1A2332] text-sm">Θ(n² lg³n)</td>
-              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(4, 2, 2, 2, '7i')" class="text-[#2D8B8B] font-bold hover:underline cursor-pointer">Cargar</button></td>
+              <td class="py-3.5 font-bold text-[#F2F0EC] text-sm">Θ(n² lg³n)</td>
+              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(4, 2, 2, 2, '7i')" class="text-[#D9B08C] font-bold hover:underline cursor-pointer">Cargar</button></td>
             </tr>
-            <tr class="hover:bg-[#F4F8F6]">
-              <td class="py-3.5 pl-2 font-bold text-[#1A2332]">7j</td>
-              <td class="py-3.5 text-[#2D8B8B] font-bold">T(n) = 3T(n/6) + n²lg²n</td>
-              <td class="py-3.5 text-[#4A5B6E]">a=3, b=6, c=2, k=2</td>
-              <td class="py-3.5 text-[#1A2332]">2 &gt; log₆(3) ≈ 0.61</td>
+            <tr class="hover:bg-[#11161D]/85">
+              <td class="py-3.5 pl-2 font-bold text-[#F2F0EC]">7j</td>
+              <td class="py-3.5 text-[#D9B08C] font-bold">T(n) = 3T(n/6) + n²lg²n</td>
+              <td class="py-3.5 text-[#9BA6B5]">a=3, b=6, c=2, k=2</td>
+              <td class="py-3.5 text-[#F2F0EC]">2 &gt; log₆(3) ≈ 0.61</td>
               <td class="py-3.5"><span class="px-2 py-0.5 rounded badge-teal">Caso 3</span></td>
-              <td class="py-3.5 font-bold text-[#1A2332] text-sm">Θ(n² lg²n)</td>
-              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(3, 6, 2, 2, '7j')" class="text-[#2D8B8B] font-bold hover:underline cursor-pointer">Cargar</button></td>
+              <td class="py-3.5 font-bold text-[#F2F0EC] text-sm">Θ(n² lg²n)</td>
+              <td class="py-3.5 text-right pr-2"><button onclick="loadPreset(3, 6, 2, 2, '7j')" class="text-[#D9B08C] font-bold hover:underline cursor-pointer">Cargar</button></td>
             </tr>
           </tbody>
         </table>
@@ -676,14 +680,14 @@
 
   </main>
 
-  <footer class="border-t border-[#2D8B8B]/15 bg-white/75 backdrop-blur-md py-10 text-center text-xs text-[#4A5B6E] relative z-10">
+  <footer class="border-t border-[#D9B08C]/15 bg-[#0D1218]/90 backdrop-blur-md py-10 text-center text-xs text-[#9BA6B5] relative z-10">
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2">
-        <span class="font-bold text-[#1A2332]">Portal de Algoritmos UNAL</span>
+        <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
       </div>
       <div class="flex items-center gap-4 text-xs">
-        <a href="index.html" class="text-[#2D8B8B] font-semibold hover:underline">← Hub Principal</a>
-        <span class="text-[#4A5B6E] font-medium">• Portal de aprendizaje UNAL</span>
+        <a href="index.html" class="text-[#D9B08C] font-semibold hover:underline">← Hub Principal</a>
+        <span class="text-[#9BA6B5] font-medium">• Portal de aprendizaje UNAL</span>
       </div>
     </div>
   </footer>
@@ -728,7 +732,7 @@
         const expStr = Number.isInteger(logVal) ? logVal.toString() : logFixed;
         resultComplexity.innerText = `Θ(n^${expStr})`;
         stepComparison.innerText = `c < log_b(a) (${c.toFixed(3)} < ${logFixed}) → Hojas ganan`;
-        stepIntuition.innerHTML = `<strong>Justificación Cormen (CLRS):</strong> Como f(n) = O(n<sup>log<sub>${b}</sub>(${a}) - ε</sup>) con ε = ${(logVal - c).toFixed(3)} &gt; 0, el trabajo en la raíz es despreciable y el costo se concentra enteramente en las hojas del nivel base. Por tanto: <strong class="text-[#2D8B8B]">T(n) = Θ(n<sup>${expStr}</sup>)</strong>.`;
+        stepIntuition.innerHTML = `<strong>Justificación Cormen (CLRS):</strong> Como f(n) = O(n<sup>log<sub>${b}</sub>(${a}) - ε</sup>) con ε = ${(logVal - c).toFixed(3)} &gt; 0, el trabajo en la raíz es despreciable y el costo se concentra enteramente en las hojas del nivel base. Por tanto: <strong class="text-[#D9B08C]">T(n) = Θ(n<sup>${expStr}</sup>)</strong>.`;
       } else if (Math.abs(c - logVal) <= epsilon) {
         caseBadge.innerText = "Caso 2: Balance Perfecto";
         let baseN = '';
@@ -741,13 +745,13 @@
         const cleanLog = logExp === 1 ? 'lg n' : `lg^${logExp} n`;
         resultComplexity.innerText = `Θ(${cleanBase}${cleanLog})`.trim();
         stepComparison.innerText = `c == log_b(a) (${c.toFixed(3)} == ${logFixed}) → Empate`;
-        stepIntuition.innerHTML = `<strong>Justificación Cormen (CLRS):</strong> f(n) = Θ(n<sup>log<sub>${b}</sub>(${a})</sup> lg<sup>${k}</sup> n). Todos los niveles del árbol de recursión aportan exactamente el mismo orden de trabajo. Multiplicamos por la altura del árbol (lg n): <strong class="text-[#2D8B8B]">T(n) = Θ(${baseN}${logTerm})</strong>.`;
+        stepIntuition.innerHTML = `<strong>Justificación Cormen (CLRS):</strong> f(n) = Θ(n<sup>log<sub>${b}</sub>(${a})</sup> lg<sup>${k}</sup> n). Todos los niveles del árbol de recursión aportan exactamente el mismo orden de trabajo. Multiplicamos por la altura del árbol (lg n): <strong class="text-[#D9B08C]">T(n) = Θ(${baseN}${logTerm})</strong>.`;
       } else {
         caseBadge.innerText = "Caso 3: Raíz Domina";
         let finalComplexity = fnStr;
         resultComplexity.innerText = finalComplexity;
         stepComparison.innerText = `c > log_b(a) (${c.toFixed(3)} > ${logFixed}) → Raíz gana`;
-        stepIntuition.innerHTML = `<strong>Justificación Cormen (CLRS):</strong> Como f(n) = Ω(n<sup>log<sub>${b}</sub>(${a}) + ε</sup>) con ε = ${(c - logVal).toFixed(3)} &gt; 0 y se satisface la condición de regularidad a·f(n/b) ≤ c·f(n) con c &lt; 1, la raíz absorbe todo el costo: <strong class="text-[#2D8B8B]">T(n) = ${finalComplexity}</strong>.`;
+        stepIntuition.innerHTML = `<strong>Justificación Cormen (CLRS):</strong> Como f(n) = Ω(n<sup>log<sub>${b}</sub>(${a}) + ε</sup>) con ε = ${(c - logVal).toFixed(3)} &gt; 0 y se satisface la condición de regularidad a·f(n/b) ≤ c·f(n) con c &lt; 1, la raíz absorbe todo el costo: <strong class="text-[#D9B08C]">T(n) = ${finalComplexity}</strong>.`;
       }
     }
 

@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Sky & Horizon Atmospheric Gradient -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="65%" y2="100%">
+      <stop offset="0%" stop-color="#0D1218" />
+      <stop offset="28%" stop-color="#18202B" />
+      <stop offset="52%" stop-color="#273240" />
+      <stop offset="72%" stop-color="#6B676D" />
+      <stop offset="88%" stop-color="#C69E7E" />
+      <stop offset="100%" stop-color="#F2D2B1" />
+    </linearGradient>
+
+    <!-- Warm Horizon Band -->
+    <linearGradient id="horizonGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2A3544" stop-opacity="0" />
+      <stop offset="55%" stop-color="#B98E6F" stop-opacity="0.45" />
+      <stop offset="85%" stop-color="#F0CBA7" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#FFE7CC" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Portal Volumetric Light -->
+    <radialGradient id="portalGlow" cx="71%" cy="62%" r="36%">
+      <stop offset="0%" stop-color="#FFF9EF" stop-opacity="1" />
+      <stop offset="22%" stop-color="#FFE1BD" stop-opacity="0.92" />
+      <stop offset="50%" stop-color="#D9A77C" stop-opacity="0.55" />
+      <stop offset="80%" stop-color="#6B5E62" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#18202B" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Left Vignette for Text Readability -->
+    <linearGradient id="leftVignette" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D1218" stop-opacity="0.82" />
+      <stop offset="38%" stop-color="#0F151D" stop-opacity="0.52" />
+      <stop offset="65%" stop-color="#141C26" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#141C26" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Archway Front & Side Shading -->
+    <linearGradient id="archFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B3644" />
+      <stop offset="50%" stop-color="#1F2733" />
+      <stop offset="100%" stop-color="#161C24" />
+    </linearGradient>
+
+    <linearGradient id="archSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3C4959" />
+      <stop offset="55%" stop-color="#4A5563" />
+      <stop offset="100%" stop-color="#C89F7D" />
+    </linearGradient>
+
+    <linearGradient id="archInnerGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7B7479" />
+      <stop offset="35%" stop-color="#D5AA86" />
+      <stop offset="72%" stop-color="#FFE0BC" />
+      <stop offset="100%" stop-color="#FFF7EA" />
+    </linearGradient>
+
+    <!-- Sphere / Orb Gradient -->
+    <radialGradient id="orbGrad" cx="72%" cy="68%" r="68%">
+      <stop offset="0%" stop-color="#FFE7CA" stop-opacity="0.95" />
+      <stop offset="32%" stop-color="#CFA688" stop-opacity="0.72" />
+      <stop offset="65%" stop-color="#4B5563" stop-opacity="0.68" />
+      <stop offset="100%" stop-color="#171E28" stop-opacity="0.88" />
+    </radialGradient>
+
+    <!-- Water Base & Reflection -->
+    <linearGradient id="waterBase" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A68773" />
+      <stop offset="28%" stop-color="#535762" />
+      <stop offset="65%" stop-color="#242C37" />
+      <stop offset="100%" stop-color="#111720" />
+    </linearGradient>
+
+    <linearGradient id="portalWaterRefl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2DF" stop-opacity="0.92" />
+      <stop offset="35%" stop-color="#E7BA91" stop-opacity="0.65" />
+      <stop offset="75%" stop-color="#8A7064" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#161D26" stop-opacity="0.05" />
+    </linearGradient>
+
+    <linearGradient id="causewayGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D1218" />
+      <stop offset="60%" stop-color="#232B36" />
+      <stop offset="100%" stop-color="#D7AE8A" />
+    </linearGradient>
+
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="cloudBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="waterBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+  </defs>
+
+  <!-- 1. SKY BACKGROUND -->
+  <rect width="1600" height="670" fill="url(#skyGrad)" />
+  <rect y="360" width="1600" height="310" fill="url(#horizonGlow)" />
+
+  <!-- Ambient Portal Light Wash -->
+  <ellipse cx="1130" cy="545" rx="560" ry="380" fill="url(#portalGlow)" />
+
+  <!-- 2. DISTANT MOUNTAINS / ISLANDS -->
+  <path d="M0 670 L180 652 L290 660 L440 628 L570 655 L740 664 L880 668 L880 670 Z" fill="#232B36" opacity="0.65" />
+  <path d="M1240 670 L1320 622 L1390 572 L1455 605 L1530 638 L1600 655 L1600 670 Z" fill="#1E2631" opacity="0.88" />
+  <path d="M1390 572 L1455 605 L1430 632 L1355 635 Z" fill="#C99F7D" opacity="0.28" />
+
+  <!-- 3. ORBITAL RING (BACK HALF) -->
+  <g transform="translate(1110, 390) rotate(-16)">
+    <path d="M -420 0 A 420 82 0 0 1 420 0" fill="none" stroke="#18202B" stroke-width="2.2" opacity="0.55" />
+  </g>
+
+  <!-- 4. MONUMENTAL ARCHWAY / PORTAL -->
+  <!-- Inner Sunlit Passage -->
+  <path d="M 1030 670 L 1030 340 A 90 120 0 0 1 1210 340 L 1210 670 Z" fill="url(#archInnerGlow)" />
+
+  <!-- Left Side Depth Face of Archway -->
+  <polygon points="945,175 1005,145 1005,670 945,670" fill="#18202A" />
+  <!-- Right Lit Edge / Perspective Side -->
+  <polygon points="1245,115 1295,148 1295,670 1245,670" fill="url(#archSide)" opacity="0.9" />
+
+  <!-- Main Archway Front Frame -->
+  <path d="M 995 670 L 995 145 L 1245 115 L 1245 670 L 1195 670 L 1195 345 C 1195 245, 1055 245, 1055 345 L 1055 670 Z" fill="url(#archFront)" />
+
+  <!-- Subtle Rim Highlights on Archway -->
+  <line x1="995" y1="145" x2="1245" y2="115" stroke="#8F9AAA" stroke-width="1.5" opacity="0.5" />
+  <line x1="1245" y1="115" x2="1245" y2="670" stroke="#F4D3B0" stroke-width="1.5" opacity="0.45" />
+
+  <!-- 5. TRANSLUCENT SPHERE / ORB INTERSECTING ARCH -->
+  <circle cx="1015" cy="375" r="145" fill="url(#orbGrad)" />
+  <circle cx="1015" cy="375" r="145" fill="none" stroke="#FFE7CC" stroke-width="1.2" opacity="0.35" />
+
+  <!-- Subtle Distant Small Moon/Orb on Left -->
+  <circle cx="555" cy="545" r="24" fill="#2A3442" />
+  <circle cx="555" cy="545" r="24" fill="url(#orbGrad)" opacity="0.55" />
+  <circle cx="1435" cy="525" r="11" fill="#2D3745" opacity="0.8" />
+
+  <!-- 6. SOFT VOLUMETRIC CLOUDS -->
+  <g filter="url(#cloudBlur)" opacity="0.72">
+    <ellipse cx="1120" cy="430" rx="140" ry="28" fill="#FFE7CC" />
+    <ellipse cx="1280" cy="405" rx="165" ry="34" fill="#E8C29E" />
+    <ellipse cx="1360" cy="390" rx="110" ry="26" fill="#525D6B" opacity="0.65" />
+    <ellipse cx="520" cy="595" rx="170" ry="28" fill="#C9A88F" opacity="0.5" />
+    <ellipse cx="640" cy="612" rx="140" ry="22" fill="#FFE4C4" opacity="0.45" />
+  </g>
+
+  <!-- 7. ORBITAL RING (FRONT HALF) -->
+  <g transform="translate(1110, 390) rotate(-16)">
+    <path d="M -420 0 A 420 82 0 0 0 420 0" fill="none" stroke="#161D26" stroke-width="2.4" opacity="0.78" />
+    <path d="M -420 0 A 420 82 0 0 0 420 0" fill="none" stroke="#F3D5B5" stroke-width="0.8" opacity="0.35" />
+  </g>
+
+  <!-- 8. REFLECTIVE WATER SURFACE -->
+  <rect y="670" width="1600" height="230" fill="url(#waterBase)" />
+
+  <!-- Portal & Archway Water Reflections -->
+  <g filter="url(#waterBlur)" opacity="0.85">
+    <!-- Arch Pillars Reflection -->
+    <rect x="995" y="670" width="60" height="230" fill="#18202A" opacity="0.72" />
+    <rect x="1195" y="670" width="55" height="230" fill="#1A222D" opacity="0.72" />
+    <!-- Glowing Portal Light Reflection -->
+    <rect x="1055" y="670" width="140" height="230" fill="url(#portalWaterRefl)" />
+    <!-- Orb Reflection -->
+    <ellipse cx="1015" cy="790" rx="135" ry="85" fill="#B58E72" opacity="0.22" />
+  </g>
+
+  <!-- Crisp Water Ripple Lines -->
+  <g stroke="#FFE5C8" stroke-linecap="round" opacity="0.26">
+    <line x1="940" y1="686" x2="1280" y2="686" stroke-width="1.5" />
+    <line x1="980" y1="704" x2="1260" y2="704" stroke-width="1.2" />
+    <line x1="890" y1="726" x2="1320" y2="726" stroke-width="1" />
+    <line x1="1010" y1="752" x2="1230" y2="752" stroke-width="1.4" />
+    <line x1="960" y1="785" x2="1270" y2="785" stroke-width="1.1" />
+    <line x1="1020" y1="825" x2="1210" y2="825" stroke-width="1.3" />
+    <line x1="360" y1="710" x2="620" y2="710" stroke-width="0.9" opacity="0.4" />
+    <line x1="420" y1="745" x2="680" y2="745" stroke-width="0.8" opacity="0.35" />
+  </g>
+
+  <!-- 9. PERSPECTIVE CAUSEWAY & SILHOUETTED FIGURE -->
+  <!-- Distant Horizontal Pier -->
+  <rect x="390" y="668" width="290" height="8" fill="#18202A" opacity="0.85" />
+  <!-- Main Diagonal Walkway -->
+  <polygon points="150,900 320,900 1125,670 1100,670" fill="url(#causewayGrad)" opacity="0.92" />
+
+  <!-- Small Figure Standing on Walkway -->
+  <g transform="translate(835, 622)">
+    <!-- Figure Reflection -->
+    <g transform="translate(0, 95) scale(1, -0.75)" opacity="0.35">
+      <circle cx="0" cy="0" r="4.5" fill="#111720" />
+      <path d="M -6 6 L 6 6 L 8 36 L 4 36 L 3 56 L -3 56 L -4 36 L -8 36 Z" fill="#111720" />
+    </g>
+    <!-- Actual Figure Silhouette -->
+    <circle cx="0" cy="4" r="4.5" fill="#0F141B" />
+    <path d="M -6 10 L 6 10 L 8 38 L 4 38 L 3 58 L -3 58 L -4 38 L -8 38 Z" fill="#0F141B" />
+  </g>
+
+  <!-- 10. LEFT VIGNETTE OVERLAY FOR TEXT CONTRAST -->
+  <rect width="1600" height="900" fill="url(#leftVignette)" />
+</svg>
