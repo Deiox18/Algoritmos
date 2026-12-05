@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Divide y Vencerás, Heaps & Ordenamientos Lineales | Portal Algoritmos UNAL</title>
+  <title>Heaps, QuickSort y Lineales | Portal Algoritmos UNAL</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -12,105 +12,48 @@
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-    
-    :root {
-      --color-deep-navy: #F2F0EC;
-      --color-teal: #D9B08C;
-      --color-teal-hover: #F3D5B5;
-      --color-seafoam: #D9B08C;
-      --color-cream: #F2F0EC;
-      --color-bg-base: #11161D;
-    }
-
     body {
-      background-color: var(--color-bg-base);
-      color: var(--color-deep-navy);
+      background-color: #11161D;
+      color: #F2F0EC;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    }
-
-    .ocean-card {
-      background: rgba(24, 32, 43, 0.88); backdrop-filter: blur(12px);
-      border: 1px solid rgba(217, 176, 140, 0.16);
-      border-radius: 1.25rem;
-      box-shadow: 0 4px 20px -4px rgba(26, 35, 50, 0.05);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .ocean-card:hover {
-      border-color: rgba(217, 176, 140, 0.42);
-      box-shadow: 0 16px 32px -8px rgba(26, 35, 50, 0.08);
-    }
-
-    .badge-teal {
-      background-color: rgba(217, 176, 140, 0.12);
-      color: #D9B08C;
-      border: 1px solid rgba(217, 176, 140, 0.25);
     }
     html, body { overflow-x: hidden; max-width: 100%; }
     .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-bottom: 4px; }
     pre { max-width: 100%; }
+    .ocean-card {
+      background: rgba(24, 32, 43, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 176, 140, 0.16);
+      border-radius: 1.25rem;
+      min-width: 0;
+      box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.4);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ocean-card:hover { border-color: rgba(217, 176, 140, 0.42); }
   </style>
 </head>
-<body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#F2F0EC]">
+<body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#11161D]">
 
   <div class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D9B08C]/40 via-[#F3D5B5]/70 to-[#D9B08C]/40 z-50"></div>
 
-  <!-- DECORATIVE CORNER GRADIENTS & FOAM SPRAY -->
-  <div class="absolute top-0 right-0 w-full max-w-[420px] md:max-w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
-    <div class="absolute -top-24 -right-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#D9B08C]/15 via-[#6B676D]/15 to-transparent blur-3xl"></div>
-    <svg class="absolute top-0 right-0 w-full h-full text-[#D9B08C] opacity-45" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="algoWaveGradTop" x1="600" y1="0" x2="200" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0D1218" stop-opacity="0.75" />
-          <stop offset="35%" stop-color="#D9B08C" stop-opacity="0.65" />
-          <stop offset="70%" stop-color="#F3D5B5" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#11161D" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M600 0H280C340 90 410 140 460 210C510 280 530 380 600 440V0Z" fill="url(#algoWaveGradTop)" />
-      <g fill="#D9B08C" fill-opacity="0.65">
-        <circle cx="490" cy="80" r="3.5" /><circle cx="460" cy="110" r="2" /><circle cx="530" cy="120" r="4" />
-        <circle cx="440" cy="140" r="2.5" /><circle cx="475" cy="170" r="3" /><circle cx="510" cy="190" r="4.5" />
-      </g>
-    </svg>
-  </div>
-
-  <div class="absolute bottom-0 left-0 w-full max-w-[420px] md:max-w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
-    <div class="absolute -bottom-24 -left-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-[#D9B08C]/15 via-[#6B676D]/15 to-transparent blur-3xl"></div>
-    <svg class="absolute bottom-0 left-0 w-full h-full text-[#D9B08C] opacity-45 transform rotate-180" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="algoWaveGradBottom" x1="600" y1="0" x2="200" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0D1218" stop-opacity="0.75" />
-          <stop offset="35%" stop-color="#D9B08C" stop-opacity="0.65" />
-          <stop offset="70%" stop-color="#F3D5B5" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#11161D" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M600 0H280C340 90 410 140 460 210C510 280 530 380 600 440V0Z" fill="url(#algoWaveGradBottom)" />
-      <g fill="#D9B08C" fill-opacity="0.65">
-        <circle cx="490" cy="80" r="3.5" /><circle cx="460" cy="110" r="2" /><circle cx="530" cy="120" r="4" />
-        <circle cx="440" cy="140" r="2.5" /><circle cx="475" cy="170" r="3" /><circle cx="510" cy="190" r="4.5" />
-      </g>
-    </svg>
-  </div>
-
   <!-- HEADER -->
-  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/80 backdrop-blur-md sticky top-0 z-40">
+  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/85 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] shadow-md shadow-[#D9B08C]/20 text-lg group-hover:scale-105 transition-transform">
-          ⊞
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] text-base sm:text-lg group-hover:scale-105 transition-transform">
+          𝒪
         </div>
-        <div>
-          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
-          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5]">Algoritmos & Heaps</span>
+        <div class="min-w-0">
+          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors block truncate">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
+          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5] truncate">Unidades 1.4 &amp; 1.5</span>
         </div>
       </a>
 
       <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#9BA6B5]">
-        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Volver al Hub</a>
-        <a href="#divide-y-venceras" class="hover:text-[#D9B08C] transition-colors">1.3 Divide & Vencerás</a>
-        <a href="#heaps-quicksort" class="hover:text-[#D9B08C] transition-colors">1.4 Heaps & QuickSort</a>
-        <a href="#ordenamiento-lineal" class="hover:text-[#D9B08C] transition-colors">1.5 Ordenamiento Lineal</a>
+        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Hub</a>
+        <a href="#heaps" class="hover:text-[#D9B08C] transition-colors">Heaps &amp; Prioridad</a>
+        <a href="#quicksort" class="hover:text-[#D9B08C] transition-colors">QuickSort</a>
+        <a href="#lineales" class="hover:text-[#D9B08C] transition-colors">Ordenamiento Lineal</a>
       </nav>
 
       <a href="quiz.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-[#D9B08C]/12 text-[#D9B08C] hover:bg-[#D9B08C]/25 transition border border-[#D9B08C]/20 flex items-center gap-1.5">
@@ -124,174 +67,143 @@
     <!-- HERO -->
     <div class="mb-14 text-center max-w-3xl mx-auto">
       <span class="px-3 py-1 rounded-full bg-[#D9B08C]/12 border border-[#D9B08C]/30 text-[#D9B08C] text-xs font-mono font-bold mb-4 inline-block">
-        Módulo Temático 04 • Syllabus Oficial
+        Unidades 1.4 &amp; 1.5 • Parcial 3 UNAL
       </span>
       <h1 class="text-4xl md:text-5xl font-black text-[#F2F0EC] mb-4">
-        Algoritmos, Heaps & Ordenamientos
+        Montículos (Heaps), QuickSort &amp; Ordenamiento Lineal
       </h1>
       <p class="text-[#9BA6B5] text-sm md:text-base leading-relaxed">
-        El desglose completo de las Unidades 1.3, 1.4 y 1.5: análisis de complejidad, casos óptimos/peores y cotas teóricas de comparación.
+        Todo lo que no entró en el parcial pasado y entra ahora: cómo funcionan los Heaps en arreglos 0-indexados, por qué QuickSort es rápido en promedio y cómo romper la barrera \(\Omega(n \lg n)\).
       </p>
     </div>
 
-    <!-- UNIDAD 1.3: DIVIDE Y VENCERÁS -->
-    <section id="divide-y-venceras" class="ocean-card p-8 md:p-10 mb-16 scroll-mt-28">
+    <!-- 1.4 HEAPS & COLAS DE PRIORIDAD -->
+    <section id="heaps" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center text-xl font-bold">
-          ⚡
+        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
+          <i data-lucide="git-branch" class="w-6 h-6"></i>
         </div>
         <div>
-          <span class="text-xs font-mono uppercase text-[#D9B08C] font-bold">Unidad 1.3</span>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">Algoritmos de Divide y Vencerás</h2>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">1.4 Montículos (Heaps) &amp; Colas de Prioridad</h2>
+          <span class="text-xs text-[#9BA6B5] font-mono">Un árbol binario guardado dentro de una lista normal de Python</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#9BA6B5]">
-        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <h3 class="text-[#F2F0EC] font-bold text-sm mb-1 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#D9B08C]"></span> Merge Sort (Ordenamiento por Mezcla)
-          </h3>
-          <p class="mb-2">Divide el arreglo en 2 mitades de \(n/2\), las ordena recursivamente y las mezcla en tiempo lineal \(\Theta(n)\).</p>
-          <div class="font-mono text-[#F2F0EC] font-bold bg-[#18202B] p-2 rounded border border-[#D9B08C]/15">
-            T(n) = 2T(n/2) + Θ(n) → Θ(n lg n) en todo caso.
-          </div>
-          <span class="text-[#9BA6B5] text-[11px] block mt-1">• Estable • Memoria adicional: \(\Theta(n)\).</span>
-        </div>
-
-        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <h3 class="text-[#F2F0EC] font-bold text-sm mb-1 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#D9B08C]"></span> Búsqueda Binaria
-          </h3>
-          <p class="mb-2">Compara con el elemento medio de un arreglo previamente ordenado y descarta la mitad.</p>
-          <div class="font-mono text-[#F2F0EC] font-bold bg-[#18202B] p-2 rounded border border-[#D9B08C]/15">
-            T(n) = T(n/2) + Θ(1) → Θ(lg n).
-          </div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <h3 class="text-[#F2F0EC] font-bold text-sm mb-1 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#D9B08C]"></span> Multiplicación de Karatsuba
-          </h3>
-          <p class="mb-2">Multiplica enteros de \(n\) bits usando un truco algebraico que reduce de 4 a <strong>3 multiplicaciones recursivas</strong> de tamaño \(n/2\).</p>
-          <div class="font-mono text-[#F2F0EC] font-bold bg-[#18202B] p-2 rounded border border-[#D9B08C]/15">
-            T(n) = 3T(n/2) + Θ(n) → Θ(n^(log_2 3)) ≈ Θ(n^1.585).
-          </div>
-          <span class="text-[#9BA6B5] text-[11px] block mt-1">• Supera el método escolar \(\Theta(n^2)\).</span>
-        </div>
-
-        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <h3 class="text-[#F2F0EC] font-bold text-sm mb-1 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#D9B08C]"></span> Multiplicación Matricial de Strassen
-          </h3>
-          <p class="mb-2">Multiplica matrices cuadradas de \(n \times n\) realizando <strong>7 multiplicaciones</strong> de bloques de \(n/2 \times n/2\) en vez de 8.</p>
-          <div class="font-mono text-[#F2F0EC] font-bold bg-[#18202B] p-2 rounded border border-[#D9B08C]/15">
-            T(n) = 7T(n/2) + Θ(n²) → Θ(n^(log_2 7)) ≈ Θ(n^2.807).
-          </div>
-          <span class="text-[#9BA6B5] text-[11px] block mt-1">• Supera el límite de \(\Theta(n^3)\).</span>
-        </div>
-
-        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15 md:col-span-2">
-          <h3 class="text-[#F2F0EC] font-bold text-sm mb-1 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#D9B08C]"></span> Problema del Par Más Próximo (Closest Pair of Points)
-          </h3>
-          <p class="mb-2">Encuentra los dos puntos con menor distancia euclidiana en el plano 2D.</p>
-          <p class="text-[#9BA6B5] mb-2">
-            <strong>Estrategia D&V:</strong> Se ordenan por \(x\) y se divide con una recta vertical. Se calcula la distancia mínima \(d = \min(d_{izq}, d_{der})\). Solo se verifican los puntos dentro de una franja central de ancho \(2d\); en esa franja cada punto solo se compara con a lo sumo 7 vecinos ordenados por \(y\).
-          </p>
-          <div class="font-mono text-[#F2F0EC] font-bold bg-[#18202B] p-2 rounded border border-[#D9B08C]/15 inline-block">
-            T(n) = 2T(n/2) + Θ(n) → Θ(n lg n).
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- UNIDAD 1.4: HEAPS & QUICKSORT -->
-    <section id="heaps-quicksort" class="ocean-card p-8 md:p-10 mb-16 bg-[#18202B] border-[#D9B08C]/20 scroll-mt-28">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center text-xl font-bold">
-          <i data-lucide="layers" class="w-7 h-7"></i>
-        </div>
-        <div>
-          <span class="text-xs font-mono uppercase text-[#D9B08C] font-bold">Unidad 1.4</span>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">Montículos (Heaps) & QuickSort</h2>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#9BA6B5] mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 text-xs text-[#9BA6B5]">
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <h3 class="text-[#F2F0EC] font-bold text-sm mb-2 text-[#D9B08C]">Max-Heap & Heapsort</h3>
-          <ul class="space-y-1.5 font-mono text-[11px] mb-3 text-[#F2F0EC]">
-            <li>• <strong>Propiedad Max-Heap:</strong> \(A[\text{parent}(i)] \ge A[i]\). La raíz es siempre el máximo.</li>
-            <li>• <strong>Max-Heapify:</strong> Restaura la propiedad descendiendo: \(\mathcal{O}(\lg n)\).</li>
-            <li>• <strong>Build-Max-Heap:</strong> ¡Pregunta fija de examen! Demostración de costo lineal:
-              $$\sum_{h=0}^{\lfloor \lg n \rfloor} \left\lceil \frac{n}{2^{h+1}} \right\rceil \mathcal{O}(h) = \mathcal{O}\left(n \sum_{h=0}^\infty \frac{h}{2^h}\right) = \mathcal{O}(n)$$
-            </li>
-            <li>• <strong>Heapsort:</strong> Construye el heap (\(O(n)\)) y extrae el máximo \(n-1\) veces (\(n \lg n\)): <strong class="text-[#D9B08C]">\(\Theta(n \lg n)\) siempre</strong>. Es in-place y no estable.</li>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Fórmulas clave en 0-index (Python)</strong>
+          <ul class="space-y-2 leading-relaxed font-mono">
+            <li>• <span class="text-[#F2F0EC]">Padre(i)</span> = <code>(i - 1) // 2</code></li>
+            <li>• <span class="text-[#F2F0EC]">Hijo Izquierdo(i)</span> = <code>2 * i + 1</code></li>
+            <li>• <span class="text-[#F2F0EC]">Hijo Derecho(i)</span> = <code>2 * i + 2</code></li>
           </ul>
+          <p class="mt-3 leading-relaxed">En un <strong class="text-[#F2F0EC]">Max-Heap</strong>, todo padre cumple <code>A[Padre(i)] &gt;= A[i]</code>, así que el elemento más grande siempre está en <code>A[0]</code>.</p>
         </div>
 
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <h3 class="text-[#F2F0EC] font-bold text-sm mb-2 text-[#D9B08C]">QuickSort & Pivoteo</h3>
-          <p class="mb-2">El algoritmo in-situ más rápido en la práctica gracias al principio de localidad de memoria caché.</p>
-          <ul class="space-y-1.5 font-mono text-[11px] mb-3 text-[#F2F0EC]">
-            <li>• <strong>Partición (Lomuto o Hoare):</strong> Ubica el pivote en su posición final en \(\Theta(n)\).</li>
-            <li>• <strong>Mejor caso:</strong> Partición equilibrada 50-50 \(\implies T(n) = 2T(n/2) + \Theta(n) = \Theta(n \lg n)\).</li>
-            <li>• <strong>Peor caso:</strong> Partición desbalanceada \(0\) y \(n-1\) (ocurre con arreglos ya ordenados si el pivote es el último elemento) \(\implies T(n) = T(n-1) + \Theta(n) = \Theta(n^2)\).</li>
-            <li>• <strong>Randomized QuickSort (Pivoteo aleatorio):</strong> Intercambia el pivote con un elemento al azar antes de particionar. Garantiza un tiempo esperado de \(\Theta(n \lg n)\) independientemente del orden inicial.</li>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Complejidades de Heapsort y Cola de Prioridad</strong>
+          <ul class="space-y-1.5 leading-relaxed">
+            <li>• <strong>MAX-HEAPIFY:</strong> \(O(\lg n)\) — baja un elemento mal ubicado hasta su lugar.</li>
+            <li>• <strong>BUILD-MAX-HEAP:</strong> \(O(n)\) lineal — construye el heap desde <code>n//2 - 1</code> hasta <code>0</code>.</li>
+            <li>• <strong>HEAPSORT:</strong> \(O(n \lg n)\) en <strong>todos</strong> los casos (peor, promedio y mejor) e <em>in-place</em> \(O(1)\) espacio extra.</li>
+            <li>• <strong>Cola de Prioridad (Max-Heap):</strong> <code>MAXIMUM</code> en \(O(1)\), <code>EXTRACT-MAX</code> e <code>INSERT</code> en \(O(\lg n)\).</li>
           </ul>
         </div>
       </div>
+
+      <div class="p-5 rounded-xl bg-[#0B0F14] border border-[#D9B08C]/25">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-mono font-bold text-[#F3D5B5]">Cola de Prioridad en Python (0 imports) — Extraer Máximo e Insertar</span>
+          <a href="vpl-python.html" class="text-[11px] font-mono text-[#D9B08C] hover:underline">Ver Heapsort completo →</a>
+        </div>
+        <pre class="text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed"><code>def extraer_max(A):
+    # 1. El maximo siempre esta en A[0]
+    maximo = A[0]
+    # 2. Ponemos el ultimo elemento en la raiz y achicamos la lista
+    A[0] = A.pop()
+    # 3. Bajamos la nueva raiz con max_heapify(A, len(A), 0)
+    if len(A) &gt; 0:
+        max_heapify(A, len(A), 0)
+    return maximo
+
+def insertar_heap(A, clave):
+    # 1. Lo agregamos al final
+    A.append(clave)
+    i = len(A) - 1
+    # 2. Mientras sea mayor que su padre, lo subimos ("flota")
+    while i &gt; 0 and A[(i - 1) // 2] &lt; A[i]:
+        padre = (i - 1) // 2
+        A[i], A[padre] = A[padre], A[i]
+        i = padre</code></pre>
+      </div>
     </section>
 
-    <!-- UNIDAD 1.5: ORDENAMIENTO EN TIEMPO LINEAL -->
-    <section id="ordenamiento-lineal" class="ocean-card p-8 md:p-10 mb-20 bg-[#18202B] border-[#D9B08C]/20 scroll-mt-28">
+    <!-- 1.4 QUICKSORT -->
+    <section id="quicksort" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center text-xl font-bold">
-          ⚡
+        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
+          <i data-lucide="split" class="w-6 h-6"></i>
         </div>
         <div>
-          <span class="text-xs font-mono uppercase text-[#D9B08C] font-bold">Unidad 1.5</span>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">Ordenamientos en Tiempo Lineal & Cota Inferior</h2>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">QuickSort: Pivoteo Determinista vs Aleatorio</h2>
+          <span class="text-xs text-[#9BA6B5] font-mono">Divide y Vencerás donde el trabajo pesado ocurre en la partición</span>
         </div>
       </div>
 
-      <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15 text-xs text-[#9BA6B5] mb-6">
-        <h3 class="text-[#D9B08C] font-bold font-mono text-sm mb-2">
-          Teorema de la Cota Inferior: Ningún ordenamiento por comparación puede ser más rápido que Ω(n lg n)
-        </h3>
-        <p class="mb-2">
-          <strong>Demostración formal (Árbol de Decisión):</strong>
-        </p>
-        <ol class="list-decimal list-inside space-y-1.5 font-mono text-[11px] text-[#F2F0EC]">
-          <li>Para ordenar \(n\) elementos distintos existen \(n!\) permutaciones posibles.</li>
-          <li>Cada hoja del árbol de decisión representa una permutación posible. Por lo tanto, el árbol debe tener al menos \(L \ge n!\) hojas.</li>
-          <li>Un árbol binario de altura \(h\) tiene a lo sumo \(2^h\) hojas. En consecuencia: \(2^h \ge L \ge n!\).</li>
-          <li>Tomando logaritmo base 2: \(h \ge \lg(n!)\).</li>
-          <li>Por la fórmula de aproximación de Stirling: \(\lg(n!) = \sum_{k=1}^n \lg k \ge \int_1^n \lg x \, dx = \Theta(n \lg n)\).</li>
-          <li><strong>Conclusión:</strong> La altura del árbol es \(h = \Omega(n \lg n)\), lo que representa el número mínimo de comparaciones en el peor caso.</li>
-        </ol>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-[#9BA6B5] mb-6">
+        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] block mb-1">Peor Caso: \(\Theta(n^2)\)</strong>
+          <p>Ocurre cuando el arreglo ya está ordenado (ascendente o descendente) y usamos pivote determinista (el último). La partición queda de \(n-1\) y \(0\).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] block mb-1">Caso Promedio / Esperado: \(\Theta(n \lg n)\)</strong>
+          <p>Incluso con particiones desbalanceadas de proporción constante (como 9:1), la altura del árbol sigue siendo \(O(\lg n)\).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] block mb-1">Pivoteo Aleatorio</strong>
+          <p>Intercambia <code>A[r]</code> con un índice aleatorio entre <code>p</code> y <code>r</code> antes de particionar. Ninguna entrada fija puede forzar el peor caso.</p>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
-        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <span class="text-[#D9B08C] font-bold block mb-1">Counting Sort (Conteo)</span>
-          <span class="text-[#9BA6B5] block mb-2">Cuenta la frecuencia de cada valor en un rango \([0, k]\).</span>
-          <div class="text-[#F2F0EC] font-bold">Complejidad: Θ(n + k)</div>
-          <span class="text-[#9BA6B5] text-[10px] block mt-1">• Estable • Espacio: O(k)</span>
+      <div class="p-4 rounded-xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-xs text-[#F2F0EC]">
+        <strong class="text-[#F3D5B5]">Traza rápida de Partition(A, p, r) en papel:</strong> Si <code>A = [2, 8, 7, 1, 3, 5, 6, 4]</code>, el pivote es <code>4</code>. Los menores (<code>2, 1, 3</code>) pasan a la izquierda, <code>4</code> queda en el índice <code>3</code>, y los mayores (<code>8, 7, 5, 6</code>) quedan a la derecha.
+      </div>
+    </section>
+
+    <!-- 1.5 ORDENAMIENTO EN TIEMPO LINEAL -->
+    <section id="lineales" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
+          <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">1.5 Ordenamiento en Tiempo Lineal</h2>
+          <span class="text-xs text-[#9BA6B5] font-mono">¿Por qué ningún algoritmo por comparaciones baja de \(n \lg n\)?</span>
+        </div>
+      </div>
+
+      <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/20 text-xs text-[#9BA6B5] mb-6">
+        <strong class="text-[#D9B08C] text-sm block mb-1">Cota Inferior \(\Omega(n \lg n)\) por Árbol de Decisión</strong>
+        <p class="leading-relaxed">Cualquier algoritmo basado en comparaciones (MergeSort, Heapsort, QuickSort) puede modelarse como un árbol binario con al menos \(n!\) hojas (todas las permutaciones posibles). La altura mínima de ese árbol es \(\lg(n!) = \Omega(n \lg n)\).</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#9BA6B5]">
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Counting Sort</strong>
+          <p class="mb-2"><strong>Complejidad:</strong> \(\Theta(n + k)\) donde \(k = \max(A)\).</p>
+          <p class="leading-relaxed">Solo sirve para enteros en un rango pequeño \([0..k]\). Es <strong>estable</strong> porque llena el arreglo de salida de atrás hacia adelante.</p>
         </div>
 
-        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <span class="text-[#D9B08C] font-bold block mb-1">Radix Sort</span>
-          <span class="text-[#9BA6B5] block mb-2">Ordena dígito por dígito desde el menos significativo (LSD) usando Counting Sort como subrutina.</span>
-          <div class="text-[#F2F0EC] font-bold">Complejidad: Θ(d(n + k))</div>
-          <span class="text-[#9BA6B5] text-[10px] block mt-1">• Requiere subrutina estable</span>
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Radix Sort</strong>
+          <p class="mb-2"><strong>Complejidad:</strong> \(\Theta(d(n + k))\) para \(d\) dígitos.</p>
+          <p class="leading-relaxed">Ordena dígito por dígito desde el <strong>menos significativo</strong> al más significativo usando un algoritmo estable (como Counting Sort) en cada dígito.</p>
         </div>
 
-        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <span class="text-[#D9B08C] font-bold block mb-1">Bucket Sort (Casilleros)</span>
-          <span class="text-[#9BA6B5] block mb-2">Distribuye los números en casilleros de \([0, 1)\) y ordena cada casillero.</span>
-          <div class="text-[#F2F0EC] font-bold">Promedio: Θ(n)</div>
-          <span class="text-[#9BA6B5] text-[10px] block mt-1">• Asume distribución uniforme</span>
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Bucket Sort</strong>
+          <p class="mb-2"><strong>Complejidad promedio:</strong> \(\Theta(n)\).</p>
+          <p class="leading-relaxed">Asume entrada distribuida uniformemente en \([0, 1)\). Reparte los datos en \(n\) cubetas, ordena cada cubeta (Insertion Sort) y concatena.</p>
         </div>
       </div>
     </section>
@@ -300,33 +212,14 @@
 
   <footer class="border-t border-[#D9B08C]/15 bg-[#0D1218]/90 backdrop-blur-md py-10 text-center text-xs text-[#9BA6B5] relative z-10">
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
-      </div>
-      <div class="flex items-center gap-4 text-xs">
+      <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
+      <div class="flex items-center gap-4">
         <a href="index.html" class="text-[#D9B08C] font-semibold hover:underline">← Hub Principal</a>
-        <span class="text-[#9BA6B5] font-medium">• Portal de aprendizaje UNAL</span>
+        <span>• Portal de aprendizaje UNAL</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    lucide.createIcons();
-
-    function renderKaTeX() {
-      if (window.renderMathInElement) {
-        renderMathInElement(document.body, {
-          delimiters: [
-            {left: '$$', right: '$$', display: true},
-            {left: '\\[', right: '\\]', display: true},
-            {left: '\\(', right: '\\)', display: false}
-          ],
-          throwOnError: false
-        });
-      }
-    }
-    window.addEventListener('DOMContentLoaded', renderKaTeX);
-    window.addEventListener('load', renderKaTeX);
-  </script>
+  <script>lucide.createIcons();</script>
 </body>
 </html>

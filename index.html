@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal de Algoritmos UNAL</title>
+  <title>Portal de Algoritmos UNAL | Parcial 3</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- KaTeX -->
@@ -27,6 +27,11 @@
       --eos-border: rgba(217, 176, 140, 0.16);
     }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     body {
       background-color: var(--eos-bg);
       color: var(--eos-text);
@@ -38,6 +43,7 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--eos-border);
       border-radius: 1.25rem;
+      min-width: 0;
       box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
       transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -62,7 +68,7 @@
 <body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#11161D]">
 
   <!-- NAVIGATION BAR (EOSAI Minimalist Glass) -->
-  <header class="fixed top-0 left-0 right-0 border-b border-white/10 bg-[#11161D]/70 backdrop-blur-md z-50">
+  <header class="fixed top-0 left-0 right-0 border-b border-white/10 bg-[#11161D]/75 backdrop-blur-md z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
       <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
         <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full border border-[#D9B08C]/50 bg-[#18202B] flex items-center justify-center font-bold text-[#D9B08C] text-sm sm:text-base group-hover:scale-105 group-hover:border-[#D9B08C] transition-all">
@@ -70,23 +76,24 @@
         </div>
         <div class="min-w-0">
           <span class="text-sm sm:text-lg font-semibold tracking-[0.06em] sm:tracking-[0.18em] uppercase text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors block truncate">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
-          <span class="text-[9px] sm:text-[10px] block font-mono uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#9BA6B5]">UNAL • Parcial 2</span>
+          <span class="text-[9px] sm:text-[10px] block font-mono uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#9BA6B5]">UNAL • Parcial 3 • 16 Dic</span>
         </div>
       </a>
 
       <!-- Global Navigation Pages -->
-      <nav class="hidden lg:flex items-center gap-7 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9BA6B5]">
-        <a href="teorema-maestro.html" class="hover:text-[#F2F0EC] transition-colors">Teorema Maestro</a>
-        <a href="invariantes.html" class="hover:text-[#F2F0EC] transition-colors">Invariantes</a>
-        <a href="recurrencias-arbol-sustitucion.html" class="hover:text-[#F2F0EC] transition-colors">Árbol & Sustitución</a>
-        <a href="algoritmos-ordenamiento.html" class="hover:text-[#F2F0EC] transition-colors">Algoritmos & Heaps</a>
-        <a href="vpl-python.html" class="text-[#D9B08C] hover:text-[#F3D5B5] transition-colors">VPL Python</a>
+      <nav class="hidden lg:flex items-center gap-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9BA6B5]">
+        <a href="vpl-python.html" class="text-[#D9B08C] hover:text-[#F3D5B5] transition-colors">Códigos Python</a>
+        <a href="algoritmos-ordenamiento.html" class="hover:text-[#F2F0EC] transition-colors">Heaps & QuickSort</a>
+        <a href="grafos.html" class="hover:text-[#F2F0EC] transition-colors">Grafos</a>
+        <a href="voraces.html" class="hover:text-[#F2F0EC] transition-colors">Voraces</a>
+        <a href="programacion-dinamica.html" class="hover:text-[#F2F0EC] transition-colors">Dinámica</a>
+        <a href="complejidad-np.html" class="hover:text-[#F2F0EC] transition-colors">Complejidad NP</a>
       </nav>
 
       <div class="flex items-center shrink-0">
         <a href="quiz.html" class="px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold btn-eos active:scale-95 flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
-          <span class="hidden sm:inline">Simulador Parcial</span>
+          <span class="hidden sm:inline">Simulador Parcial 3</span>
           <span class="sm:hidden">Simulador</span>
         </a>
       </div>
@@ -94,36 +101,45 @@
   </header>
 
   <!-- HERO SECTION (EOSAI Full-Bleed Architectural Aesthetic) -->
-  <section class="relative min-h-[92vh] flex items-center overflow-hidden pt-20">
+  <section class="relative min-h-[88vh] flex items-center overflow-hidden pt-20">
     <!-- Atmospheric Background Image -->
     <div class="absolute inset-0 z-0">
       <img src="assets/hero-eosai.svg" alt="Portal arquitectónico sobre agua en calma" class="w-full h-full object-cover object-center scale-[1.01]" />
-      <!-- Bottom fade into page background -->
-      <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#11161D] via-[#11161D]/70 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#11161D] via-[#11161D]/75 to-transparent"></div>
     </div>
 
     <!-- Hero Content -->
-    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-20">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-16">
       <div class="max-w-xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D9B08C]/15 border border-[#D9B08C]/35 text-[#F3D5B5] text-[11px] font-mono font-semibold uppercase tracking-wider mb-6">
+          Parcial Final • Miércoles 16 de Diciembre
+        </span>
+
         <h1 class="text-5xl sm:text-6xl md:text-7xl font-light tracking-tight text-[#F2F0EC] leading-[1.08] mb-8">
           Dominando <br>
-          el <span class="text-[#D9B08C] font-normal">Parcial 2.</span>
+          el <span class="text-[#D9B08C] font-normal">Parcial 3.</span>
         </h1>
 
         <div class="w-10 h-px bg-[#D9B08C]/60 mb-6"></div>
 
         <p class="text-[#C7CFD9] text-sm md:text-base leading-relaxed font-light max-w-md mb-10">
-          Guía estructurada de estudio para Algoritmos UNAL: <strong class="text-[#F2F0EC] font-medium">Teorema Maestro</strong>, <strong class="text-[#F2F0EC] font-medium">Invariantes de Ciclo</strong>, <strong class="text-[#F2F0EC] font-medium">Árbol de Recursión</strong>, <strong class="text-[#F2F0EC] font-medium">Heaps</strong> y los <strong class="text-[#D9B08C] font-medium">10 Códigos VPL</strong>.
+          Guía completa paso a paso con énfasis en <strong class="text-[#F2F0EC] font-medium">código Python en papel y sin imports</strong>: <strong class="text-[#F2F0EC] font-medium">Heaps &amp; QuickSort</strong>, <strong class="text-[#F2F0EC] font-medium">Grafos</strong>, <strong class="text-[#F2F0EC] font-medium">Voraces</strong>, <strong class="text-[#F2F0EC] font-medium">Programación Dinámica</strong> y <strong class="text-[#D9B08C] font-medium">Complejidad NP</strong>.
         </p>
 
-        <a href="#modulos" class="inline-flex items-center gap-4 group">
-          <span class="w-12 h-12 rounded-full border border-white/30 group-hover:border-[#D9B08C] group-hover:bg-[#D9B08C]/10 flex items-center justify-center transition-all">
-            <i data-lucide="arrow-right" class="w-4 h-4 text-[#F2F0EC] group-hover:text-[#D9B08C] group-hover:translate-x-0.5 transition-all"></i>
-          </span>
-          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors">
-            Explorar Módulos
-          </span>
-        </a>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="#modulos" class="inline-flex items-center gap-4 group">
+            <span class="w-12 h-12 rounded-full border border-white/30 group-hover:border-[#D9B08C] group-hover:bg-[#D9B08C]/10 flex items-center justify-center transition-all">
+              <i data-lucide="arrow-right" class="w-4 h-4 text-[#F2F0EC] group-hover:text-[#D9B08C] group-hover:translate-x-0.5 transition-all"></i>
+            </span>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors">
+              Explorar Módulos
+            </span>
+          </a>
+
+          <a href="vpl-python.html" class="px-5 py-2.5 rounded-full text-xs font-bold btn-eos flex items-center gap-2">
+            <i data-lucide="terminal" class="w-4 h-4"></i> Ir a Códigos desde 0
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -133,167 +149,196 @@
     <!-- OVERVIEW STRIP -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 text-xs font-mono">
       <div class="p-4 rounded-xl bg-[#18202B] border border-[#D9B08C]/15 text-[#F2F0EC]">
-        <span class="text-[#D9B08C] font-bold block text-sm mb-1">Parte 1</span>
-        <span class="text-[#9BA6B5]">Teorema Maestro & Recurrencias</span>
+        <span class="text-[#D9B08C] font-bold block text-sm mb-1">Unidades 1.4 – 1.5</span>
+        <span class="text-[#9BA6B5]">Heaps, QuickSort &amp; Lineales</span>
       </div>
       <div class="p-4 rounded-xl bg-[#18202B] border border-[#D9B08C]/15 text-[#F2F0EC]">
-        <span class="text-[#D9B08C] font-bold block text-sm mb-1">Parte 2</span>
-        <span class="text-[#9BA6B5]">Demostración de Invariantes</span>
+        <span class="text-[#D9B08C] font-bold block text-sm mb-1">Unidad 1.6</span>
+        <span class="text-[#9BA6B5]">Grafos: BFS, DFS &amp; Topológico</span>
       </div>
       <div class="p-4 rounded-xl bg-[#18202B] border border-[#D9B08C]/15 text-[#F2F0EC]">
-        <span class="text-[#D9B08C] font-bold block text-sm mb-1">Parte 3</span>
-        <span class="text-[#9BA6B5]">Heaps, QuickSort & Lineales</span>
+        <span class="text-[#D9B08C] font-bold block text-sm mb-1">Unidades 1.7 – 1.8</span>
+        <span class="text-[#9BA6B5]">Voraces &amp; Programación Dinámica</span>
       </div>
       <div class="p-4 rounded-xl bg-[#18202B] border border-[#D9B08C]/15 text-[#F2F0EC]">
-        <span class="text-[#D9B08C] font-bold block text-sm mb-1">Parte 4</span>
-        <span class="text-[#9BA6B5]">Juez VPL (10 Problemas Moodle)</span>
+        <span class="text-[#D9B08C] font-bold block text-sm mb-1">Unidad 1.9 + Papel</span>
+        <span class="text-[#9BA6B5]">NP-Completos &amp; 12 Códigos Python</span>
       </div>
     </div>
 
-    <!-- BENTO GRID MODULAR (EOSAI Dark Slate & Sandstone) -->
+    <!-- BENTO GRID MODULAR -->
     <section class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-16">
 
-      <!-- TARJETA 1: TEOREMA MAESTRO -->
-      <a href="teorema-maestro.html" class="md:col-span-7 eos-card p-8 flex flex-col justify-between group">
+      <!-- TARJETA 1: LABORATORIO DE CÓDIGOS PYTHON (DESTACADA) -->
+      <a href="vpl-python.html" class="md:col-span-7 eos-card p-8 flex flex-col justify-between group border-[#D9B08C]/40">
         <div>
           <div class="flex items-start justify-between mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-mono font-bold group-hover:scale-105 transition-transform">
-              T(n)
+            <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/15 border border-[#D9B08C]/35 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
+              <i data-lucide="terminal" class="w-7 h-7"></i>
             </div>
+            <span class="px-3 py-1 rounded-full bg-[#D9B08C]/15 border border-[#D9B08C]/30 text-[#F3D5B5] text-[10px] font-mono font-bold uppercase tracking-wider">
+              Prioridad Papel &amp; VPL
+            </span>
           </div>
 
           <h2 class="text-2xl font-bold text-[#F2F0EC] mb-2 group-hover:text-[#D9B08C] transition-colors">
-            Teorema Maestro a Fondo & Calculadora
+            12 Posibles Códigos del Parcial (Explicados desde 0)
           </h2>
           <p class="text-[#9BA6B5] text-xs leading-relaxed mb-6">
-            Protocolo de 4 pasos para resolver recurrencias, los 3 casos formales (Cormen CLRS), la calculadora interactiva con controles deslizantes y la solución a los 10 ejercicios del Punto 7 del taller.
+            Todos los algoritmos clave escritos en <strong class="text-[#F2F0EC]">Python puro sin imports</strong>, explicados línea por línea como si nunca hubieras programado, con su <strong class="text-[#F2F0EC]">esqueleto para escribir en papel</strong> y formato exacto de Moodle VPL.
           </p>
 
           <div class="grid grid-cols-3 gap-2 text-xs font-mono text-center mb-4">
-            <div class="p-2.5 rounded-lg bg-[#11161D]/80 text-[#F2F0EC] font-semibold border border-[#D9B08C]/15">Caso 1: Hojas</div>
-            <div class="p-2.5 rounded-lg bg-[#11161D]/80 text-[#F2F0EC] font-semibold border border-[#D9B08C]/15">Caso 2: Balance</div>
-            <div class="p-2.5 rounded-lg bg-[#11161D]/80 text-[#F2F0EC] font-semibold border border-[#D9B08C]/15">Caso 3: Raíz</div>
+            <div class="p-2.5 rounded-lg bg-[#11161D]/80 text-[#F2F0EC] font-semibold border border-[#D9B08C]/15">Heaps &amp; Quick</div>
+            <div class="p-2.5 rounded-lg bg-[#11161D]/80 text-[#F2F0EC] font-semibold border border-[#D9B08C]/15">BFS, DFS &amp; Dijkstra</div>
+            <div class="p-2.5 rounded-lg bg-[#11161D]/80 text-[#F2F0EC] font-semibold border border-[#D9B08C]/15">DP &amp; Floyd</div>
           </div>
         </div>
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
-          <span>Abrir guía completa con calculadora →</span>
+          <span>Abrir guía paso a paso de los 12 códigos →</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </div>
       </a>
 
-      <!-- TARJETA 2: INVARIANTES DE CICLO -->
-      <a href="invariantes.html" class="md:col-span-5 eos-card p-8 flex flex-col justify-between group">
-        <div>
-          <div class="flex items-start justify-between mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-              <i data-lucide="check-check" class="w-7 h-7"></i>
-            </div>
-          </div>
-
-          <h2 class="text-2xl font-bold text-[#F2F0EC] mb-2 group-hover:text-[#D9B08C] transition-colors">
-            Invariantes de Ciclo & Demostración Formal
-          </h2>
-          <p class="text-[#9BA6B5] text-xs leading-relaxed mb-4">
-            La estructura canónica de 3 pasos: <strong class="text-[#F2F0EC]">Inicialización</strong>, <strong class="text-[#F2F0EC]">Mantenimiento</strong> y <strong class="text-[#F2F0EC]">Terminación</strong>. Demostración formal del <strong class="text-[#F2F0EC]">Algoritmo de Horner</strong>, Factorial, Potencia y conjeturas de Mystery.
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
-          <span>Ver plantilla y ejercicios resueltos →</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </div>
-      </a>
-
-      <!-- TARJETA 3: ÁRBOL & SUSTITUCIÓN -->
-      <a href="recurrencias-arbol-sustitucion.html" class="md:col-span-6 eos-card p-8 flex flex-col justify-between group">
-        <div>
-          <div class="flex items-start justify-between mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-              <i data-lucide="git-fork" class="w-7 h-7"></i>
-            </div>
-          </div>
-
-          <h2 class="text-2xl font-bold text-[#F2F0EC] mb-2 group-hover:text-[#D9B08C] transition-colors">
-            Árbol de Recursión & Sustitución (Papel y Lápiz)
-          </h2>
-          <p class="text-[#9BA6B5] text-xs leading-relaxed mb-4">
-            La tabla oficial de 5 columnas del nivel \(i\) (tamaño, costo por nodo, cantidad de nodos, costo total y hojas) del Punto 5, y el protocolo de Inducción Matemática del Punto 6 con el truco de Cormen.
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
-          <span>Aprender a diagramar y demostrar →</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </div>
-      </a>
-
-      <!-- TARJETA 4: ARSENAL VPL PYTHON -->
-      <a href="vpl-python.html" class="md:col-span-6 eos-card p-8 flex flex-col justify-between group border-[#D9B08C]/30">
-        <div>
-          <div class="flex items-start justify-between mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-              <i data-lucide="terminal" class="w-7 h-7"></i>
-            </div>
-          </div>
-
-          <h2 class="text-2xl font-bold text-[#F2F0EC] mb-2 group-hover:text-[#D9B08C] transition-colors">
-            Arsenal de Códigos VPL (Moodle UNAL)
-          </h2>
-          <p class="text-[#9BA6B5] text-xs leading-relaxed mb-4">
-            Los 10 códigos oficiales que evalúa la plataforma VPL de la UNAL explicados línea por línea, adaptados con el bucle de espera de salida y listos para copiar con 1 clic.
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
-          <span>Abrir visor de 10 códigos VPL →</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </div>
-      </a>
-
-      <!-- TARJETA 5: ALGORITMOS & ORDENAMIENTOS -->
-      <a href="algoritmos-ordenamiento.html" class="md:col-span-6 eos-card p-8 flex flex-col justify-between group">
+      <!-- TARJETA 2: HEAPS, QUICKSORT & LINEALES -->
+      <a href="algoritmos-ordenamiento.html" class="md:col-span-5 eos-card p-8 flex flex-col justify-between group">
         <div>
           <div class="flex items-start justify-between mb-6">
             <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
               <i data-lucide="layers" class="w-7 h-7"></i>
             </div>
+            <span class="text-[10px] font-mono text-[#9BA6B5] uppercase">1.4 &amp; 1.5</span>
           </div>
 
           <h2 class="text-2xl font-bold text-[#F2F0EC] mb-2 group-hover:text-[#D9B08C] transition-colors">
-            Divide y Vencerás, Heapsort & Ordenamientos Lineales
+            Montículos (Heaps), QuickSort &amp; Lineales
           </h2>
           <p class="text-[#9BA6B5] text-xs leading-relaxed mb-4">
-            Syllabus completo de las Unidades 1.3, 1.4 y 1.5: Closest Pair, Karatsuba, Strassen, Heaps & Colas de Prioridad, QuickSort con pivoteo aleatorio, cota \(\Omega(n \lg n)\) por árbol de decisión y ordenamientos lineales.
+            Max-Heapify, Colas de Prioridad, Heapsort, pivoteo determinista y aleatorio de QuickSort, cota \(\Omega(n \lg n)\) por árbol de decisión, Counting Sort, Radix Sort y Bucket Sort con código comentado.
           </p>
         </div>
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
-          <span>Ver teoría y análisis comparativo →</span>
+          <span>Estudiar ordenamientos y trazas →</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </div>
       </a>
 
-      <!-- TARJETA 6: SIMULADOR DE QUIZ -->
-      <a href="quiz.html" class="md:col-span-6 eos-card p-8 flex flex-col justify-between group">
+      <!-- TARJETA 3: GRAFOS -->
+      <a href="grafos.html" class="md:col-span-6 eos-card p-8 flex flex-col justify-between group">
         <div>
           <div class="flex items-start justify-between mb-6">
             <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-              <i data-lucide="help-circle" class="w-7 h-7"></i>
+              <i data-lucide="share-2" class="w-7 h-7"></i>
             </div>
+            <span class="text-[10px] font-mono text-[#9BA6B5] uppercase">Unidad 1.6</span>
           </div>
 
           <h2 class="text-2xl font-bold text-[#F2F0EC] mb-2 group-hover:text-[#D9B08C] transition-colors">
-            Simulador de Preguntas de Examen (Modo Parcial)
+            Grafos: BFS, DFS, Topológico &amp; CFC
           </h2>
           <p class="text-[#9BA6B5] text-xs leading-relaxed mb-4">
-            Ponte a prueba con preguntas reales de selección múltiple tipo parcial de la UNAL, con retroalimentación inmediata, justificación matemática de cada respuesta y cálculo de puntaje final.
+            Cómo representar grafos (matriz de adyacencia, lista de adyacencia y matriz de incidencia), recorridos en amplitud (BFS) y profundidad (DFS), componentes conexas, ordenamiento topológico y componentes fuertemente conexas.
           </p>
         </div>
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
-          <span>Iniciar simulador de preguntas →</span>
+          <span>Dominar grafos y sus códigos →</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </div>
+      </a>
+
+      <!-- TARJETA 4: ALGORITMOS VORACES -->
+      <a href="voraces.html" class="md:col-span-6 eos-card p-8 flex flex-col justify-between group">
+        <div>
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
+              <i data-lucide="zap" class="w-7 h-7"></i>
+            </div>
+            <span class="text-[10px] font-mono text-[#9BA6B5] uppercase">Unidad 1.7</span>
+          </div>
+
+          <h2 class="text-2xl font-bold text-[#F2F0EC] mb-2 group-hover:text-[#D9B08C] transition-colors">
+            Algoritmos Voraces: Prim, Kruskal &amp; Dijkstra
+          </h2>
+          <p class="text-[#9BA6B5] text-xs leading-relaxed mb-4">
+            Elección voraz paso a paso: Cambio de monedas, Mochila Fraccionada, Submulticonjuntos de suma acotada, Palabra mayor lexicográfica, Árboles de Expansión Mínima (Prim y Kruskal) y Dijkstra sin <code class="text-[#D9B08C]">heapq</code>.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
+          <span>Ver algoritmos voraces paso a paso →</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </div>
+      </a>
+
+      <!-- TARJETA 5: PROGRAMACIÓN DINÁMICA -->
+      <a href="programacion-dinamica.html" class="md:col-span-6 eos-card p-8 flex flex-col justify-between group">
+        <div>
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
+              <i data-lucide="table" class="w-7 h-7"></i>
+            </div>
+            <span class="text-[10px] font-mono text-[#9BA6B5] uppercase">Unidad 1.8</span>
+          </div>
+
+          <h2 class="text-2xl font-bold text-[#F2F0EC] mb-2 group-hover:text-[#D9B08C] transition-colors">
+            Programación Dinámica: Tablas, LCS, Mochila 0-1 &amp; Caminos
+          </h2>
+          <p class="text-[#9BA6B5] text-xs leading-relaxed mb-4">
+            Memoización vs Tabulación: Fibonacci, Coeficientes Binomiales, Corte de la Vara, LCS, Número óptimo de cambio, Mochila 0-1, Suma óptima a destino fijo, Bellman-Ford y Floyd-Warshall.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
+          <span>Aprender a llenar tablas DP →</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </div>
+      </a>
+
+      <!-- TARJETA 6: COMPLEJIDAD COMPUTACIONAL -->
+      <a href="complejidad-np.html" class="md:col-span-6 eos-card p-8 flex flex-col justify-between group">
+        <div>
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
+              <i data-lucide="cpu" class="w-7 h-7"></i>
+            </div>
+            <span class="text-[10px] font-mono text-[#9BA6B5] uppercase">Unidad 1.9</span>
+          </div>
+
+          <h2 class="text-2xl font-bold text-[#F2F0EC] mb-2 group-hover:text-[#D9B08C] transition-colors">
+            Complejidad Computacional: P, NP, NP-Duro &amp; NP-Completo
+          </h2>
+          <p class="text-[#9BA6B5] text-xs leading-relaxed mb-4">
+            Diferencia clara entre verificar y resolver, reducciones polinomiales (\(A \le_p B\)), y los problemas clásicos del parcial: SAT, 3-SAT, TSP (Agente Viajero) y Clique Máximo.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
+          <span>Entender P vs NP y reducciones →</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </div>
+      </a>
+
+      <!-- TARJETA 7: SIMULADOR PARCIAL 3 (ANCHO COMPLETO) -->
+      <a href="quiz.html" class="md:col-span-12 eos-card p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group border-[#D9B08C]/35">
+        <div class="flex items-start gap-5">
+          <div class="w-14 h-14 shrink-0 rounded-2xl bg-[#D9B08C] text-[#11161D] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
+            <i data-lucide="help-circle" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#D9B08C] font-bold">Entrenamiento Final • 15 Preguntas</span>
+            <h2 class="text-2xl font-bold text-[#F2F0EC] mt-1 mb-2 group-hover:text-[#D9B08C] transition-colors">
+              Simulador de Examen Parcial 3 (Teoría + Trazas de Código en Papel)
+            </h2>
+            <p class="text-[#9BA6B5] text-xs leading-relaxed max-w-3xl">
+              Preguntas tipo parcial sobre Heaps, QuickSort, BFS/DFS, Dijkstra, Prim/Kruskal, Programación Dinámica, Complejidad NP y predicción de salidas de código Python sin imports, con explicación detallada.
+            </p>
+          </div>
+        </div>
+        <div class="shrink-0 px-5 py-3 rounded-full btn-eos text-xs font-bold flex items-center gap-2 whitespace-nowrap">
+          Iniciar Simulador <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </div>
       </a>
 
@@ -308,7 +353,7 @@
         <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
       </div>
       <div class="text-[#9BA6B5] font-medium text-xs">
-        Portal de aprendizaje UNAL
+        Portal de aprendizaje UNAL • Parcial 3
       </div>
     </div>
   </footer>

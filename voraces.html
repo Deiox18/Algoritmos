@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algoritmos Voraces | Portal Algoritmos UNAL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    body {
+      background-color: #11161D;
+      color: #F2F0EC;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-bottom: 4px; }
+    pre { max-width: 100%; }
+    .ocean-card {
+      background: rgba(24, 32, 43, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 176, 140, 0.16);
+      border-radius: 1.25rem;
+      min-width: 0;
+      box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.4);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ocean-card:hover { border-color: rgba(217, 176, 140, 0.42); }
+  </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#11161D]">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D9B08C]/40 via-[#F3D5B5]/70 to-[#D9B08C]/40 z-50"></div>
+
+  <!-- HEADER -->
+  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/85 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] text-base sm:text-lg group-hover:scale-105 transition-transform">
+          𝒪
+        </div>
+        <div class="min-w-0">
+          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors block truncate">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
+          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5] truncate">Voraces • Unidad 1.7</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#9BA6B5]">
+        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Hub</a>
+        <a href="#problemas-clasicos" class="hover:text-[#D9B08C] transition-colors">Cambio, Mochila &amp; Palabra</a>
+        <a href="#mst" class="hover:text-[#D9B08C] transition-colors">Prim &amp; Kruskal</a>
+        <a href="#dijkstra" class="hover:text-[#D9B08C] transition-colors">Dijkstra</a>
+      </nav>
+
+      <a href="quiz.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-[#D9B08C]/12 text-[#D9B08C] hover:bg-[#D9B08C]/25 transition border border-[#D9B08C]/20 flex items-center gap-1.5">
+        <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#D9B08C]"></i> Probar Quiz
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-12 relative z-10">
+
+    <!-- HERO -->
+    <div class="mb-14 text-center max-w-3xl mx-auto">
+      <span class="px-3 py-1 rounded-full bg-[#D9B08C]/12 border border-[#D9B08C]/30 text-[#D9B08C] text-xs font-mono font-bold mb-4 inline-block">
+        Unidad 1.7 • Algoritmos Voraces o Ávidos (Greedy)
+      </span>
+      <h1 class="text-4xl md:text-5xl font-black text-[#F2F0EC] mb-4">
+        Estrategia Voraz: Decidir lo Mejor Ahora
+      </h1>
+      <p class="text-[#9BA6B5] text-sm md:text-base leading-relaxed">
+        Un algoritmo voraz toma siempre la decisión que parece mejor en el instante actual (elección localmente óptima) sin arrepentirse ni mirar atrás. Funciona cuando el problema tiene <strong>propiedad de elección voraz</strong> y <strong>subestructura óptima</strong>.
+      </p>
+    </div>
+
+    <!-- PROBLEMAS CLÁSICOS VORACES -->
+    <section id="problemas-clasicos" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
+      <h2 class="text-2xl font-bold text-[#F2F0EC] mb-6">1. Problemas Clásicos del Syllabus (1.7)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#9BA6B5]">
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Cambio de Monedas (¡Cuidado!)</strong>
+          <p class="leading-relaxed mb-2">Si tomas siempre la moneda más grande que no se pase del monto, funciona para sistemas canónicos (ej: 1, 5, 10, 25), pero <strong>falla</strong> en sistemas arbitrarios.</p>
+          <p class="font-mono text-[#F3D5B5]">Contraejemplo clásico: Monedas [1, 3, 4], monto = 6. Voraz da 4+1+1 (3 monedas), óptimo es 3+3 (2 monedas).</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Mochila Fraccionada</strong>
+          <p class="leading-relaxed">Como puedes partir los objetos, siempre conviene ordenar por rentabilidad \(\text{valor} / \text{peso}\) de mayor a menor y llenar hasta agotar capacidad. Complejidad: \(O(n \lg n)\).</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Submulticonjuntos de Tamaño Máximo y Suma Acotada</strong>
+          <p class="leading-relaxed">Dado un multiconjunto de números positivos y una cota \(S\), para meter la <strong>mayor cantidad posible</strong> de elementos sin pasarse de \(S\), ordena de <strong>menor a mayor</strong> e ve sumando mientras no excedas \(S\).</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Palabra Mayor en Orden Lexicográfico</strong>
+          <p class="leading-relaxed">Para formar la palabra lexicográficamente más grande (ej. dada una cadena o dígitos), la elección voraz ordena las letras/dígitos de mayor a menor (o compara concatenaciones <code>a+b &gt; b+a</code> si son bloques).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIM Y KRUSKAL -->
+    <section id="mst" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
+          <i data-lucide="network" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">2. Árboles de Expansión Mínima (MST): Prim vs Kruskal</h2>
+          <span class="text-xs text-[#9BA6B5] font-mono">Conectar los V vértices con exactamente V - 1 aristas y costo mínimo</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#9BA6B5]">
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/20">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Algoritmo de Prim</strong>
+          <ul class="space-y-1.5 leading-relaxed">
+            <li>• Crece un solo árbol desde un vértice inicial.</li>
+            <li>• En cada paso agrega la arista más barata que conecta un vértice <strong>dentro</strong> del árbol con uno <strong>fuera</strong>.</li>
+            <li>• Ideal para grafos densos; sin <code>heapq</code> toma \(O(V^2)\) en Python puro (con heap binario \(O(E \lg V)\)).</li>
+          </ul>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/20">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Algoritmo de Kruskal</strong>
+          <ul class="space-y-1.5 leading-relaxed">
+            <li>• Ordena <strong>todas las aristas</strong> de menor a mayor peso: \(O(E \lg E)\).</li>
+            <li>• Recorre las aristas y agrega cada una si conecta dos componentes distintas (no forma ciclo), verificado con <strong>Union-Find</strong>.</li>
+            <li>• Ideal para grafos dispersos y súper fácil de simular a mano en papel.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIJKSTRA -->
+    <section id="dijkstra" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
+          <i data-lucide="route" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">3. Camino Más Corto: Algoritmo de Dijkstra</h2>
+          <span class="text-xs text-[#9BA6B5] font-mono">Solo funciona si TODOS los pesos de las aristas son &ge; 0</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 text-xs text-[#9BA6B5] space-y-3 leading-relaxed">
+          <p><strong class="text-[#F2F0EC]">¿Por qué falla con pesos negativos?</strong></p>
+          <p>Porque Dijkstra asume que una vez cerrado un vértice <code>u</code> (marcando <code>visitado[u] = True</code>), su distancia ya nunca puede mejorar. Si existiera una arista negativa más adelante, podría abaratar un camino ya cerrado.</p>
+          <p><strong class="text-[#D9B08C]">Regla de oro para escribirlo en papel:</strong> Usa la versión \(O(V^2)\) con un bucle <code>for</code> simple para buscar el nodo no visitado de menor <code>dist[i]</code>; ocupa la mitad de líneas que usar colas de prioridad manuales y no requiere ningún <code>import</code>.</p>
+        </div>
+
+        <div class="lg:col-span-6 p-4 rounded-xl bg-[#0B0F14] border border-[#D9B08C]/25">
+          <span class="text-[11px] font-mono text-[#F3D5B5] font-bold block mb-2">Submulticonjunto de Suma Acotada (Python 0 imports)</span>
+          <pre class="text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed"><code>def max_subconjunto(A, S):
+    A.sort()  # Ordenar de menor a mayor
+    suma = 0
+    elegidos = []
+    for x in A:
+        if suma + x &lt;= S:
+            suma += x
+            elegidos.append(x)
+        else:
+            break
+    return elegidos</code></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#D9B08C]/15 bg-[#0D1218]/90 backdrop-blur-md py-10 text-center text-xs text-[#9BA6B5] relative z-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-[#D9B08C] font-semibold hover:underline">← Hub Principal</a>
+        <span>• Portal de aprendizaje UNAL</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

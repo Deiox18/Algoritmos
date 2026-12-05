@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programación Dinámica | Portal Algoritmos UNAL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    body {
+      background-color: #11161D;
+      color: #F2F0EC;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-bottom: 4px; }
+    pre { max-width: 100%; }
+    .ocean-card {
+      background: rgba(24, 32, 43, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 176, 140, 0.16);
+      border-radius: 1.25rem;
+      min-width: 0;
+      box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.4);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ocean-card:hover { border-color: rgba(217, 176, 140, 0.42); }
+  </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#11161D]">
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D9B08C]/40 via-[#F3D5B5]/70 to-[#D9B08C]/40 z-50"></div>
+
+  <!-- HEADER -->
+  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/85 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] text-base sm:text-lg group-hover:scale-105 transition-transform">
+          𝒪
+        </div>
+        <div class="min-w-0">
+          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors block truncate">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
+          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5] truncate">Dinámica • Unidad 1.8</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#9BA6B5]">
+        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Hub</a>
+        <a href="#fundamentos" class="hover:text-[#D9B08C] transition-colors">Memo vs Tabulación</a>
+        <a href="#problemas-dp" class="hover:text-[#D9B08C] transition-colors">Vara, LCS, Mochila 0-1</a>
+        <a href="#caminos-dp" class="hover:text-[#D9B08C] transition-colors">Bellman-Ford &amp; Floyd</a>
+      </nav>
+
+      <a href="quiz.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-[#D9B08C]/12 text-[#D9B08C] hover:bg-[#D9B08C]/25 transition border border-[#D9B08C]/20 flex items-center gap-1.5">
+        <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#D9B08C]"></i> Probar Quiz
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-12 relative z-10">
+
+    <!-- HERO -->
+    <div class="mb-14 text-center max-w-3xl mx-auto">
+      <span class="px-3 py-1 rounded-full bg-[#D9B08C]/12 border border-[#D9B08C]/30 text-[#D9B08C] text-xs font-mono font-bold mb-4 inline-block">
+        Unidad 1.8 • Programación Dinámica (DP)
+      </span>
+      <h1 class="text-4xl md:text-5xl font-black text-[#F2F0EC] mb-4">
+        Programación Dinámica: No Repetir Cálculos
+      </h1>
+      <p class="text-[#9BA6B5] text-sm md:text-base leading-relaxed">
+        Si un problema tiene <strong>subestructura óptima</strong> y <strong>subproblemas superpuestos</strong>, guardamos los resultados en una tabla para resolverlo en tiempo polinomial.
+      </p>
+    </div>
+
+    <!-- MEMOIZACIÓN VS TABULACIÓN -->
+    <section id="fundamentos" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14 scroll-mt-24">
+      <div class="ocean-card p-8">
+        <span class="text-xs font-mono font-bold text-[#D9B08C] uppercase">Enfoque Top-Down</span>
+        <h2 class="text-2xl font-bold text-[#F2F0EC] mt-1 mb-3">Memoización (Recursión + Diccionario/Lista)</h2>
+        <p class="text-xs text-[#9BA6B5] leading-relaxed mb-4">
+          Escribes la recursión normal, pero antes de calcular un estado <code>n</code>, preguntas si ya está guardado en <code>memo</code>. Ejemplo: Fibonacci eficiente en \(O(n)\).
+        </p>
+        <pre class="p-3.5 rounded-xl bg-[#0B0F14] border border-[#D9B08C]/20 text-xs font-mono text-slate-200 overflow-x-auto"><code>def fib(n, memo):
+    if n &lt;= 1:
+        return n
+    if memo[n] != -1:
+        return memo[n]
+    memo[n] = fib(n - 1, memo) + fib(n - 2, memo)
+    return memo[n]</code></pre>
+      </div>
+
+      <div class="ocean-card p-8">
+        <span class="text-xs font-mono font-bold text-[#D9B08C] uppercase">Enfoque Bottom-Up</span>
+        <h2 class="text-2xl font-bold text-[#F2F0EC] mt-1 mb-3">Tabulación (Bucles + Tabla <code>dp</code>)</h2>
+        <p class="text-xs text-[#9BA6B5] leading-relaxed mb-4">
+          Llenas la tabla desde los casos más pequeños hacia el más grande usando <code>for</code>. Evita desbordamiento de pila y es el estándar para coeficientes binomiales, Mochila 0-1 y LCS.
+        </p>
+        <pre class="p-3.5 rounded-xl bg-[#0B0F14] border border-[#D9B08C]/20 text-xs font-mono text-slate-200 overflow-x-auto"><code># Coeficiente Binomial C(n, k) en O(n*k)
+C = [[0] * (k + 1) for _ in range(n + 1)]
+for i in range(n + 1):
+    for j in range(min(i, k) + 1):
+        if j == 0 or j == i:
+            C[i][j] = 1
+        else:
+            C[i][j] = C[i - 1][j - 1] + C[i - 1][j]</code></pre>
+      </div>
+    </section>
+
+    <!-- PROBLEMAS CLÁSICOS DP -->
+    <section id="problemas-dp" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
+      <h2 class="text-2xl font-bold text-[#F2F0EC] mb-6">2. Las Recurrencias DP que Debes Saber Plantear</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#9BA6B5]">
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Corte de la Vara (Rod Cutting) — \(O(n^2)\)</strong>
+          <p class="mb-2">Dada una tabla de precios \(p[1..n]\), maximizar la ganancia de cortar una vara de largo \(n\):</p>
+          <p class="font-mono text-[#F2F0EC] bg-[#18202B] p-2 rounded">dp[j] = max(p[i] + dp[j - i]) para i = 1..j</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Número Óptimo de Cambio (Coin Change) — \(O(n \cdot M)\)</strong>
+          <p class="mb-2">Mínima cantidad de monedas para dar cambio \(M\) (incluso cuando el voraz falla):</p>
+          <p class="font-mono text-[#F2F0EC] bg-[#18202B] p-2 rounded">dp[m] = min(dp[m], 1 + dp[m - moneda])</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Mochila 0-1 — \(O(n \cdot W)\)</strong>
+          <p class="mb-2">Cada objeto se toma (1) o no se toma (0). Nunca se parte:</p>
+          <p class="font-mono text-[#F2F0EC] bg-[#18202B] p-2 rounded">dp[i][w] = max(dp[i-1][w], val + dp[i-1][w - peso])</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Suma Óptima a Destino Fijo (en Grilla / DAG)</strong>
+          <p class="mb-2">Para llegar desde \((0, 0)\) hasta \((n, m)\) moviéndose solo derecha o abajo con suma mínima/máxima:</p>
+          <p class="font-mono text-[#F2F0EC] bg-[#18202B] p-2 rounded">dp[i][j] = grid[i][j] + min(dp[i-1][j], dp[i][j-1])</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BELLMAN-FORD Y FLOYD-WARSHALL -->
+    <section id="caminos-dp" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
+      <h2 class="text-2xl font-bold text-[#F2F0EC] mb-6">3. Caminos Más Cortos con Aristas Negativas</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs text-[#9BA6B5]">
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/20">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Bellman-Ford (Una fuente, acepta negativos) — \(O(V \cdot E)\)</strong>
+          <p class="leading-relaxed mb-3">Relaja <strong>todas</strong> las aristas \(V - 1\) veces. Si en una iteración \(V\)-ésima alguna distancia sigue bajando, detecta un <strong>ciclo negativo</strong>.</p>
+          <pre class="p-3.5 rounded-xl bg-[#0B0F14] border border-[#D9B08C]/20 text-xs font-mono text-slate-200 overflow-x-auto"><code>dist = [float("inf")] * n
+dist[origen] = 0
+for _ in range(n - 1):
+    for u, v, w in aristas:
+        if dist[u] + w &lt; dist[v]:
+            dist[v] = dist[u] + w</code></pre>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/20">
+          <strong class="text-[#D9B08C] text-sm block mb-2">Floyd-Warshall (Todas las parejas) — \(O(V^3)\)</strong>
+          <p class="leading-relaxed mb-3">Calcula el camino mínimo entre todo par \((i, j)\) probando cada vértice \(k\) como nodo intermedio. Si al final <code>dist[i][i] &lt; 0</code>, hay ciclo negativo.</p>
+          <pre class="p-3.5 rounded-xl bg-[#0B0F14] border border-[#D9B08C]/20 text-xs font-mono text-slate-200 overflow-x-auto"><code>for k in range(n):
+    for i in range(n):
+        for j in range(n):
+            if dist[i][k] + dist[k][j] &lt; dist[i][j]:
+                dist[i][j] = dist[i][k] + dist[k][j]</code></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#D9B08C]/15 bg-[#0D1218]/90 backdrop-blur-md py-10 text-center text-xs text-[#9BA6B5] relative z-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-[#D9B08C] font-semibold hover:underline">← Hub Principal</a>
+        <span>• Portal de aprendizaje UNAL</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -3,142 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulador de Parcial 2 | Algoritmos UNAL</title>
-  <!-- Tailwind CSS CDN -->
+  <title>Simulador Parcial 3 | Portal Algoritmos UNAL</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- KaTeX -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
-    :root {
-      --color-deep-navy: #F2F0EC;
-      --color-teal: #D9B08C;
-      --color-teal-hover: #F3D5B5;
-      --color-seafoam: #D9B08C;
-      --color-seafoam-light: #1E2836;
-      --color-cream: #F2F0EC;
-      --color-bg-base: #11161D;
-      --color-card: #18202B;
-      --color-text-main: #F2F0EC;
-      --color-text-muted: #9BA6B5;
-    }
-
     body {
-      background-color: var(--color-bg-base);
-      color: var(--color-text-main);
+      background-color: #11161D;
+      color: #F2F0EC;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
-
-    .ocean-card {
-      background: rgba(24, 32, 43, 0.88); backdrop-filter: blur(12px);
-      border: 1px solid rgba(45, 139, 139, 0.18);
-      border-radius: 1.25rem;
-      box-shadow: 0 4px 20px -4px rgba(26, 35, 50, 0.05);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .ocean-card:hover {
-      border-color: rgba(217, 176, 140, 0.42);
-      box-shadow: 0 12px 30px -8px rgba(26, 35, 50, 0.1);
-    }
-
-    .badge-seafoam {
-      background-color: var(--color-seafoam-light);
-      color: var(--color-deep-navy);
-      border: 1px solid rgba(217, 176, 140, 0.25);
-    }
-
-    .badge-teal {
-      background-color: var(--color-teal);
-      color: #FFFFFF;
-    }
-
-    .btn-teal {
-      background-color: var(--color-teal);
-      color: #FFFFFF;
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-    .btn-teal:hover {
-      background-color: var(--color-teal-hover);
-      transform: translateY(-1px);
-    }
     html, body { overflow-x: hidden; max-width: 100%; }
-    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-bottom: 4px; }
-    pre { max-width: 100%; }
+    .ocean-card {
+      background: rgba(24, 32, 43, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 176, 140, 0.16);
+      border-radius: 1.25rem;
+      min-width: 0;
+      box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.4);
+    }
+    .btn-teal { background-color: #D9B08C; color: #11161D; transition: all 0.2s; }
+    .btn-teal:hover { background-color: #F3D5B5; }
   </style>
 </head>
-<body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#F2F0EC]">
+<body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#11161D]">
 
-  <div class="fixed top-0 left-0 right-0 h-1 bg-[#D9B08C] z-50"></div>
-
-  <!-- DECORATIVE CORNER GRADIENTS & FOAM SPRAY -->
-  <div class="absolute top-0 right-0 w-full max-w-[420px] md:max-w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
-    <div class="absolute -top-24 -right-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#D9B08C]/15 via-[#6B676D]/15 to-transparent blur-3xl"></div>
-    <svg class="absolute top-0 right-0 w-full h-full text-[#D9B08C] opacity-45" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="quizWaveGradTop" x1="600" y1="0" x2="200" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0D1218" stop-opacity="0.75" />
-          <stop offset="35%" stop-color="#D9B08C" stop-opacity="0.65" />
-          <stop offset="70%" stop-color="#F3D5B5" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#11161D" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M600 0H280C340 90 410 140 460 210C510 280 530 380 600 440V0Z" fill="url(#quizWaveGradTop)" />
-      <g fill="#D9B08C" fill-opacity="0.65">
-        <circle cx="490" cy="80" r="3.5" /><circle cx="460" cy="110" r="2" /><circle cx="530" cy="120" r="4" />
-        <circle cx="440" cy="140" r="2.5" /><circle cx="475" cy="170" r="3" /><circle cx="510" cy="190" r="4.5" />
-      </g>
-    </svg>
-  </div>
-
-  <div class="absolute bottom-0 left-0 w-full max-w-[420px] md:max-w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
-    <div class="absolute -bottom-24 -left-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-[#D9B08C]/15 via-[#6B676D]/15 to-transparent blur-3xl"></div>
-    <svg class="absolute bottom-0 left-0 w-full h-full text-[#D9B08C] opacity-45 transform rotate-180" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="quizWaveGradBottom" x1="600" y1="0" x2="200" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0D1218" stop-opacity="0.75" />
-          <stop offset="35%" stop-color="#D9B08C" stop-opacity="0.65" />
-          <stop offset="70%" stop-color="#F3D5B5" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#11161D" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M600 0H280C340 90 410 140 460 210C510 280 530 380 600 440V0Z" fill="url(#quizWaveGradBottom)" />
-      <g fill="#D9B08C" fill-opacity="0.65">
-        <circle cx="490" cy="80" r="3.5" /><circle cx="460" cy="110" r="2" /><circle cx="530" cy="120" r="4" />
-        <circle cx="440" cy="140" r="2.5" /><circle cx="475" cy="170" r="3" /><circle cx="510" cy="190" r="4.5" />
-      </g>
-    </svg>
-  </div>
+  <div class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D9B08C]/40 via-[#F3D5B5]/70 to-[#D9B08C]/40 z-50"></div>
 
   <!-- HEADER -->
-  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/85 backdrop-blur-md sticky top-0 z-40 shadow-xs">
+  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/85 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] shadow-md shadow-[#D9B08C]/20 text-lg group-hover:scale-105 transition-transform">
-          ?
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] text-base sm:text-lg group-hover:scale-105 transition-transform">
+          𝒪
         </div>
-        <div>
-          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
-          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5]">Simulador de Parcial</span>
+        <div class="min-w-0">
+          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors block truncate">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
+          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5] truncate">Simulador Parcial 3</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-[#9BA6B5]">
-        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Volver al Hub</a>
-        <a href="teorema-maestro.html" class="hover:text-[#D9B08C] transition-colors">Teorema Maestro</a>
-        <a href="invariantes.html" class="hover:text-[#D9B08C] transition-colors">Invariantes</a>
-        <a href="recurrencias-arbol-sustitucion.html" class="hover:text-[#D9B08C] transition-colors">Árbol & Sustitución</a>
-        <a href="algoritmos-ordenamiento.html" class="hover:text-[#D9B08C] transition-colors">Ordenamientos</a>
-        <a href="vpl-python.html" class="hover:text-[#D9B08C] transition-colors">VPL Python</a>
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#9BA6B5]">
+        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Hub</a>
+        <a href="vpl-python.html" class="hover:text-[#D9B08C] transition-colors">12 Códigos</a>
+        <a href="grafos.html" class="hover:text-[#D9B08C] transition-colors">Grafos</a>
+        <a href="voraces.html" class="hover:text-[#D9B08C] transition-colors">Voraces</a>
+        <a href="programacion-dinamica.html" class="hover:text-[#D9B08C] transition-colors">Dinámica</a>
       </nav>
 
-      <button onclick="resetQuiz()" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#D9B08C]/12 hover:bg-[#D5EBEB] text-[#F2F0EC] transition border border-[#D9B08C]/20 flex items-center gap-1.5 cursor-pointer">
-        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#D9B08C]"></i> Reiniciar Test
+      <button onclick="resetQuiz()" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 btn-teal active:scale-95 flex items-center gap-1.5">
+        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Reiniciar Test
       </button>
     </div>
   </header>
@@ -147,65 +62,38 @@
 
     <!-- HERO -->
     <div class="mb-10 text-center">
-      <span class="px-3.5 py-1 rounded-full badge-seafoam text-xs font-mono font-bold mb-4 inline-block">
-        Autoevaluación Teórica & Práctica
+      <span class="px-3 py-1 rounded-full bg-[#D9B08C]/12 border border-[#D9B08C]/30 text-[#D9B08C] text-xs font-mono font-bold mb-4 inline-block">
+        Modo Examen • Miércoles 16 de Diciembre
       </span>
-      <h1 class="text-3xl md:text-5xl font-extrabold text-[#F2F0EC] mb-3 tracking-tight">
-        Simulador de Examen (Parcial 2)
+      <h1 class="text-3xl md:text-5xl font-black text-[#F2F0EC] mb-3">
+        Simulador Parcial 3 UNAL
       </h1>
-      <p class="text-[#9BA6B5] text-sm leading-relaxed max-w-xl mx-auto">
-        Preguntas rigurosas diseñadas con el mismo estilo conceptual y trampas típicas del profesor de la Universidad Nacional de Colombia. Con justificación matemática inmediata.
+      <p class="text-[#9BA6B5] text-sm max-w-2xl mx-auto">
+        15 preguntas de selección múltiple sobre Heaps, QuickSort, Ordenamiento Lineal, Grafos, Voraces, Programación Dinámica, Complejidad NP y código Python en papel.
       </p>
     </div>
 
-    <!-- QUIZ CONTAINER -->
-    <div class="ocean-card p-8 md:p-10 mb-16">
-      <div id="quizContainer">
-        <!-- Header Info -->
-        <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#D9B08C]/15">
-          <span id="quizBadge" class="px-3 py-1 rounded-full badge-seafoam text-xs font-mono font-bold">
-            Pregunta 1 de 8
-          </span>
-          <span id="quizScore" class="text-xs font-mono text-[#F2F0EC] font-bold bg-[#D9B08C]/12 px-3 py-1 rounded-full border border-[#D9B08C]/20">
-            Puntaje: 0 / 8
-          </span>
-        </div>
-
-        <!-- Question Title -->
-        <h2 id="quizQuestion" class="text-lg md:text-xl font-bold text-[#F2F0EC] mb-6 leading-relaxed">
-          <!-- Populated by JS -->
-        </h2>
-
-        <!-- Options Container -->
-        <div id="quizOptions" class="space-y-3 mb-6">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Feedback Box -->
-        <div id="quizFeedback" class="hidden p-4 rounded-xl text-xs mb-6 leading-relaxed">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Footer Button -->
-        <div class="flex justify-between items-center pt-4 border-t border-[#D9B08C]/15">
-          <span class="text-xs text-[#9BA6B5] font-mono">Selecciona una respuesta para validar</span>
-          <button onclick="nextQuizQuestion()" id="btnNextQuiz" class="hidden px-6 py-2.5 rounded-xl text-xs font-bold btn-teal shadow-md cursor-pointer">
-            Siguiente Pregunta →
-          </button>
-        </div>
+    <!-- SCORE BAR -->
+    <div class="ocean-card p-5 mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div class="text-xs font-mono text-[#9BA6B5]">
+        Progreso: <strong id="progressText" class="text-[#F2F0EC]">0 / 15</strong> respondidas
+      </div>
+      <div class="text-xs font-mono text-[#9BA6B5]">
+        Puntaje actual: <strong id="scoreText" class="text-[#D9B08C]">0 / 15</strong>
       </div>
     </div>
 
+    <!-- QUESTIONS CONTAINER -->
+    <div id="quizContainer" class="space-y-6"></div>
+
   </main>
 
-  <footer class="border-t border-[#D9B08C]/15 bg-[#0D1218]/90 backdrop-blur-md py-10 text-center text-xs text-[#9BA6B5] relative z-10">
+  <footer class="border-t border-[#D9B08C]/15 bg-[#0D1218]/90 backdrop-blur-md py-10 text-center text-xs text-[#9BA6B5] relative z-10 mt-12">
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
-      </div>
-      <div class="flex items-center gap-4 text-xs">
+      <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
+      <div class="flex items-center gap-4">
         <a href="index.html" class="text-[#D9B08C] font-semibold hover:underline">← Hub Principal</a>
-        <span class="text-[#9BA6B5] font-medium">• Portal de aprendizaje UNAL</span>
+        <span>• Portal de aprendizaje UNAL</span>
       </div>
     </div>
   </footer>
@@ -213,201 +101,256 @@
   <script>
     lucide.createIcons();
 
-    const quizData = [
+    const questions = [
       {
-        question: "1. Dada la recurrencia T(n) = 4T(n/2) + Θ(n), ¿cuál caso del Teorema Maestro (CLRS) aplica y cuál es su cota asintótica?",
-        options: [
-          "Caso 1 y T(n) = Θ(n²)",
-          "Caso 2 y T(n) = Θ(n lg n)",
-          "Caso 3 y T(n) = Θ(n)",
-          "Caso 1 y T(n) = Θ(n⁴)"
+        topic: "1.4 Heaps (0-index)",
+        q: "En un arreglo A indexado desde 0 que representa un Max-Heap, ¿cuáles son los índices del hijo izquierdo y del padre del elemento en la posición i?",
+        opts: [
+          "Izquierdo: 2*i, Padre: i // 2",
+          "Izquierdo: 2*i + 1, Padre: (i - 1) // 2",
+          "Izquierdo: 2*i + 2, Padre: (i + 1) // 2",
+          "Izquierdo: i + 1, Padre: i - 1"
         ],
-        answer: 0,
-        explanation: "a = 4, b = 2. El exponente crítico de hojas es log_b(a) = log_2(4) = 2. Como f(n) = n¹ y c = 1 < 2, aplica el CASO 1 (las hojas dominan). Por lo tanto T(n) = Θ(n^(log_2 4)) = Θ(n²)."
+        ans: 1,
+        exp: "En Python (índices desde 0), los hijos de i son 2*i + 1 y 2*i + 2, y su padre es (i - 1) // 2."
       },
       {
-        question: "2. En el algoritmo de Horner para evaluar polinomios P(x) = a₀ + a₁x + ... + aₙxⁿ, ¿cuál es su complejidad temporal y cuántas sumas/multiplicaciones realiza?",
-        options: [
-          "Θ(n²) con n(n+1)/2 multiplicaciones.",
-          "Θ(n) realizando exactamente n multiplicaciones y n sumas.",
-          "Θ(n lg n) porque utiliza divide y vencerás.",
-          "Θ(lg n) evaluando por exponenciación binaria."
+        topic: "1.4 Heapsort",
+        q: "¿Cuál es la complejidad temporal de BUILD-MAX-HEAP sobre un arreglo de n elementos?",
+        opts: [
+          "O(n lg n)",
+          "O(n^2)",
+          "O(n)",
+          "O(lg n)"
         ],
-        answer: 1,
-        explanation: "El algoritmo de Horner utiliza la forma factorizada anidada a₀ + x(a₁ + x(a₂ + ...)), realizando un único ciclo de n iteraciones donde en cada iteración hace 1 suma y 1 multiplicación. Es óptimo en Θ(n)."
+        ans: 2,
+        exp: "Aunque llama a MAX-HEAPIFY (O(lg n)) unas n/2 veces, la mayoría de los nodos están cerca de las hojas con altura pequeña, dando una cota ajustada lineal O(n)."
       },
       {
-        question: "3. En el método del árbol de recursión para T(n) = aT(n/b) + f(n), ¿cuántas hojas en total existen en el nivel más profundo h = log_b(n)?",
-        options: [
-          "log_b(a) hojas",
-          "a^(log_b n) = n^(log_b a) hojas",
-          "b^a hojas",
-          "n / b hojas"
+        topic: "1.4 QuickSort",
+        q: "¿Cuándo ocurre el peor caso Θ(n²) de QuickSort determinista (pivote = último elemento) y cómo se evita?",
+        opts: [
+          "Cuando todos los elementos son distintos; se evita usando Counting Sort.",
+          "Cuando el arreglo ya está ordenado (o casi ordenado); se evita eligiendo un pivote aleatorio.",
+          "Cuando n es potencia de 2; se evita usando Heapsort.",
+          "Nunca ocurre Θ(n²) en QuickSort."
         ],
-        answer: 1,
-        explanation: "En cada nivel i hay a^i nodos. En el nivel de las hojas i = log_b(n), el total es a^(log_b n). Por la propiedad matemática de cambio de base logarítmica a^(log_b n) = n^(log_b a)."
+        ans: 1,
+        exp: "Si el arreglo está ordenado y siempre elegimos el último elemento, cada partición deja n-1 elementos de un lado y 0 del otro. El pivoteo aleatorio garantiza O(n lg n) esperado."
       },
       {
-        question: "4. ¿Cuál es la cota inferior en el peor caso para cualquier algoritmo de ordenamiento basado exclusivamente en comparaciones de elementos?",
-        options: [
-          "Ω(n)",
-          "Ω(n²)",
-          "Ω(n lg n)",
-          "Ω(lg n)"
+        topic: "1.5 Ordenamiento Lineal",
+        q: "¿Cuál es la razón por la que Counting Sort recorre el arreglo de entrada A de atrás hacia adelante (n-1 hasta 0) al llenar el arreglo de salida B?",
+        opts: [
+          "Para reducir la complejidad espacial a O(1).",
+          "Para evitar usar sumas acumuladas.",
+          "Para preservar la estabilidad (el orden relativo de elementos iguales).",
+          "Porque Python no permite recorrer listas hacia adelante."
         ],
-        answer: 2,
-        explanation: "Para n elementos hay n! posibles permutaciones. Un árbol de decisión binario debe tener al menos n! hojas. Por ende su altura h ≥ lg(n!) = Θ(n lg n) según la aproximación de Stirling."
+        ans: 2,
+        exp: "Recorrer de atrás hacia adelante garantiza que los elementos con igual clave mantengan su orden original (estabilidad), requisito indispensable para que Radix Sort funcione."
       },
       {
-        question: "5. En la variante 'New-Merge-Sort' evaluada en la plataforma VPL, ¿cuál es el orden exacto de llamadas recursivas y tipo de mezcla?",
-        options: [
-          "Primero izquierda, luego derecha, mezcla ascendente.",
-          "Primero mitad derecha (q+1 a r), luego mitad izquierda (p a q), y mezcla descendente con L[i] >= R[j].",
-          "Se ordenan en paralelo con subprocesos.",
-          "Primero el arreglo completo y luego el pivote."
+        topic: "1.5 Cota Inferior",
+        q: "¿Cuál algoritmo NO está limitado por la cota inferior Ω(n lg n) del árbol de decisión?",
+        opts: [
+          "Merge Sort",
+          "Heapsort",
+          "QuickSort",
+          "Radix Sort"
         ],
-        answer: 1,
-        explanation: "La trampa de VPL consiste en invertir la recursión: new_merge_sort(A, q+1, r) antes de new_merge_sort(A, p, q) y realizar la mezcla descendente priorizando los valores mayores."
+        ans: 3,
+        exp: "La cota Ω(n lg n) aplica únicamente a algoritmos basados en comparaciones. Radix Sort, Counting Sort y Bucket Sort no ordenan comparando pares de elementos."
       },
       {
-        question: "6. ¿Por qué el algoritmo Build-Max-Heap para construir un montículo desde un arreglo desordenado toma tiempo lineal O(n) y no O(n lg n)?",
-        options: [
-          "Porque solo procesa las hojas del árbol.",
-          "Porque la mayoría de los nodos están cerca de las hojas y tienen alturas h muy bajas; la sumatoria ∑ h/2^h converge a una constante 2.",
-          "Porque usa Counting Sort como subrutina interna.",
-          "Porque el árbol es ternario."
+        topic: "1.6 Grafos - BFS",
+        q: "En Python puro (sin importar collections.deque), si implementas BFS usando una lista normal 'cola = [inicio]', ¿cómo sacas el siguiente vértice en orden FIFO?",
+        opts: [
+          "cola.pop()",
+          "cola.pop(0)",
+          "cola.remove(-1)",
+          "cola[len(cola) - 1]"
         ],
-        answer: 1,
-        explanation: "A nivel analítico, hay a lo sumo ⌈n/2^(h+1)⌉ nodos con altura h. El costo total es ∑ O(h) · n/2^h = O(n ∑ h/2^h). Como la serie geométrica ∑ h/2^h converge a 2, el tiempo total es estrictamente O(n)."
+        ans: 1,
+        exp: "cola.pop() saca el último (comportamiento de pila/LIFO). Para una cola FIFO se usa cola.pop(0) que extrae el primer elemento."
       },
       {
-        question: "7. ¿En qué escenario ocurre el peor caso de QuickSort tradicional (con pivote en el último elemento) y cuál es su complejidad?",
-        options: [
-          "Arreglo aleatorio, tiempo O(n lg n).",
-          "Arreglo ya ordenado (ascendente o descendente), tiempo Θ(n²).",
-          "Arreglo con todos los elementos idénticos, tiempo O(n).",
-          "Arreglo con tamaño potencia de 2, tiempo O(1)."
+        topic: "1.6 Grafos - Topológico",
+        q: "¿Qué condición obligatoria debe cumplir un grafo dirigido para tener un Ordenamiento Topológico?",
+        opts: [
+          "Debe ser completo.",
+          "Debe ser conexo y tener pesos positivos.",
+          "No debe contener ciclos (debe ser un DAG).",
+          "Debe tener exactamente V - 1 aristas."
         ],
-        answer: 1,
-        explanation: "Si el arreglo ya está ordenado y elegimos el último elemento como pivote, cada partición genera subproblemas de tamaño 0 y n-1. La recurrencia es T(n) = T(n-1) + Θ(n) = Θ(n²)."
+        ans: 2,
+        exp: "Si existe un ciclo u → v → u, es imposible poner u antes que v y v antes que u simultáneamente. Solo los DAG (Grafos Dirigidos Acíclicos) tienen orden topológico."
       },
       {
-        question: "8. ¿Por qué Radix Sort exige obligatoriamente que el algoritmo de ordenamiento por dígitos intermedios (como Counting Sort) sea ESTABLE?",
-        options: [
-          "Para no consumir memoria adicional.",
-          "Porque si no fuera estable, el ordenamiento de un dígito más significativo destruiría el orden previamente establecido por los dígitos menos significativos.",
-          "Para garantizar que funcione en punto flotante.",
-          "Para poder ejecutarse en tiempo sublineal O(lg n)."
+        topic: "1.7 Voraces - Cambio",
+        q: "Tienes monedas de denominaciones [1, 3, 4] y debes dar cambio exacto de 6. ¿Qué devuelve el algoritmo voraz vs el óptimo (DP)?",
+        opts: [
+          "Voraz: 2 monedas (3+3); Óptimo: 2 monedas (3+3)",
+          "Voraz: 3 monedas (4+1+1); Óptimo: 2 monedas (3+3)",
+          "Voraz: 6 monedas (1*6); Óptimo: 3 monedas (4+1+1)",
+          "El algoritmo voraz no termina."
         ],
-        answer: 1,
-        explanation: "Radix Sort procesa desde el dígito menos significativo (LSD). Si dos números tienen el mismo valor en el dígito actual, la estabilidad garantiza que se preserve el ordenamiento relativo determinado por los dígitos previos."
+        ans: 1,
+        exp: "El voraz toma primero la moneda más grande (4), quedando 2 que solo completa con 1+1 (3 monedas). El óptimo usa 3+3 (2 monedas)."
+      },
+      {
+        topic: "1.7 Voraces - Prim & Kruskal",
+        q: "Respecto a Prim y Kruskal sobre un grafo no dirigido conexo y ponderado, ¿cuál afirmación es FALSA?",
+        opts: [
+          "Ambos producen un Árbol de Expansión Mínima con exactamente V - 1 aristas.",
+          "Kruskal ordena las aristas por peso y usa Union-Find para evitar ciclos.",
+          "Prim requiere que todos los pesos sean positivos; falla con pesos negativos.",
+          "Prim hace crecer un único árbol desde un vértice inicial."
+        ],
+        ans: 2,
+        exp: "A diferencia de Dijkstra, tanto Prim como Kruskal funcionan correctamente aunque existan aristas con pesos negativos (porque no acumulan distancias desde un origen, solo comparan pesos de aristas individuales)."
+      },
+      {
+        topic: "1.7 Voraces - Dijkstra",
+        q: "En el código de Dijkstra sin heapq, ¿cuál es la diferencia clave frente a Prim en el paso de actualización de los vecinos (v, peso) de u?",
+        opts: [
+          "Dijkstra verifica dist[u] + peso < dist[v]; Prim verifica peso < clave[v].",
+          "Dijkstra usa pila y Prim usa cola.",
+          "Dijkstra solo funciona en grafos no dirigidos.",
+          "No hay ninguna diferencia en la condición."
+        ],
+        ans: 0,
+        exp: "Dijkstra minimiza la distancia acumulada desde el origen (dist[u] + peso), mientras que Prim minimiza únicamente el peso de la arista que conecta el nuevo vértice al árbol."
+      },
+      {
+        topic: "1.8 Programación Dinámica",
+        q: "¿Cuál es la diferencia fundamental entre la Mochila Fraccionada y la Mochila 0-1?",
+        opts: [
+          "La Mochila 0-1 se resuelve con algoritmo voraz en O(n lg n).",
+          "La Mochila Fraccionada se resuelve con algoritmo voraz; la Mochila 0-1 requiere Programación Dinámica porque no puedes partir objetos.",
+          "Ambas se resuelven exactamente igual ordenando por valor/peso.",
+          "La Mochila 0-1 siempre tiene complejidad O(n)."
+        ],
+        ans: 1,
+        exp: "Al no poder fraccionar los objetos en la Mochila 0-1, la elección voraz por ratio valor/peso puede dejar espacio desperdiciado que impide alcanzar el óptimo; se requiere tabla DP en O(n·W)."
+      },
+      {
+        topic: "1.8 DP - Floyd-Warshall",
+        q: "Al escribir Floyd-Warshall en papel con tres ciclos anidados, ¿cuál debe ser obligatoriamente el índice del bucle más externo?",
+        opts: [
+          "i (vértice origen)",
+          "j (vértice destino)",
+          "k (vértice intermedio)",
+          "El orden de k, i, j no afecta el resultado."
+        ],
+        ans: 2,
+        exp: "El vértice intermedio k debe ir en el bucle más externo para garantizar que en la iteración k ya estén calculados todos los caminos que usan nodos intermedios {0..k-1}."
+      },
+      {
+        topic: "1.8 DP - Bellman-Ford",
+        q: "¿Cuántas veces relaja todas las aristas el algoritmo de Bellman-Ford antes de verificar ciclos negativos en un grafo de V vértices?",
+        opts: [
+          "V veces",
+          "V - 1 veces",
+          "E veces",
+          "lg V veces"
+        ],
+        ans: 1,
+        exp: "Cualquier camino simple tiene como máximo V - 1 aristas, por lo que tras V - 1 pasadas completas todas las distancias mínimas convergen si no hay ciclos negativos."
+      },
+      {
+        topic: "1.9 Complejidad NP",
+        q: "¿Qué condiciones debe cumplir un problema C para ser NP-Completo?",
+        opts: [
+          "Que no tenga solución en absoluto.",
+          "Que esté en P y además sea NP-Duro.",
+          "Que esté en NP (verificable en tiempo polinomial) y que todo problema en NP se reduzca polinomialmente a C (sea NP-Duro).",
+          "Que su complejidad sea exactamente O(2^n)."
+        ],
+        ans: 2,
+        exp: "Un problema C es NP-Completo si C ∈ NP y C ∈ NP-Duro (es decir, algún NP-Completo conocido A cumple A ≤p C)."
+      },
+      {
+        topic: "1.9 Reducciones",
+        q: "Si quieres demostrar que un problema nuevo X es NP-Duro usando 3-SAT, ¿en qué dirección debes hacer la reducción polinomial?",
+        opts: [
+          "X ≤p 3-SAT",
+          "3-SAT ≤p X",
+          "X = 3-SAT",
+          "P ≤p X"
+        ],
+        ans: 1,
+        exp: "Siempre se reduce desde el problema YA CONOCIDO como difícil (3-SAT) hacia el problema nuevo (X): 3-SAT ≤p X. Eso prueba que X es al menos tan difícil como 3-SAT."
       }
     ];
 
-    let currentQuizIndex = 0;
-    let quizScore = 0;
+    let answers = new Array(questions.length).fill(null);
 
     function renderQuiz() {
-      const q = quizData[currentQuizIndex];
-      document.getElementById('quizBadge').innerText = `Pregunta ${currentQuizIndex + 1} de ${quizData.length}`;
-      document.getElementById('quizScore').innerText = `Puntaje: ${quizScore} / ${quizData.length}`;
-      document.getElementById('quizQuestion').innerText = q.question;
-      
-      const optContainer = document.getElementById('quizOptions');
-      optContainer.innerHTML = '';
-      document.getElementById('quizFeedback').className = "hidden p-4 rounded-xl text-xs mb-6";
-      document.getElementById('btnNextQuiz').className = "hidden px-6 py-2.5 rounded-xl text-xs font-bold btn-teal";
-
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.className = "w-full text-left p-4 rounded-xl bg-[#18202B] hover:bg-[#D9B08C]/20 border border-[#D9B08C]/20 text-xs font-medium text-[#F2F0EC] transition flex items-center justify-between shadow-xs cursor-pointer";
-        btn.innerHTML = `<span><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</span> <i data-lucide="chevron-right" class="w-4 h-4 text-[#D9B08C]"></i>`;
-        btn.onclick = () => selectQuizAnswer(idx);
-        optContainer.appendChild(btn);
-      });
-      lucide.createIcons();
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = questions.map((item, idx) => `
+        <div class="ocean-card p-6 sm:p-8" id="qcard_${idx}">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-mono uppercase font-bold text-[#D9B08C]">${item.topic}</span>
+            <span class="text-[11px] font-mono text-[#9BA6B5]">Pregunta ${idx + 1} de ${questions.length}</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-[#F2F0EC] mb-4 leading-snug">${item.q}</h3>
+          <div class="space-y-2.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button onclick="selectOption(${idx}, ${oIdx})" id="q${idx}_opt${oIdx}" class="w-full text-left p-3.5 rounded-xl bg-[#11161D]/85 hover:bg-[#D9B08C]/15 border border-[#D9B08C]/15 text-xs sm:text-sm text-[#F2F0EC] transition flex items-start gap-3">
+                <span class="font-mono font-bold text-[#D9B08C] shrink-0">${String.fromCharCode(65 + oIdx)}.</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="q${idx}_feedback" class="hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
+        </div>
+      `).join('');
+      updateStats();
     }
 
-    function selectQuizAnswer(selectedIdx) {
-      const q = quizData[currentQuizIndex];
-      const feedback = document.getElementById('quizFeedback');
-      const optButtons = document.getElementById('quizOptions').children;
+    function selectOption(qIdx, oIdx) {
+      if (answers[qIdx] !== null) return;
+      answers[qIdx] = oIdx;
+      const item = questions[qIdx];
+      const isCorrect = (oIdx === item.ans);
 
-      for (let i = 0; i < optButtons.length; i++) {
-        optButtons[i].disabled = true;
-        optButtons[i].classList.remove('cursor-pointer', 'hover:bg-[#D9B08C]/20');
-        if (i === q.answer) {
-          optButtons[i].className = "w-full text-left p-4 rounded-xl bg-[#E8F8F5] border-2 border-[#D9B08C] text-[#145A5A] text-xs font-bold transition flex items-center justify-between";
-        } else if (i === selectedIdx) {
-          optButtons[i].className = "w-full text-left p-4 rounded-xl bg-[#FDF2F2] border-2 border-[#E05D5D] text-[#8A1F1F] text-xs font-bold transition flex items-center justify-between";
+      for (let i = 0; i < item.opts.length; i++) {
+        const btn = document.getElementById(`q${qIdx}_opt${i}`);
+        btn.disabled = true;
+        if (i === item.ans) {
+          btn.className = "w-full text-left p-3.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-xs sm:text-sm text-emerald-100 flex items-start gap-3";
+        } else if (i === oIdx && !isCorrect) {
+          btn.className = "w-full text-left p-3.5 rounded-xl bg-rose-500/20 border border-rose-400/60 text-xs sm:text-sm text-rose-100 flex items-start gap-3";
+        } else {
+          btn.className = "w-full text-left p-3.5 rounded-xl bg-[#11161D]/50 border border-white/5 text-xs sm:text-sm text-[#9BA6B5] opacity-60 flex items-start gap-3";
         }
       }
 
-      if (selectedIdx === q.answer) {
-        quizScore++;
-        feedback.className = "p-4 rounded-xl text-xs mb-6 bg-[#E8F8F5] border border-[#D9B08C]/40 text-[#145A5A]";
-        feedback.innerHTML = `<strong>¡Correcto! 🎉</strong> ${q.explanation}`;
-      } else {
-        feedback.className = "p-4 rounded-xl text-xs mb-6 bg-[#FDF2F2] border border-[#E05D5D]/40 text-[#8A1F1F]";
-        feedback.innerHTML = `<strong>Incorrecto.</strong> ${q.explanation}`;
-      }
+      const fb = document.getElementById(`q${qIdx}_feedback`);
+      fb.classList.remove('hidden');
+      fb.className = isCorrect
+        ? "mt-4 p-4 rounded-xl text-xs leading-relaxed bg-emerald-500/10 border border-emerald-400/30 text-emerald-200"
+        : "mt-4 p-4 rounded-xl text-xs leading-relaxed bg-rose-500/10 border border-rose-400/30 text-rose-200";
+      fb.innerHTML = `<strong class="block mb-1">${isCorrect ? '¡Correcto!' : 'Incorrecto'}</strong>${item.exp}`;
 
-      document.getElementById('quizScore').innerText = `Puntaje: ${quizScore} / ${quizData.length}`;
-      document.getElementById('btnNextQuiz').className = "px-6 py-2.5 rounded-xl text-xs font-bold btn-teal shadow-md block cursor-pointer";
+      updateStats();
     }
 
-    function nextQuizQuestion() {
-      currentQuizIndex++;
-      if (currentQuizIndex < quizData.length) {
-        renderQuiz();
-      } else {
-        const container = document.getElementById('quizContainer');
-        const percentage = Math.round((quizScore / quizData.length) * 100);
-        let note = "¡Excelente preparación para el parcial de Algoritmos!";
-        if (percentage < 60) note = "Te recomendamos repasar los módulos temáticos del portal.";
-        container.innerHTML = `
-          <div class="text-center py-10">
-            <div class="w-16 h-16 rounded-full bg-[#D9B08C]/12 text-[#D9B08C] mx-auto flex items-center justify-center text-3xl font-bold mb-4 shadow-sm">🏆</div>
-            <h3 class="text-2xl font-black text-[#F2F0EC] mb-2">¡Simulación de Parcial Finalizada!</h3>
-            <p class="text-[#9BA6B5] text-sm mb-4">Obtuviste <strong>${quizScore}</strong> de <strong>${quizData.length}</strong> respuestas correctas (${percentage}%).</p>
-            <p class="text-xs text-[#D9B08C] font-mono font-bold mb-8">${note}</p>
-            <div class="flex justify-center gap-4">
-              <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-full text-xs font-bold btn-teal shadow-md cursor-pointer">
-                Repetir Simulador
-              </button>
-              <a href="index.html" class="px-6 py-2.5 rounded-full text-xs font-bold bg-[#D9B08C]/12 hover:bg-[#D5EBEB] text-[#F2F0EC] transition border border-[#D9B08C]/20">
-                Volver al Hub
-              </a>
-            </div>
-          </div>
-        `;
-      }
+    function updateStats() {
+      const answered = answers.filter(a => a !== null).length;
+      const correct = answers.filter((a, i) => a === questions[i].ans).length;
+      document.getElementById('progressText').innerText = `${answered} / ${questions.length}`;
+      document.getElementById('scoreText').innerText = `${correct} / ${questions.length}`;
     }
 
     function resetQuiz() {
-      currentQuizIndex = 0;
-      quizScore = 0;
+      answers = new Array(questions.length).fill(null);
       renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderKaTeX() {
-      if (window.renderMathInElement) {
-        renderMathInElement(document.body, {
-          delimiters: [
-            {left: '$$', right: '$$', display: true},
-            {left: '\\[', right: '\\]', display: true},
-            {left: '\\(', right: '\\)', display: false}
-          ],
-          throwOnError: false
-        });
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderQuiz();
-      renderKaTeX();
-    });
-    window.addEventListener('load', renderKaTeX);
+    window.addEventListener('DOMContentLoaded', renderQuiz);
   </script>
 </body>
 </html>

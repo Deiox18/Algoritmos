@@ -3,119 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arsenal VPL Python | Portal Algoritmos UNAL</title>
+  <title>12 Códigos Python Parcial 3 (Desde 0) | Portal Algoritmos UNAL</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-    
-    :root {
-      --color-deep-navy: #F2F0EC;
-      --color-teal: #D9B08C;
-      --color-teal-hover: #F3D5B5;
-      --color-seafoam: #D9B08C;
-      --color-cream: #F2F0EC;
-      --color-bg-base: #11161D;
-    }
-
     body {
-      background-color: var(--color-bg-base);
-      color: var(--color-deep-navy);
+      background-color: #11161D;
+      color: #F2F0EC;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
-
+    html, body { overflow-x: hidden; max-width: 100%; }
+    pre { max-width: 100%; }
     .ocean-card {
-      background: rgba(24, 32, 43, 0.88); backdrop-filter: blur(12px);
+      background: rgba(24, 32, 43, 0.88);
+      backdrop-filter: blur(12px);
       border: 1px solid rgba(217, 176, 140, 0.16);
       border-radius: 1.25rem;
-      box-shadow: 0 4px 20px -4px rgba(26, 35, 50, 0.05);
+      min-width: 0;
+      box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.4);
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .ocean-card:hover {
-      border-color: rgba(217, 176, 140, 0.42);
-      box-shadow: 0 16px 32px -8px rgba(26, 35, 50, 0.08);
-    }
-
-    .badge-teal {
-      background-color: rgba(217, 176, 140, 0.12);
-      color: #D9B08C;
-      border: 1px solid rgba(217, 176, 140, 0.25);
-    }
-
-    .btn-teal {
-      background-color: #D9B08C;
-      color: #FFFFFF;
-      transition: all 0.2s;
-    }
-    .btn-teal:hover {
-      background-color: #F3D5B5;
-    }
-    html, body { overflow-x: hidden; max-width: 100%; }
-    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-bottom: 4px; }
-    pre { max-width: 100%; }
+    .ocean-card:hover { border-color: rgba(217, 176, 140, 0.42); }
+    .btn-teal { background-color: #D9B08C; color: #11161D; transition: all 0.2s; }
+    .btn-teal:hover { background-color: #F3D5B5; }
   </style>
 </head>
-<body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#F2F0EC]">
+<body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#11161D]">
 
   <div class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D9B08C]/40 via-[#F3D5B5]/70 to-[#D9B08C]/40 z-50"></div>
 
-  <!-- DECORATIVE CORNER GRADIENTS & FOAM SPRAY -->
-  <div class="absolute top-0 right-0 w-full max-w-[420px] md:max-w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
-    <div class="absolute -top-24 -right-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#D9B08C]/15 via-[#6B676D]/15 to-transparent blur-3xl"></div>
-    <svg class="absolute top-0 right-0 w-full h-full text-[#D9B08C] opacity-45" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="vplWaveGradTop" x1="600" y1="0" x2="200" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0D1218" stop-opacity="0.75" />
-          <stop offset="35%" stop-color="#D9B08C" stop-opacity="0.65" />
-          <stop offset="70%" stop-color="#F3D5B5" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#11161D" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M600 0H280C340 90 410 140 460 210C510 280 530 380 600 440V0Z" fill="url(#vplWaveGradTop)" />
-      <g fill="#D9B08C" fill-opacity="0.65">
-        <circle cx="490" cy="80" r="3.5" /><circle cx="460" cy="110" r="2" /><circle cx="530" cy="120" r="4" />
-        <circle cx="440" cy="140" r="2.5" /><circle cx="475" cy="170" r="3" /><circle cx="510" cy="190" r="4.5" />
-      </g>
-    </svg>
-  </div>
-
-  <div class="absolute bottom-0 left-0 w-full max-w-[420px] md:max-w-[680px] h-[420px] md:h-[680px] pointer-events-none z-0 overflow-hidden select-none">
-    <div class="absolute -bottom-24 -left-24 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-[#D9B08C]/15 via-[#6B676D]/15 to-transparent blur-3xl"></div>
-    <svg class="absolute bottom-0 left-0 w-full h-full text-[#D9B08C] opacity-45 transform rotate-180" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="vplWaveGradBottom" x1="600" y1="0" x2="200" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0D1218" stop-opacity="0.75" />
-          <stop offset="35%" stop-color="#D9B08C" stop-opacity="0.65" />
-          <stop offset="70%" stop-color="#F3D5B5" stop-opacity="0.4" />
-          <stop offset="100%" stop-color="#11161D" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M600 0H280C340 90 410 140 460 210C510 280 530 380 600 440V0Z" fill="url(#vplWaveGradBottom)" />
-      <g fill="#D9B08C" fill-opacity="0.65">
-        <circle cx="490" cy="80" r="3.5" /><circle cx="460" cy="110" r="2" /><circle cx="530" cy="120" r="4" />
-        <circle cx="440" cy="140" r="2.5" /><circle cx="475" cy="170" r="3" /><circle cx="510" cy="190" r="4.5" />
-      </g>
-    </svg>
-  </div>
-
   <!-- HEADER -->
-  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/80 backdrop-blur-md sticky top-0 z-40">
+  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/85 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] shadow-md shadow-[#D9B08C]/20 text-lg group-hover:scale-105 transition-transform">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] text-base sm:text-lg group-hover:scale-105 transition-transform">
           λ
         </div>
-        <div>
-          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
-          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5]">VPL Python Puro</span>
+        <div class="min-w-0">
+          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors block truncate">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
+          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5] truncate">Python Puro • Papel &amp; VPL</span>
         </div>
       </a>
 
       <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#9BA6B5]">
-        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Volver al Hub</a>
-        <a href="#vpl-reglas" class="hover:text-[#D9B08C] transition-colors">Reglas VPL</a>
-        <a href="#visor-codigos" class="hover:text-[#D9B08C] transition-colors">Los 10 Códigos</a>
+        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Hub</a>
+        <a href="#python-desde-cero" class="hover:text-[#D9B08C] transition-colors">Python desde 0</a>
+        <a href="#visor-codigos" class="hover:text-[#D9B08C] transition-colors">Los 12 Códigos</a>
       </nav>
 
       <a href="quiz.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-[#D9B08C]/12 text-[#D9B08C] hover:bg-[#D9B08C]/25 transition border border-[#D9B08C]/20 flex items-center gap-1.5">
@@ -129,107 +64,138 @@
     <!-- HERO -->
     <div class="mb-14 text-center max-w-3xl mx-auto">
       <span class="px-3 py-1 rounded-full bg-[#D9B08C]/12 border border-[#D9B08C]/30 text-[#D9B08C] text-xs font-mono font-bold mb-4 inline-block">
-        Módulo Temático 05 • Juez Calificador VPL UNAL
+        Laboratorio Parcial 3 • Cero Imports • Papel &amp; Moodle VPL
       </span>
       <h1 class="text-4xl md:text-5xl font-black text-[#F2F0EC] mb-4">
-        Arsenal de Códigos VPL
+        Los 12 Posibles Códigos del Parcial 3
       </h1>
       <p class="text-[#9BA6B5] text-sm md:text-base leading-relaxed">
-        Los 10 algoritmos oficiales programados en Python 100% nativo, <strong>sin un solo import</strong>, con el formato de entrada/salida exacto para obtener 100/100 en la plataforma.
+        Diseñados con el estilo exacto del profesor (Python puro, <strong>sin ninguna librería importada</strong>). Cada código incluye su <strong>explicación desde cero bloque por bloque</strong> y un <strong>esqueleto mental</strong> para que puedas escribirlo en papel sin memorizar a ciegas.
       </p>
     </div>
 
-    <!-- REGLAS DE ORO EN VPL -->
-    <section id="vpl-reglas" class="ocean-card p-8 md:p-10 mb-16 scroll-mt-28 bg-[#18202B]">
+    <!-- GUÍA EXPRESS DESDE CERO -->
+    <section id="python-desde-cero" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center text-xl font-bold">
-          <i data-lucide="terminal" class="w-7 h-7"></i>
+        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
+          <i data-lucide="book-open" class="w-6 h-6"></i>
         </div>
         <div>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">Las 4 Reglas de Oro de VPL (Moodle UNAL)</h2>
-          <span class="text-xs text-[#9BA6B5] font-mono">Para evitar Wrong Answer o Presentation Error</span>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">Antes de empezar: Las 6 piezas básicas de Python para el parcial</h2>
+          <span class="text-xs text-[#9BA6B5] font-mono">Si entiendes estas 6 líneas, entiendes los 12 códigos</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#9BA6B5]">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-xs text-[#9BA6B5]">
         <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <strong class="text-[#D9B08C] block mb-1 font-mono font-bold">1. Cero Textos en input()</strong>
-          <p>Nunca pongas <code>input("Ingrese datos: ")</code>. El calificador automático compara directamente la consola de salida Estándar byte a byte. Solo se lee con <code>input().split()</code>.</p>
+          <strong class="text-[#D9B08C] block mb-1.5 font-mono">1. Leer datos sin texto</strong>
+          <code class="text-[#F3D5B5] block mb-1.5">A = [int(x) for x in input().split()]</code>
+          <p>Toma una línea de números separados por espacio (ej: <code>4 9 2 7</code>) y los convierte en una lista de enteros <code>[4, 9, 2, 7]</code>. Nunca pongas texto dentro de <code>input()</code>.</p>
         </div>
         <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <strong class="text-[#D9B08C] block mb-1 font-mono font-bold">2. Formato de Salida con Espacios</strong>
-          <p>Los arreglos se imprimen separados por espacio sin corchetes de lista: <code>print(" ".join(map(str, sub)))</code>.</p>
+          <strong class="text-[#D9B08C] block mb-1.5 font-mono">2. Crear listas y tablas (DP / Grafos)</strong>
+          <code class="text-[#F3D5B5] block mb-1.5">dp = [[0] * (W + 1) for _ in range(n + 1)]</code>
+          <p>Crea una tabla (matriz) de <code>n+1</code> filas por <code>W+1</code> columnas llena de ceros. <strong>Nunca</strong> hagas <code>[[0]*m]*n</code> porque copia la misma fila por referencia.</p>
         </div>
         <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <strong class="text-[#D9B08C] block mb-1 font-mono font-bold">3. El Bucle de Espera de Buffer</strong>
-          <p>Al final de cada script se añade <code>for i in range(3000000): espera += 1</code>. Esto evita que VPL mate el subproceso antes de capturar el último print.</p>
+          <strong class="text-[#D9B08C] block mb-1.5 font-mono">3. Recorrer hacia adelante y atrás</strong>
+          <code class="text-[#F3D5B5] block mb-1.5">for i in range(n - 1, -1, -1):</code>
+          <p><code>range(a, b)</code> llega hasta <code>b - 1</code>. Para ir de <code>n - 1</code> hasta <code>0</code> hacia atrás (como en Heaps o Counting Sort), el límite es <code>-1</code> con paso <code>-1</code>.</p>
         </div>
         <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <strong class="text-[#D9B08C] block mb-1 font-mono font-bold">4. Cero Imports de Librerías</strong>
-          <p>Todos estos Códigos funcionan en Python puro sin importar <code>sys</code>, <code>math</code> ni Módulos externos.</p>
+          <strong class="text-[#D9B08C] block mb-1.5 font-mono">4. Infinito sin importar math</strong>
+          <code class="text-[#F3D5B5] block mb-1.5">INF = float("inf")</code>
+          <p>En Dijkstra, Bellman-Ford o Floyd-Warshall necesitas representar distancia infinita (∞). <code>float("inf")</code> viene nativo en Python sin importar nada.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] block mb-1.5 font-mono">5. Intercambiar dos posiciones</strong>
+          <code class="text-[#F3D5B5] block mb-1.5">A[i], A[j] = A[j], A[i]</code>
+          <p>En Python puedes intercambiar dos elementos de una lista en una sola línea (o usar variable temporal <code>t = A[i]</code> si prefieres estilo pseudocódigo).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#D9B08C] block mb-1.5 font-mono">6. Imprimir sin corchetes (VPL)</strong>
+          <code class="text-[#F3D5B5] block mb-1.5">print(" ".join(map(str, A)))</code>
+          <p>Convierte <code>[1, 2, 3]</code> en <code>1 2 3</code>. Y en Moodle VPL, si notas que corta la última línea, agrega al final: <code>for i in range(3000000): espera += 1</code>.</p>
         </div>
       </div>
     </section>
 
-    <!-- VISOR INTERACTIVO DE LOS 10 CÓDIGOS -->
-    <section id="visor-codigos" class="ocean-card p-8 md:p-10 bg-[#18202B] border-[#D9B08C]/30 mb-20 scroll-mt-28">
+    <!-- VISOR INTERACTIVO DE LOS 12 CÓDIGOS -->
+    <section id="visor-codigos" class="ocean-card p-6 sm:p-8 md:p-10 border-[#D9B08C]/30 mb-16 scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#D9B08C]/15">
         <div>
-          <span class="text-xs font-mono uppercase text-[#D9B08C] font-bold">Visor de Código Fuente</span>
-          <h2 class="text-2xl font-bold text-[#F2F0EC] mt-1">Los 10 Problemas Oficiales de VPL</h2>
+          <span class="text-xs font-mono uppercase text-[#D9B08C] font-bold">Selector Interactivo por Tema</span>
+          <h2 class="text-2xl font-bold text-[#F2F0EC] mt-1">Elige un algoritmo para estudiarlo paso a paso</h2>
         </div>
-        <button onclick="copyCurrentCode()" class="flex items-center gap-2 text-xs font-bold btn-teal px-4 py-2 rounded-xl shadow-md active:scale-95">
-          <i data-lucide="copy" class="w-4 h-4"></i> Copiar Código Seleccionado
+        <button onclick="copyCurrentCode()" class="flex items-center justify-center gap-2 text-xs font-bold btn-teal px-4 py-2.5 rounded-xl shadow-md active:scale-95 shrink-0">
+          <i data-lucide="copy" class="w-4 h-4"></i> Copiar Código Python
         </button>
       </div>
 
-      <!-- Selector de pestañas -->
-      <div class="flex flex-wrap gap-2 mb-6">
-        <button onclick="showCodeTab('merge_std')" id="tab_merge_std" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#D9B08C] text-[#11161D] transition">
-          1. Merge-Sort Estándar
-        </button>
-        <button onclick="showCodeTab('merge_new')" id="tab_merge_new" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition">
-          2. New-Merge-Sort (Inverso)
-        </button>
-        <button onclick="showCodeTab('potencia')" id="tab_potencia" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition">
-          3. Potencia A^N
-        </button>
-        <button onclick="showCodeTab('seleccion')" id="tab_seleccion" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition">
-          4. Selección Recursiva
-        </button>
-        <button onclick="showCodeTab('burbuja')" id="tab_burbuja" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition">
-          5. Burbuja (ocho.py)
-        </button>
-        <button onclick="showCodeTab('min_sub')" id="tab_min_sub" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition">
-          6. Suma Mínima D&V (elese.py)
-        </button>
-        <button onclick="showCodeTab('arbol_parse')" id="tab_arbol_parse" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition">
-          7. Parser del Árbol (arbol.py)
-        </button>
-        <button onclick="showCodeTab('suma_binaria')" id="tab_suma_binaria" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition">
-          8. Suma Binaria
-        </button>
-        <button onclick="showCodeTab('resta_binaria')" id="tab_resta_binaria" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition">
-          9. Resta Binaria (Comp. a 2)
-        </button>
-        <button onclick="showCodeTab('karatsuba')" id="tab_karatsuba" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition">
-          10. Karatsuba Binario
-        </button>
-      </div>
-
-      <!-- Code Box -->
-      <div class="relative">
-        <div class="flex items-center justify-between bg-[#0D1218] px-4 py-2.5 rounded-t-xl border border-[#D9B08C]/20 border-b-0 text-[#E8F4F4]">
-          <span id="codeTitle" class="text-xs font-mono text-[#F3D5B5] font-bold">1. merge_sort.py</span>
-          <span class="text-[11px] font-mono text-slate-400">Python 3 • Zero Imports</span>
+      <!-- Categorías y Botones -->
+      <div class="space-y-3 mb-6">
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-[10px] font-mono uppercase text-[#9BA6B5] mr-1">Ordenamiento (1.4-1.5):</span>
+          <button onclick="showCodeTab('heapsort')" id="tab_heapsort" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">1. Heapsort</button>
+          <button onclick="showCodeTab('quicksort')" id="tab_quicksort" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">2. QuickSort</button>
+          <button onclick="showCodeTab('counting')" id="tab_counting" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">3. Counting Sort</button>
         </div>
-        <pre class="bg-[#121924] p-5 rounded-b-xl border border-[#D9B08C]/20 overflow-x-auto text-xs text-slate-200 font-mono leading-relaxed max-h-[500px]"><code id="codeDisplay"></code></pre>
+
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-[10px] font-mono uppercase text-[#9BA6B5] mr-1">Grafos (1.6):</span>
+          <button onclick="showCodeTab('bfs')" id="tab_bfs" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">4. BFS (Amplitud)</button>
+          <button onclick="showCodeTab('dfs_topo')" id="tab_dfs_topo" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">5. DFS &amp; Topológico</button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-[10px] font-mono uppercase text-[#9BA6B5] mr-1">Voraces (1.7):</span>
+          <button onclick="showCodeTab('dijkstra')" id="tab_dijkstra" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">6. Dijkstra</button>
+          <button onclick="showCodeTab('prim')" id="tab_prim" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">7. Prim (MST)</button>
+          <button onclick="showCodeTab('kruskal')" id="tab_kruskal" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">8. Kruskal (MST)</button>
+          <button onclick="showCodeTab('mochila_frac')" id="tab_mochila_frac" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">9. Mochila Fraccionada</button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-[10px] font-mono uppercase text-[#9BA6B5] mr-1">Dinámica (1.8):</span>
+          <button onclick="showCodeTab('mochila_01')" id="tab_mochila_01" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">10. Mochila 0-1 (DP)</button>
+          <button onclick="showCodeTab('lcs')" id="tab_lcs" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">11. LCS (Subsecuencia)</button>
+          <button onclick="showCodeTab('floyd')" id="tab_floyd" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition">12. Floyd-Warshall</button>
+        </div>
       </div>
 
-      <!-- Detalle explicativo -->
-      <div class="mt-4 p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15 text-xs text-[#9BA6B5]">
-        <strong class="text-[#F2F0EC] block mb-1">Explicación de la Lógica del Profesor:</strong>
-        <p id="codeDescription" class="leading-relaxed"></p>
+      <!-- Layout Código + Explicación -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Columna Código -->
+        <div class="lg:col-span-7 min-w-0">
+          <div class="flex items-center justify-between bg-[#0D1218] px-4 py-2.5 rounded-t-xl border border-[#D9B08C]/25 border-b-0">
+            <span id="codeTitle" class="text-xs font-mono text-[#F3D5B5] font-bold truncate"></span>
+            <span class="text-[11px] font-mono text-[#9BA6B5] shrink-0">Python 3 • 0 Imports</span>
+          </div>
+          <pre class="bg-[#0B0F14] p-4 sm:p-5 rounded-b-xl border border-[#D9B08C]/25 overflow-x-auto text-xs text-slate-200 font-mono leading-relaxed max-h-[540px]"><code id="codeDisplay"></code></pre>
+        </div>
+
+        <!-- Columna Explicación desde 0 -->
+        <div class="lg:col-span-5 flex flex-col gap-4 min-w-0">
+          <div class="p-5 rounded-xl bg-[#11161D]/90 border border-[#D9B08C]/20">
+            <span class="text-[10px] font-mono uppercase text-[#D9B08C] font-bold block mb-1">¿Qué hace este algoritmo?</span>
+            <p id="codeOverview" class="text-xs text-[#F2F0EC] leading-relaxed"></p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#11161D]/90 border border-[#D9B08C]/20">
+            <span class="text-[10px] font-mono uppercase text-[#D9B08C] font-bold block mb-2">Explicación bloque por bloque (desde 0)</span>
+            <ul id="codeBreakdown" class="space-y-2.5 text-xs text-[#9BA6B5] leading-relaxed"></ul>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#D9B08C]/10 border border-[#D9B08C]/30">
+            <span class="text-[10px] font-mono uppercase text-[#F3D5B5] font-bold block mb-2">📝 Esqueleto para escribirlo en papel</span>
+            <ol id="codePaperSteps" class="list-decimal list-inside space-y-1.5 text-xs text-[#F2F0EC] leading-relaxed"></ol>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#11161D]/85 border border-white/10 text-[11px] font-mono text-[#9BA6B5]">
+            <strong class="text-[#D9B08C] block mb-1">Entrada / Salida típica en Moodle:</strong>
+            <span id="codeIO"></span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -237,12 +203,10 @@
 
   <footer class="border-t border-[#D9B08C]/15 bg-[#0D1218]/90 backdrop-blur-md py-10 text-center text-xs text-[#9BA6B5] relative z-10">
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
-      </div>
-      <div class="flex items-center gap-4 text-xs">
-        <a href="index.html" class="text-[#D9B08C] font-semibold hover:underline">← Hub Principal</a>
-        <span class="text-[#9BA6B5] font-medium">• Portal de aprendizaje UNAL</span>
+      <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-[#D9B08C] font-semibold hover:underline">← Hub Principal</a>
+        <span>• Portal de aprendizaje UNAL</span>
       </div>
     </div>
   </footer>
@@ -251,430 +215,545 @@
     lucide.createIcons();
 
     const codeRepo = {
-      merge_std: {
-        title: "1. merge_sort.py (Merge-Sort Estándar)",
-        desc: "El pseudocódigo Cormen convertido a 0-index. Imprime el subarreglo 'A[p:r+1]' al inicio de cada llamado y vuelve a imprimirlo tras la Función merge(). Orden ascendente.",
-        code: `def merge(A, p, q, r):
-    n_L = q - p + 1
-    n_R = r - q
-    L = A[p : q + 1]
-    R = A[q + 1 : r + 1]
-    i = 0
-    j = 0
-    k = p
-    while i < n_L and j < n_R:
-        if L[i] <= R[j]:
-            A[k] = L[i]
-            i += 1
-        else:
-            A[k] = R[j]
-            j += 1
-        k += 1
-    while i < n_L:
-        A[k] = L[i]
-        i += 1
-        k += 1
-    while j < n_R:
-        A[k] = R[j]
-        j += 1
-        k += 1
+      heapsort: {
+        title: "1. heapsort.py (Max-Heapify + Build-Max-Heap + Heapsort)",
+        overview: "Ordena un arreglo convirtiéndolo primero en un árbol binario casi completo (Max-Heap) donde cada padre es mayor que sus dos hijos. Luego saca la raíz (el mayor) al final del arreglo repetidamente.",
+        breakdown: [
+          "<strong>izq = 2 * i + 1 y der = 2 * i + 2:</strong> Como en Python los índices empiezan en 0, los hijos de la posición i siempre están en 2i+1 y 2i+2.",
+          "<strong>max_heapify(A, n, i):</strong> Compara el padre i con sus hijos dentro del tamaño n. Si un hijo es mayor, lo intercambia y sigue bajando recursivamente.",
+          "<strong>Primer for (n // 2 - 1 hasta 0):</strong> Construye el Max-Heap de abajo hacia arriba (las hojas ya son heaps, por eso empieza en la mitad).",
+          "<strong>Segundo for (n - 1 hasta 1):</strong> Mueve el máximo A[0] al final A[i], reduce el tamaño del heap a i y repara la raíz."
+        ],
+        paperSteps: [
+          "Escribe <code>max_heapify(A, n, i)</code> calculando <code>izq, der, mayor</code>.",
+          "Si <code>mayor != i</code>, haz swap y llama <code>max_heapify(A, n, mayor)</code>.",
+          "En <code>heapsort(A)</code>: bucle hacia atrás desde <code>n//2 - 1</code> a <code>0</code> para armar el heap.",
+          "Segundo bucle hacia atrás desde <code>n - 1</code> a <code>1</code>: swap <code>A[0], A[i]</code> y <code>max_heapify(A, i, 0)</code>."
+        ],
+        io: "Entrada: '4 10 3 5 1' → Salida: '1 3 4 5 10'",
+        code: `def max_heapify(A, n, i):
+    mayor = i
+    izq = 2 * i + 1
+    der = 2 * i + 2
 
-def merge_sort(A, p, r):
-    print(" ".join(map(str, A[p : r + 1])))
-    if p >= r:
-        return
-    q = (p + r) // 2
-    merge_sort(A, p, q)      # Mitad izquierda
-    merge_sort(A, q + 1, r)  # Mitad derecha
-    merge(A, p, q, r)
-    print(" ".join(map(str, A[p : r + 1])))
+    if izq < n and A[izq] > A[mayor]:
+        mayor = izq
+    if der < n and A[der] > A[mayor]:
+        mayor = der
 
-A = [int(x) for x in input().split()]
-merge_sort(A, 0, len(A) - 1)
+    if mayor != i:
+        A[i], A[mayor] = A[mayor], A[i]
+        max_heapify(A, n, mayor)
 
-espera = 0
-for i in range(3000000):
-    espera += 1`
-      },
-      merge_new: {
-        title: "2. new_merge_sort.py (Variante Invertida + Descendente)",
-        desc: "Trampas de VPL: 1) Primero llama recursivamente a la mitad derecha (q+1 a r) y luego a la izquierda (p a q). 2) La mezcla es descendente mediante el operador L[i] >= R[j].",
-        code: `def merge_descendente(A, p, q, r):
-    n_L = q - p + 1
-    n_R = r - q
-    L = A[p : q + 1]
-    R = A[q + 1 : r + 1]
-    i = 0
-    j = 0
-    k = p
-    while i < n_L and j < n_R:
-        if L[i] >= R[j]:   # Mezcla descendente
-            A[k] = L[i]
-            i += 1
-        else:
-            A[k] = R[j]
-            j += 1
-        k += 1
-    while i < n_L:
-        A[k] = L[i]
-        i += 1
-        k += 1
-    while j < n_R:
-        A[k] = R[j]
-        j += 1
-        k += 1
+def heapsort(A):
+    n = len(A)
+    # 1. Build-Max-Heap (de abajo hacia arriba)
+    for i in range(n // 2 - 1, -1, -1):
+        max_heapify(A, n, i)
 
-def new_merge_sort(A, p, r):
-    print(" ".join(map(str, A[p : r + 1])))
-    if p >= r:
-        return
-    q = (p + r) // 2
-    new_merge_sort(A, q + 1, r)  # ¡PRIMERO DERECHO!
-    new_merge_sort(A, p, q)      # LUEGO IZQUIERDO
-    merge_descendente(A, p, q, r)
-    print(" ".join(map(str, A[p : r + 1])))
+    # 2. Extraer el maximo uno por uno
+    for i in range(n - 1, 0, -1):
+        A[0], A[i] = A[i], A[0]
+        max_heapify(A, i, 0)
 
 A = [int(x) for x in input().split()]
-new_merge_sort(A, 0, len(A) - 1)
-
-espera = 0
-for i in range(3000000):
-    espera += 1`
-      },
-      potencia: {
-        title: "3. potencia.py (Potencia A^N Divide y Vencerás)",
-        desc: "Calcula A^N en O(lg N) llamando a potencia(A, N // 2) una sola vez y guardando en 'lista' los resultados para imprimirlos de menor a mayor.",
-        code: `def potencia(A, N, lista):
-    if N == 0:
-        lista.append(1)
-        return 1
-    if N == 1:
-        lista.append(A)
-        return A
-        
-    mitad = potencia(A, N // 2, lista)  # Una sola llamada recursiva
-    
-    if N % 2 == 0:
-        r = mitad * mitad
-    else:
-        r = mitad * mitad * A
-        
-    lista.append(r)
-    return r
-
-T = int(input())
-for _ in range(T):
-    A, N = [int(x) for x in input().split()]
-    lista = []
-    potencia(A, N, lista)
-    print(" ".join(map(str, lista)))
-
-espera = 0
-for i in range(3000000):
-    espera += 1`
-      },
-      seleccion: {
-        title: "4. seleccion.py (Selection Sort Recursivo)",
-        desc: "Busca el elemento mayor hasta n-1, lo intercambia con A[n-1] y se llama recursivamente disminuyendo n en 1. Imprime 'llamada -> subarreglo'.",
-        code: `def seleccion(A, n, llamada):
-    print(llamada, "->", " ".join(map(str, A)))
-    if n <= 1:
-        return
-    
-    m = 0
-    for i in range(1, n):
-        if A[i] > A[m]:
-            m = i
-            
-    A[m], A[n - 1] = A[n - 1], A[m]
-    seleccion(A, n - 1, llamada + 1)
-
-A = [int(x) for x in input().split()]
-seleccion(A, len(A), 1)
+heapsort(A)
 print(" ".join(map(str, A)))
 
 espera = 0
 for i in range(3000000):
     espera += 1`
       },
-      burbuja: {
-        title: "5. ocho.py (Burbuja Doblemente Recursivo)",
-        desc: "Función FLOTAR recursiva controlada por una variable barómetro (global contador). Detalle vital: en cada paso de flotar se imprime únicamente A[:k].",
-        code: `contador = 0
+      quicksort: {
+        title: "2. quicksort.py (Partición de Lomuto + QuickSort)",
+        overview: "Elige el último elemento como pivote, acomoda todos los menores o iguales a la izquierda y los mayores a la derecha, y luego ordena ambas mitades recursivamente.",
+        breakdown: [
+          "<strong>pivote = A[r]:</strong> Toma el último elemento del subarreglo como punto de comparación.",
+          "<strong>i = p - 1:</strong> 'i' marca la frontera hasta donde llegan los números menores o iguales al pivote.",
+          "<strong>for j in range(p, r):</strong> Recorre el arreglo; cada vez que A[j] <= pivote, avanza 'i' e intercambia A[i] con A[j].",
+          "<strong>A[i + 1], A[r] = A[r], A[i + 1]:</strong> Coloca el pivote justo en su posición definitiva y retorna i + 1."
+        ],
+        paperSteps: [
+          "Define <code>particion(A, p, r)</code> con <code>pivote = A[r]</code> e <code>i = p - 1</code>.",
+          "Recorre <code>j</code> de <code>p</code> a <code>r - 1</code>: si <code>A[j] <= pivote</code>, suma 1 a <code>i</code> y haz swap <code>A[i], A[j]</code>.",
+          "Al final del ciclo, pon el pivote en <code>i + 1</code> y retorna <code>i + 1</code>.",
+          "En <code>quicksort(A, p, r)</code>: si <code>p < r</code>, halla <code>q = particion(...)</code> y ordena <code>(p, q-1)</code> y <code>(q+1, r)</code>."
+        ],
+        io: "Entrada: '10 7 8 9 1 5' → Salida: '1 5 7 8 9 10'",
+        code: `def particion(A, p, r):
+    pivote = A[r]
+    i = p - 1
+    for j in range(p, r):
+        if A[j] <= pivote:
+            i += 1
+            A[i], A[j] = A[j], A[i]
+    A[i + 1], A[r] = A[r], A[i + 1]
+    return i + 1
 
-def flotar(A, i, k):
-    global contador
-    contador += 1
-    print(contador, "->", " ".join(map(str, A[:k])))
-    if i == k - 1:
-        return A
-    else:
-        if A[i] > A[i + 1]:
-            t = A[i + 1]
-            A[i + 1] = A[i]
-            A[i] = t
-        return flotar(A, i + 1, k)
-
-def burbuja_aux(A, i, n):
-    if i == n:
-        return A
-    else:
-        flotar(A, 0, n)
-        return burbuja_aux(A, 0, n - 1)
-
-def burbuja(A):
-    return burbuja_aux(A, 0, len(A))
-
-A = [int(x) for x in input().split()]
-burbuja(A)
-print(" ".join(map(str, A)))
-
-espera = 0
-for i in range(3000000):
-    espera += 1`
-      },
-      min_sub: {
-        title: "6. elese.py (Subarreglo de Suma Mínima Divide y Vencerás)",
-        desc: "Adaptación del Maximum Subarray del Cormen para suma Mínima. Orden de llamadas: primero mitad derecha (mid+1 a high) y luego mitad izquierda (low a mid). No imprime los datos de cruce.",
-        code: `def min_cruce(A, low, mid, high):
-    izq = float("inf")
-    s = 0
-    for i in range(mid, low - 1, -1):
-        s += A[i]
-        if s < izq:
-            izq = s
-    der = float("inf")
-    s = 0
-    for j in range(mid + 1, high + 1):
-        s += A[j]
-        if s < der:
-            der = s
-    return izq + der
-
-def min_subarreglo(A, low, high):
-    print(" ".join(map(str, A[low : high + 1])))
-    if high == low:
-        return A[low]
-    mid = (low + high) // 2
-    suma_der = min_subarreglo(A, mid + 1, high)  # Primero mitad derecha
-    suma_izq = min_subarreglo(A, low, mid)       # Luego mitad izquierda
-    suma_cruce = min_cruce(A, low, mid, high)
-    return min(suma_izq, suma_der, suma_cruce)
+def quicksort(A, p, r):
+    if p < r:
+        q = particion(A, p, r)
+        quicksort(A, p, q - 1)
+        quicksort(A, q + 1, r)
 
 A = [int(x) for x in input().split()]
-print(min_subarreglo(A, 0, len(A) - 1))
-
-espera = 0
-for i in range(3000000):
-    espera += 1`
+quicksort(A, 0, len(A) - 1)
+print(" ".join(map(str, A)))`
       },
-      arbol_parse: {
-        title: "7. arbol.py (Parser del Árbol de Recursión sin Math)",
-        desc: "Lee cadenas del tipo T(n)=aT(n/b)+cn^d. Responde las 4 preguntas del profesor sin importar 'math' mediante un bucle de potencias enteras 'while p < a: p *= b'.",
-        code: `s = input().replace(" ", "")
-pregunta = input().strip()
+      counting: {
+        title: "3. counting_sort.py (Ordenamiento Lineal por Conteo)",
+        overview: "Ordena enteros no negativos en O(n + k) sin hacer comparaciones. Cuenta cuántas veces aparece cada número y usa sumas acumuladas para saber la posición exacta de cada elemento.",
+        breakdown: [
+          "<strong>k = max(A):</strong> Encuentra el número más grande para saber de qué tamaño crear la tabla de conteo C.",
+          "<strong>C = [0] * (k + 1):</strong> Cada casilla C[x] cuenta cuántas veces aparece el número x en A.",
+          "<strong>Suma acumulada (for i in range(1, k + 1)):</strong> Transforma C[x] para que indique cuántos elementos son menores o iguales a x (es decir, su posición final).",
+          "<strong>Llenado hacia atrás (range(n - 1, -1, -1)):</strong> Recorre A de derecha a izquierda para mantener la estabilidad del ordenamiento."
+        ],
+        paperSteps: [
+          "Halla <code>k = max(A)</code> y crea <code>C = [0]*(k+1)</code> y <code>B = [0]*len(A)</code>.",
+          "Cuenta frecuencias: <code>for x in A: C[x] += 1</code>.",
+          "Acumula: <code>for i in range(1, k+1): C[i] += C[i-1]</code>.",
+          "Ubica hacia atrás: <code>B[C[A[j]] - 1] = A[j]</code> y resta 1 a <code>C[A[j]]</code>."
+        ],
+        io: "Entrada: '2 5 3 0 2 3 0 3' → Salida: '0 0 2 2 3 3 3 5'",
+        code: `def counting_sort(A):
+    if len(A) == 0:
+        return []
+    k = max(A)
+    C = [0] * (k + 1)
+    B = [0] * len(A)
 
-der = s[s.find("=") + 1 :]
-texto_a = der[: der.find("T")]
-a = int(texto_a) if texto_a != "" else 1
-b = int(der[der.find("n/") + 2 : der.find(")")])
+    # 1. Contar frecuencias
+    for x in A:
+        C[x] += 1
 
-costo = der[der.rfind("+") + 1 :]
-if costo.find("^(") != -1:
-    d = costo[costo.find("^(") + 2 : costo.rfind(")")]
-elif costo == "cn":
-    d = "1"
-else:
-    d = "0"
+    # 2. Sumas acumuladas (posiciones)
+    for i in range(1, k + 1):
+        C[i] += C[i - 1]
 
-if pregunta == "Size subproblem i":
-    print("n/(" + str(b) + "^i)")
-elif pregunta == "Cost node i":
-    if d == "0":
-        print("c")
-    elif d == "1":
-        print("c(n/(" + str(b) + "^i))")
-    else:
-        print("c(n/(" + str(b) + "^i))^" + d)
-elif pregunta == "Number nodes i":
-    if a == 1:
-        print("1")
-    else:
-        print(str(a) + "^i")
-else: # Number leaves
-    k = 0
-    p = 1
-    while p < a:
-        p = p * b
-        k = k + 1
-    if p == a:
-        if k == 0:
-            print("1")
-        elif k == 1:
-            print("n")
+    # 3. Construir salida estable (de atras hacia adelante)
+    for j in range(len(A) - 1, -1, -1):
+        val = A[j]
+        B[C[val] - 1] = val
+        C[val] -= 1
+
+    return B
+
+A = [int(x) for x in input().split()]
+print(" ".join(map(str, counting_sort(A))))`
+      },
+      bfs: {
+        title: "4. bfs_grafo.py (Búsqueda en Amplitud sin deque)",
+        overview: "Recorre un grafo por niveles (primero vecinos a distancia 1, luego distancia 2, etc.). Sirve para hallar el camino más corto en grafos SIN pesos y verificar componentes conexas.",
+        breakdown: [
+          "<strong>grafo = [[] for _ in range(n)]:</strong> Lista de adyacencia: grafo[u] guarda los vecinos del vértice u.",
+          "<strong>visitado = [False] * n y dist = [-1] * n:</strong> Marca qué nodos ya metimos a la fila para no repetirlos en ciclos infinitos.",
+          "<strong>cola = [inicio]:</strong> Usamos una lista normal de Python como fila: agregamos con <code>append()</code> y sacamos el primero con <code>pop(0)</code> (sin importar deque).",
+          "<strong>while len(cola) > 0:</strong> Saca el nodo u y revisa sus vecinos v; si v no ha sido visitado, lo marca, le pone dist[u] + 1 y lo mete a la cola."
+        ],
+        paperSteps: [
+          "Inicializa <code>visitado = [False]*n</code>, <code>dist = [-1]*n</code>, <code>cola = [inicio]</code>.",
+          "Pon <code>visitado[inicio] = True</code> y <code>dist[inicio] = 0</code>.",
+          "Mientras <code>cola</code> no esté vacía: saca <code>u = cola.pop(0)</code>.",
+          "Para cada vecino <code>v</code> de <code>u</code>: si no está visitado, márcalo, pon <code>dist[v] = dist[u] + 1</code> y <code>cola.append(v)</code>."
+        ],
+        io: "Entrada: n m, luego m aristas (u v), luego inicio → Salida: orden BFS y distancias",
+        code: `def bfs(grafo, n, inicio):
+    visitado = [False] * n
+    dist = [-1] * n
+    orden = []
+
+    cola = [inicio]
+    visitado[inicio] = True
+    dist[inicio] = 0
+
+    while len(cola) > 0:
+        u = cola.pop(0)
+        orden.append(u)
+        for v in grafo[u]:
+            if not visitado[v]:
+                visitado[v] = True
+                dist[v] = dist[u] + 1
+                cola.append(v)
+    return orden, dist
+
+n, m = [int(x) for x in input().split()]
+grafo = [[] for _ in range(n)]
+for _ in range(m):
+    u, v = [int(x) for x in input().split()]
+    grafo[u].append(v)
+    grafo[v].append(u)  # Quitar si es dirigido
+
+inicio = int(input())
+orden, dist = bfs(grafo, n, inicio)
+print(" ".join(map(str, orden)))
+print(" ".join(map(str, dist)))`
+      },
+      dfs_topo: {
+        title: "5. dfs_topologico.py (DFS + Ordenamiento Topológico)",
+        overview: "Explora un grafo yendo tan profundo como pueda antes de devolverse. Si el grafo es dirigido y sin ciclos (DAG), al guardar cada nodo cuando termina su exploración obtenemos el Orden Topológico.",
+        breakdown: [
+          "<strong>visitado[u] = True:</strong> Apenas entra al nodo u, lo marca para no volver a pasar por él.",
+          "<strong>for v in grafo[u]:</strong> Visita recursivamente a cada vecino v que aún no haya sido visitado.",
+          "<strong>pila.append(u):</strong> Se ejecuta DESPUÉS de terminar todos los vecinos de u (post-orden).",
+          "<strong>pila[::-1]:</strong> Al invertir la pila, el nodo que terminó de último queda de primero: ¡ese es el orden topológico!"
+        ],
+        paperSteps: [
+          "Define <code>dfs(u)</code>: marca <code>visitado[u] = True</code>.",
+          "Para cada <code>v</code> en <code>grafo[u]</code>: si no está visitado, llama <code>dfs(v)</code>.",
+          "Al final de <code>dfs(u)</code>, haz <code>pila.append(u)</code>.",
+          "En el ciclo principal (<code>for i in range(n)</code>): si no está visitado, llama <code>dfs(i)</code>. Imprime <code>pila[::-1]</code>."
+        ],
+        io: "Entrada: n m, luego m aristas dirigidas u -> v → Salida: orden topológico",
+        code: `def dfs(u, grafo, visitado, pila):
+    visitado[u] = True
+    for v in grafo[u]:
+        if not visitado[v]:
+            dfs(v, grafo, visitado, pila)
+    pila.append(u)
+
+def orden_topologico(grafo, n):
+    visitado = [False] * n
+    pila = []
+    for i in range(n):
+        if not visitado[i]:
+            dfs(i, grafo, visitado, pila)
+    return pila[::-1]
+
+n, m = [int(x) for x in input().split()]
+grafo = [[] for _ in range(n)]
+for _ in range(m):
+    u, v = [int(x) for x in input().split()]
+    grafo[u].append(v)
+
+print(" ".join(map(str, orden_topologico(grafo, n))))`
+      },
+      dijkstra: {
+        title: "6. dijkstra.py (Camino Más Corto sin heapq)",
+        overview: "Encuentra la distancia mínima desde un nodo origen hacia todos los demás en un grafo con pesos NO negativos. En lugar de usar librerías como heapq, buscamos el nodo mínimo con un simple for.",
+        breakdown: [
+          "<strong>dist = [INF] * n y dist[origen] = 0:</strong> Al principio todos están a distancia infinita, excepto el origen que está a distancia 0.",
+          "<strong>Bucle externo (n veces):</strong> En cada paso elegimos el nodo 'u' no visitado que tenga la menor distancia conocida hasta ese momento.",
+          "<strong>visitado[u] = True:</strong> Una vez elegido u, su distancia mínima ya es definitiva.",
+          "<strong>Relajación (if dist[u] + peso < dist[v]):</strong> Si pasar por u mejora el camino hacia su vecino v, actualizamos dist[v]."
+        ],
+        paperSteps: [
+          "Crea <code>dist = [float('inf')] * n</code>, <code>visitado = [False] * n</code>, <code>dist[origen] = 0</code>.",
+          "Repite <code>n</code> veces: busca el índice <code>u</code> no visitado con menor <code>dist[u]</code>.",
+          "Si no existe o es infinito, haz <code>break</code>; si no, marca <code>visitado[u] = True</code>.",
+          "Para cada <code>(v, peso)</code> de <code>grafo[u]</code>: si <code>dist[u] + peso < dist[v]</code>, actualiza <code>dist[v]</code>."
+        ],
+        io: "Entrada: n m, aristas (u v peso), origen → Salida: distancias mínimas",
+        code: `def dijkstra(grafo, n, origen):
+    INF = float("inf")
+    dist = [INF] * n
+    visitado = [False] * n
+    dist[origen] = 0
+
+    for _ in range(n):
+        u = -1
+        for i in range(n):
+            if not visitado[i] and (u == -1 or dist[i] < dist[u]):
+                u = i
+
+        if u == -1 or dist[u] == INF:
+            break
+        visitado[u] = True
+
+        for v, peso in grafo[u]:
+            if dist[u] + peso < dist[v]:
+                dist[v] = dist[u] + peso
+
+    return dist
+
+n, m = [int(x) for x in input().split()]
+grafo = [[] for _ in range(n)]
+for _ in range(m):
+    u, v, w = [int(x) for x in input().split()]
+    grafo[u].append((v, w))
+
+origen = int(input())
+print(" ".join(map(str, dijkstra(grafo, n, origen))))`
+      },
+      prim: {
+        title: "7. prim_mst.py (Árbol de Expansión Mínima de Prim)",
+        overview: "Conecta todos los vértices de un grafo no dirigido con el menor costo total posible, haciendo crecer un árbol desde el vértice 0 y eligiendo siempre la arista más barata que conecta el árbol con un nodo nuevo.",
+        breakdown: [
+          "<strong>clave = [INF] * n:</strong> Guarda el menor peso de arista que conecta al nodo i con el árbol actual.",
+          "<strong>en_mst = [False] * n:</strong> Indica si el vértice ya hace parte del árbol de expansión mínima.",
+          "<strong>Diferencia clave con Dijkstra:</strong> En Prim comparamos <code>peso < clave[v]</code> (solo el peso de la arista), mientras que en Dijkstra comparamos <code>dist[u] + peso < dist[v]</code>.",
+          "<strong>costo_total += clave[u]:</strong> Al agregar el nodo elegido al árbol, sumamos su arista de conexión al costo total."
+        ],
+        paperSteps: [
+          "Crea <code>clave = [INF]*n</code>, <code>en_mst = [False]*n</code>, <code>clave[0] = 0</code>.",
+          "Repite <code>n</code> veces: elige <code>u</code> fuera del MST con menor <code>clave[u]</code>.",
+          "Marca <code>en_mst[u] = True</code> y suma <code>clave[u]</code> al total.",
+          "Para cada vecino <code>(v, peso)</code>: si no está en el MST y <code>peso < clave[v]</code>, actualiza <code>clave[v] = peso</code>."
+        ],
+        io: "Entrada: n m, aristas no dirigidas (u v peso) → Salida: costo mínimo del MST",
+        code: `def prim(grafo, n):
+    INF = float("inf")
+    clave = [INF] * n
+    en_mst = [False] * n
+    clave[0] = 0
+    costo_total = 0
+
+    for _ in range(n):
+        u = -1
+        for i in range(n):
+            if not en_mst[i] and (u == -1 or clave[i] < clave[u]):
+                u = i
+
+        en_mst[u] = True
+        costo_total += clave[u]
+
+        for v, peso in grafo[u]:
+            if not en_mst[v] and peso < clave[v]:
+                clave[v] = peso
+
+    return costo_total
+
+n, m = [int(x) for x in input().split()]
+grafo = [[] for _ in range(n)]
+for _ in range(m):
+    u, v, w = [int(x) for x in input().split()]
+    grafo[u].append((v, w))
+    grafo[v].append((u, w))
+
+print(prim(grafo, n))`
+      },
+      kruskal: {
+        title: "8. kruskal_mst.py (Kruskal con Union-Find manual)",
+        overview: "Ordena todas las aristas de menor a mayor peso y las va agregando al árbol siempre y cuando no formen un ciclo (lo cual se verifica con Union-Find).",
+        breakdown: [
+          "<strong>aristas.sort():</strong> Si guardamos cada arista como <code>(peso, u, v)</code>, <code>sort()</code> las ordena automáticamente por peso de menor a mayor.",
+          "<strong>padre = list(range(n)):</strong> Al principio cada vértice es su propio grupo (su propio representante).",
+          "<strong>encontrar(padre, x):</strong> Sube hasta la raíz del grupo de x para saber a qué componente pertenece.",
+          "<strong>if ru != rv:</strong> Si u y v están en grupos distintos, unirlos NO forma ciclo; sumamos el peso y unimos sus grupos."
+        ],
+        paperSteps: [
+          "Guarda aristas como <code>(w, u, v)</code> y ordénalas con <code>aristas.sort()</code>.",
+          "Escribe <code>encontrar(padre, x)</code>: mientras <code>padre[x] != x</code>, sube.",
+          "Inicializa <code>padre = [i for i in range(n)]</code> y <code>costo = 0</code>.",
+          "Recorre aristas: si <code>encontrar(u) != encontrar(v)</code>, une grupos y suma <code>w</code>."
+        ],
+        io: "Entrada: n m, aristas (u v w) → Salida: costo total del MST",
+        code: `def encontrar(padre, x):
+    while padre[x] != x:
+        x = padre[x]
+    return x
+
+def kruskal(n, aristas):
+    aristas.sort()  # Ordena por el primer elemento (peso)
+    padre = [i for i in range(n)]
+    costo = 0
+
+    for w, u, v in aristas:
+        ru = encontrar(padre, u)
+        rv = encontrar(padre, v)
+        if ru != rv:
+            padre[ru] = rv
+            costo += w
+
+    return costo
+
+n, m = [int(x) for x in input().split()]
+aristas = []
+for _ in range(m):
+    u, v, w = [int(x) for x in input().split()]
+    aristas.append((w, u, v))
+
+print(kruskal(n, aristas))`
+      },
+      mochila_frac: {
+        title: "9. mochila_fraccionada.py (Algoritmo Voraz)",
+        overview: "Maximiza el valor dentro de una mochila de capacidad W permitiendo partir los objetos. La estrategia voraz consiste en calcular valor/peso de cada objeto y tomar primero los más rentables.",
+        breakdown: [
+          "<strong>ratio = v / p:</strong> Calcula cuánto vale cada kilogramo del objeto.",
+          "<strong>objetos.sort(reverse=True):</strong> Ordena de mayor a menor rentabilidad.",
+          "<strong>if p <= capacidad:</strong> Si cabe completo, lo metemos entero y restamos su peso a la capacidad.",
+          "<strong>else:</strong> Si no cabe completo, metemos la fracción exacta que cabe (<code>capacidad / p</code>) y terminamos con <code>break</code>."
+        ],
+        paperSteps: [
+          "Crea lista con <code>(valor / peso, peso, valor)</code>.",
+          "Ordena descendente: <code>objetos.sort(reverse=True)</code>.",
+          "Recorre: si <code>peso <= W</code>, suma todo el valor y resta <code>peso</code> a <code>W</code>.",
+          "Si no cabe, suma <code>valor * (W / peso)</code> y haz <code>break</code>."
+        ],
+        io: "Entrada: n W, luego n líneas (valor peso) → Salida: valor máximo",
+        code: `def mochila_fraccionada(W, objetos):
+    items = []
+    for v, p in objetos:
+        items.append((v / p, p, v))
+    items.sort(reverse=True)
+
+    total = 0.0
+    for ratio, p, v in items:
+        if p <= W:
+            total += v
+            W -= p
         else:
-            print("n^(" + str(k) + ")")
-    elif b == 2:
-        print("n^(lg(" + str(a) + "))")
-    else:
-        print("n^(log_(" + str(b) + ")(" + str(a) + "))")
+            total += v * (W / p)
+            break
+    return total
 
-espera = 0
-for i in range(3000000):
-    espera += 1`
+n, W = [int(x) for x in input().split()]
+objetos = []
+for _ in range(n):
+    v, p = [int(x) for x in input().split()]
+    objetos.append((v, p))
+
+print(round(mochila_fraccionada(W, objetos), 2))`
       },
-      suma_binaria: {
-        title: "8. suma_binaria.py (Suma de Binarios y Acarreos)",
-        desc: "Iguala la longitud de ambos números binarios rellenando con '0's a la izquierda, suma bit a bit de derecha a izquierda registrando los acarreos, e imprime el resultado final y el listado de acarreos.",
-        code: `A = input().strip()
-B = input().strip()
+      mochila_01: {
+        title: "10. mochila_01.py (Programación Dinámica 2D)",
+        overview: "A diferencia de la fraccionada, aquí NO puedes partir los objetos (o lo llevas completo o no lo llevas). Usa una tabla dp[i][w] donde cada celda guarda el mejor valor usando los primeros i objetos con capacidad w.",
+        breakdown: [
+          "<strong>dp = [[0] * (W + 1) for _ in range(n + 1)]:</strong> Fila 0 y columna 0 valen 0 (sin objetos o sin espacio, valor = 0).",
+          "<strong>Dos opciones para el objeto i:</strong> No llevarlo (el valor es el de arriba: <code>dp[i-1][w]</code>) o llevarlo si cabe (<code>val + dp[i-1][w - peso]</code>).",
+          "<strong>max(no_llevar, llevar):</strong> Se queda con la opción que dé más ganancia.",
+          "<strong>dp[n][W]:</strong> La esquina inferior derecha de la tabla tiene la respuesta final."
+        ],
+        paperSteps: [
+          "Crea tabla <code>dp</code> de <code>(n+1) x (W+1)</code> llena de ceros.",
+          "Dos bucles: <code>for i in range(1, n+1)</code> y <code>for w in range(1, W+1)</code>.",
+          "Si <code>peso[i-1] <= w</code>: <code>dp[i][w] = max(dp[i-1][w], val[i-1] + dp[i-1][w - peso[i-1]])</code>.",
+          "Si no cabe: <code>dp[i][w] = dp[i-1][w]</code>. Retorna <code>dp[n][W]</code>."
+        ],
+        io: "Entrada: n W, luego n líneas (valor peso) → Salida: valor máximo entero",
+        code: `def mochila_01(W, valores, pesos):
+    n = len(valores)
+    dp = [[0] * (W + 1) for _ in range(n + 1)]
 
-n = max(len(A), len(B))
-A = "0" * (n - len(A)) + A
-B = "0" * (n - len(B)) + B
+    for i in range(1, n + 1):
+        for w in range(1, W + 1):
+            if pesos[i - 1] <= w:
+                no_tomar = dp[i - 1][w]
+                tomar = valores[i - 1] + dp[i - 1][w - pesos[i - 1]]
+                dp[i][w] = max(no_tomar, tomar)
+            else:
+                dp[i][w] = dp[i - 1][w]
 
-suma = [""] * n
-acarreos = [""] * n
-c = 0
-for i in range(n - 1, -1, -1):
-    s = int(A[i]) + int(B[i]) + c
-    suma[i] = str(s % 2)
-    c = s // 2
-    acarreos[i] = str(c)
+    return dp[n][W]
 
-resultado = "".join(suma)
-if c == 1:
-    resultado = "1" + resultado
+n, W = [int(x) for x in input().split()]
+valores, pesos = [], []
+for _ in range(n):
+    v, p = [int(x) for x in input().split()]
+    valores.append(v)
+    pesos.append(p)
 
-print(resultado)
-print("".join(acarreos))`
+print(mochila_01(W, valores, pesos))`
       },
-      resta_binaria: {
-        title: "9. resta_binaria.py (Diferencia por Complemento a 2)",
-        desc: "Rellena el sustraendo S con '0's a la izquierda hasta igualar la longitud de M. Calcula el complemento a 2 de S (copia de derecha a izquierda hasta el primer '1' inclusive e invierte el resto) y lo suma con M descartando el bit de acarreo extra.",
-        code: `M = input().strip()
-S = input().strip()
+      lcs: {
+        title: "11. lcs_dinamica.py (Subsecuencia Común Más Larga)",
+        overview: "Dadas dos cadenas X e Y, encuentra la longitud de la subsecuencia más larga que aparece en ambas en el mismo orden (no necesariamente contigua).",
+        breakdown: [
+          "<strong>dp = [[0] * (m + 1) for _ in range(n + 1)]:</strong> Tabla de comparación entre prefijos de X (largo n) e Y (largo m).",
+          "<strong>if X[i - 1] == Y[j - 1]:</strong> Si las letras coinciden, sumamos 1 a la diagonal anterior (<code>dp[i-1][j-1] + 1</code>).",
+          "<strong>else:</strong> Si no coinciden, heredamos el mejor resultado entre ignorar la letra de X (arriba: <code>dp[i-1][j]</code>) o la de Y (izquierda: <code>dp[i][j-1]</code>).",
+          "<strong>dp[n][m]:</strong> Contiene la longitud máxima."
+        ],
+        paperSteps: [
+          "Crea tabla <code>dp</code> de <code>(len(X)+1) x (len(Y)+1)</code> con ceros.",
+          "Dos bucles: <code>i</code> de <code>1</code> a <code>n</code>, <code>j</code> de <code>1</code> a <code>m</code>.",
+          "Si <code>X[i-1] == Y[j-1]</code>: <code>dp[i][j] = dp[i-1][j-1] + 1</code>.",
+          "Si no: <code>dp[i][j] = max(dp[i-1][j], dp[i][j-1])</code>. Imprime <code>dp[n][m]</code>."
+        ],
+        io: "Entrada: línea 1 cadena X, línea 2 cadena Y → Salida: longitud LCS",
+        code: `def lcs(X, Y):
+    n = len(X)
+    m = len(Y)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
 
-n = len(M)
-S = "0" * (n - len(S)) + S
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if X[i - 1] == Y[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
 
-comp = [""] * n
-encontrado = False
-for i in range(n - 1, -1, -1):
-    if encontrado:
-        comp[i] = "1" if S[i] == "0" else "0"  # invertir
-    else:
-        comp[i] = S[i]                         # copiar
-        if S[i] == "1":
-            encontrado = True
+    return dp[n][m]
 
-res = [""] * n
-c = 0
-for i in range(n - 1, -1, -1):
-    s = int(M[i]) + int(comp[i]) + c
-    res[i] = str(s % 2)
-    c = s // 2
-print("".join(res))`
+X = input().strip()
+Y = input().strip()
+print(lcs(X, Y))`
       },
-      karatsuba: {
-        title: "10. karatsuba.py (Multiplicación Binaria Divide y Vencerás)",
-        desc: "Implementa el algoritmo de Karatsuba sobre cadenas binarias sin convertir a enteros grandes: divide en mitades a, b, c, d usando q = (n-1)//2, calcula X = a*c, Y = b*d y Z = (a+b)*(c+d)-(X+Y), y combina con desplazamientos binarios limpiando ceros a la izquierda.",
-        code: `def limpiar(x):
-    i = 0
-    while i < len(x) - 1 and x[i] == "0":
-        i += 1
-    return x[i:]
+      floyd: {
+        title: "12. floyd_warshall.py (Todos los Pares Más Cortos)",
+        overview: "Calcula la distancia más corta entre TODAS las parejas de vértices de un grafo (incluso con pesos negativos, si no hay ciclos negativos). Es uno de los códigos más cortos y fáciles de escribir en papel.",
+        breakdown: [
+          "<strong>dist[i][i] = 0:</strong> La distancia de cualquier vértice a sí mismo es 0; si no hay arista directa, empieza en infinito.",
+          "<strong>El orden de los 3 bucles (k, i, j):</strong> ¡MUY IMPORTANTE! El nodo intermedio <code>k</code> SIEMPRE va en el bucle más externo.",
+          "<strong>if dist[i][k] + dist[k][j] < dist[i][j]:</strong> Pregunta: ¿es más rápido ir de i a j pasando por el puente k que ir directo?"
+        ],
+        paperSteps: [
+          "Crea matriz <code>dist</code> de <code>n x n</code> con <code>INF</code>, diagonal en <code>0</code> y aristas cargadas.",
+          "Escribe 3 bucles anidados en orden estricto: <code>for k</code>, <code>for i</code>, <code>for j</code>.",
+          "Adentro: <code>if dist[i][k] + dist[k][j] < dist[i][j]: dist[i][j] = dist[i][k] + dist[k][j]</code>."
+        ],
+        io: "Entrada: n m, luego m aristas (u v w) → Salida: matriz de distancias",
+        code: `def floyd_warshall(n, aristas):
+    INF = float("inf")
+    dist = [[INF] * n for _ in range(n)]
+    for i in range(n):
+        dist[i][i] = 0
+    for u, v, w in aristas:
+        dist[u][v] = w
 
-def sumar(x, y):
-    n = max(len(x), len(y))
-    x = "0" * (n - len(x)) + x
-    y = "0" * (n - len(y)) + y
-    res = [""] * n
-    c = 0
-    for i in range(n - 1, -1, -1):
-        s = int(x[i]) + int(y[i]) + c
-        res[i] = str(s % 2)
-        c = s // 2
-    r = "".join(res)
-    if c == 1:
-        r = "1" + r
-    return limpiar(r)
+    for k in range(n):
+        for i in range(n):
+            for j in range(n):
+                if dist[i][k] + dist[k][j] < dist[i][j]:
+                    dist[i][j] = dist[i][k] + dist[k][j]
+    return dist
 
-def restar(x, y):
-    n = len(x)
-    y = "0" * (n - len(y)) + y
-    res = [""] * n
-    p = 0
-    for i in range(n - 1, -1, -1):
-        s = int(x[i]) - int(y[i]) - p
-        if s < 0:
-            s += 2
-            p = 1
-        else:
-            p = 0
-        res[i] = str(s)
-    return limpiar("".join(res))
+n, m = [int(x) for x in input().split()]
+aristas = []
+for _ in range(m):
+    u, v, w = [int(x) for x in input().split()]
+    aristas.append((u, v, w))
 
-def desplazar(x, k):
-    if x == "0":
-        return "0"
-    return x + "0" * k
-
-def karatsuba(A, B):
-    A = limpiar(A)
-    B = limpiar(B)
-    if A == "0" or B == "0":
-        return "0"
-    n = max(len(A), len(B))
-    A = "0" * (n - len(A)) + A
-    B = "0" * (n - len(B)) + B
-    if n == 1:
-        return "1" if A == "1" and B == "1" else "0"
-    q = (n - 1) // 2
-    a = A[:q + 1]
-    b = A[q + 1:]
-    c = B[:q + 1]
-    d = B[q + 1:]
-    m = len(b)
-    X = karatsuba(a, c)
-    Y = karatsuba(b, d)
-    Z = restar(karatsuba(sumar(a, b), sumar(c, d)), sumar(X, Y))
-    return sumar(sumar(desplazar(X, 2 * m), desplazar(Z, m)), Y)
-
-A = input().strip()
-B = input().strip()
-print(karatsuba(A, B))`
+res = floyd_warshall(n, aristas)
+for fila in res:
+    print(" ".join(map(str, fila)))`
       }
     };
 
-    let activeTabKey = 'merge_std';
+    let activeTabKey = 'heapsort';
+    const tabKeys = ['heapsort', 'quicksort', 'counting', 'bfs', 'dfs_topo', 'dijkstra', 'prim', 'kruskal', 'mochila_frac', 'mochila_01', 'lcs', 'floyd'];
 
     function showCodeTab(key) {
       activeTabKey = key;
       const data = codeRepo[key];
       document.getElementById('codeTitle').innerText = data.title;
-      document.getElementById('codeDescription').innerText = data.desc;
       document.getElementById('codeDisplay').innerText = data.code;
+      document.getElementById('codeOverview').innerText = data.overview;
+      document.getElementById('codeIO').innerText = data.io;
 
-      const tabKeys = ['merge_std', 'merge_new', 'potencia', 'seleccion', 'burbuja', 'min_sub', 'arbol_parse', 'suma_binaria', 'resta_binaria', 'karatsuba'];
+      const breakdownEl = document.getElementById('codeBreakdown');
+      breakdownEl.innerHTML = data.breakdown.map(item => `<li>• ${item}</li>`).join('');
+
+      const stepsEl = document.getElementById('codePaperSteps');
+      stepsEl.innerHTML = data.paperSteps.map(step => `<li>${step}</li>`).join('');
+
       tabKeys.forEach(t => {
         const btn = document.getElementById('tab_' + t);
         if (t === key) {
-          btn.className = "px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#D9B08C] text-[#11161D] transition";
+          btn.className = "tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#D9B08C] text-[#11161D] transition";
         } else {
-          btn.className = "px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition";
+          btn.className = "tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#11161D]/85 hover:bg-[#D9B08C]/20 text-[#F2F0EC] border border-[#D9B08C]/15 transition";
         }
       });
     }
 
     function copyCurrentCode() {
-      const codeText = codeRepo[activeTabKey].code;
-      navigator.clipboard.writeText(codeText);
-      alert('¡Código copiado al portapapeles! Listo para pegar en VPL.');
+      navigator.clipboard.writeText(codeRepo[activeTabKey].code);
+      alert('¡Código copiado al portapapeles!');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      showCodeTab('merge_std');
+      showCodeTab('heapsort');
     });
   </script>
 </body>
