@@ -9,6 +9,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261208">
+  <script defer src="assets/eos.js?v=20261208"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
@@ -88,7 +90,7 @@
         </div>
 
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <strong class="text-[#D9B08C] text-sm block mb-2">Mochila Fraccionada</strong>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Mochila Fraccionada</strong> <a href="vpl-python.html#mochila_frac" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <p class="leading-relaxed">Como puedes partir los objetos, siempre conviene ordenar por rentabilidad \(\text{valor} / \text{peso}\) de mayor a menor y llenar hasta agotar capacidad. Complejidad: \(O(n \lg n)\).</p>
         </div>
 
@@ -118,7 +120,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#9BA6B5]">
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/20">
-          <strong class="text-[#D9B08C] text-sm block mb-2">Algoritmo de Prim</strong>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Algoritmo de Prim</strong> <a href="vpl-python.html#prim" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <ul class="space-y-1.5 leading-relaxed">
             <li>• Crece un solo árbol desde un vértice inicial.</li>
             <li>• En cada paso agrega la arista más barata que conecta un vértice <strong>dentro</strong> del árbol con uno <strong>fuera</strong>.</li>
@@ -127,7 +129,7 @@
         </div>
 
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/20">
-          <strong class="text-[#D9B08C] text-sm block mb-2">Algoritmo de Kruskal</strong>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Algoritmo de Kruskal</strong> <a href="vpl-python.html#kruskal" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <ul class="space-y-1.5 leading-relaxed">
             <li>• Ordena <strong>todas las aristas</strong> de menor a mayor peso: \(O(E \lg E)\).</li>
             <li>• Recorre las aristas y agrega cada una si conecta dos componentes distintas (no forma ciclo), verificado con <strong>Union-Find</strong>.</li>
@@ -144,7 +146,7 @@
           <i data-lucide="route" class="w-6 h-6"></i>
         </div>
         <div>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">3. Camino Más Corto: Algoritmo de Dijkstra</h2>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">3. Camino Más Corto: Algoritmo de Dijkstra</h2> <a href="vpl-python.html#dijkstra" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <span class="text-xs text-[#9BA6B5] font-mono">Solo funciona si TODOS los pesos de las aristas son &ge; 0</span>
         </div>
       </div>

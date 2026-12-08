@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
@@ -12,6 +12,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261208">
+  <script defer src="assets/eos.js?v=20261208"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
@@ -81,7 +83,7 @@
       </a>
 
       <!-- Global Navigation Pages -->
-      <nav class="hidden lg:flex items-center gap-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9BA6B5]">
+      <nav class="hidden xl:flex items-center gap-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9BA6B5]">
         <a href="vpl-python.html" class="text-[#D9B08C] hover:text-[#F3D5B5] transition-colors">Códigos Python</a>
         <a href="algoritmos-ordenamiento.html" class="hover:text-[#F2F0EC] transition-colors">Heaps & QuickSort</a>
         <a href="grafos.html" class="hover:text-[#F2F0EC] transition-colors">Grafos</a>
@@ -112,7 +114,8 @@
     <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-16">
       <div class="max-w-xl">
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D9B08C]/15 border border-[#D9B08C]/35 text-[#F3D5B5] text-[11px] font-mono font-semibold uppercase tracking-wider mb-6">
-          Parcial Final • Miércoles 16 de Diciembre
+          <span class="eos-pulse"></span> Parcial Final • Miércoles 16 de Diciembre
+          <span class="text-[#D9B08C]">•</span> <span data-countdown="2026-12-16"></span>
         </span>
 
         <h1 class="text-5xl sm:text-6xl md:text-7xl font-light tracking-tight text-[#F2F0EC] leading-[1.08] mb-8">
@@ -185,7 +188,7 @@
             12 Posibles Códigos del Parcial (Explicados desde 0)
           </h2>
           <p class="text-[#9BA6B5] text-xs leading-relaxed mb-6">
-            Todos los algoritmos clave escritos en <strong class="text-[#F2F0EC]">Python puro sin imports</strong>, explicados línea por línea como si nunca hubieras programado, con su <strong class="text-[#F2F0EC]">esqueleto para escribir en papel</strong> y formato exacto de Moodle VPL.
+            Todos los algoritmos clave escritos en <strong class="text-[#F2F0EC]">Python puro sin imports</strong>, explicados línea por línea, con su <strong class="text-[#F2F0EC]">esqueleto para escribir en papel</strong>, formato de Moodle VPL y <strong class="text-[#D9B08C]">animación paso a paso</strong> sincronizada con el código.
           </p>
 
           <div class="grid grid-cols-3 gap-2 text-xs font-mono text-center mb-4">
@@ -328,7 +331,7 @@
             <i data-lucide="help-circle" class="w-7 h-7"></i>
           </div>
           <div>
-            <span class="text-[10px] font-mono uppercase tracking-widest text-[#D9B08C] font-bold">Entrenamiento Final • 15 Preguntas</span>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#D9B08C] font-bold">Entrenamiento Final • 20 Preguntas</span>
             <h2 class="text-2xl font-bold text-[#F2F0EC] mt-1 mb-2 group-hover:text-[#D9B08C] transition-colors">
               Simulador de Examen Parcial 3 (Teoría + Trazas de Código en Papel)
             </h2>
@@ -342,6 +345,45 @@
         </div>
       </a>
 
+    </section>
+
+    <!-- HOJA DE REPASO RÁPIDO -->
+    <section id="repaso" class="ocean-card p-6 sm:p-8 md:p-10 mb-16 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center">
+            <i data-lucide="list-checks" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#D9B08C] font-bold">Repaso de última noche</span>
+            <h2 class="text-2xl font-bold text-[#F2F0EC]">Tabla de complejidades y “trampas” típicas</h2>
+          </div>
+        </div>
+        <p class="text-xs text-[#9BA6B5] max-w-sm">Haz clic en el nombre de un algoritmo para verlo animado paso a paso.</p>
+      </div>
+      <div class="overflow-x-auto -mx-2">
+        <table class="eos-table min-w-[720px]">
+          <thead>
+            <tr><th>Algoritmo</th><th>Tiempo</th><th>Espacio extra</th><th>Idea clave</th><th>Trampa de parcial</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="vpl-python.html#heapsort" class="hover:text-[#D9B08C]">Heapsort</a></td><td class="mono">Θ(n lg n)</td><td class="mono">O(1)</td><td>Build-Max-Heap en O(n) + n−1 extracciones</td><td>Build-Max-Heap es O(n), no O(n lg n)</td></tr>
+            <tr><td><a href="vpl-python.html#quicksort" class="hover:text-[#D9B08C]">QuickSort</a></td><td class="mono">Θ(n lg n) prom. · Θ(n²) peor</td><td class="mono">O(lg n) pila</td><td>Particionar alrededor del pivote</td><td>Peor caso con arreglo ya ordenado y pivote = último</td></tr>
+            <tr><td><a href="vpl-python.html#counting" class="hover:text-[#D9B08C]">Counting Sort</a></td><td class="mono">Θ(n + k)</td><td class="mono">Θ(n + k)</td><td>Contar, acumular, colocar de atrás hacia adelante</td><td>Recorrer al revés = estable (necesario para Radix)</td></tr>
+            <tr><td>Radix Sort</td><td class="mono">Θ(d·(n + k))</td><td class="mono">Θ(n + k)</td><td>Ordenar dígito por dígito, del menos significativo</td><td>Cada pasada debe usar un orden estable</td></tr>
+            <tr><td><a href="vpl-python.html#bfs" class="hover:text-[#D9B08C]">BFS</a></td><td class="mono">O(V + E)</td><td class="mono">O(V)</td><td>Cola FIFO: <code>cola.pop(0)</code></td><td>Da distancias mínimas solo si no hay pesos</td></tr>
+            <tr><td><a href="vpl-python.html#dfs_topo" class="hover:text-[#D9B08C]">DFS / Topológico</a></td><td class="mono">O(V + E)</td><td class="mono">O(V)</td><td>Recursión; apilar al terminar e invertir</td><td>Orden topológico solo existe en DAGs</td></tr>
+            <tr><td><a href="vpl-python.html#dijkstra" class="hover:text-[#D9B08C]">Dijkstra</a></td><td class="mono">O(V²) sin heap · O(E lg V) con heap</td><td class="mono">O(V)</td><td>Tomar el no visitado con menor <code>dist</code> y relajar</td><td>Falla con pesos negativos</td></tr>
+            <tr><td><a href="vpl-python.html#prim" class="hover:text-[#D9B08C]">Prim</a></td><td class="mono">O(V²) sin heap</td><td class="mono">O(V)</td><td>Crecer un árbol con la arista más barata</td><td>Compara <code>peso &lt; clave[v]</code>, no distancia acumulada</td></tr>
+            <tr><td><a href="vpl-python.html#kruskal" class="hover:text-[#D9B08C]">Kruskal</a></td><td class="mono">O(E lg E)</td><td class="mono">O(V)</td><td>Aristas ordenadas + Union-Find</td><td>Rechaza la arista si ambos extremos tienen la misma raíz</td></tr>
+            <tr><td><a href="vpl-python.html#mochila_frac" class="hover:text-[#D9B08C]">Mochila fraccionada</a></td><td class="mono">O(n lg n)</td><td class="mono">O(n)</td><td>Voraz por v/p de mayor a menor</td><td>El mismo voraz NO sirve para 0-1</td></tr>
+            <tr><td><a href="vpl-python.html#mochila_01" class="hover:text-[#D9B08C]">Mochila 0-1</a></td><td class="mono">Θ(n·W)</td><td class="mono">Θ(n·W)</td><td><code>max(dp[i-1][w], v + dp[i-1][w-p])</code></td><td>Pseudo-polinomial: depende del valor de W</td></tr>
+            <tr><td><a href="vpl-python.html#lcs" class="hover:text-[#D9B08C]">LCS</a></td><td class="mono">Θ(n·m)</td><td class="mono">Θ(n·m)</td><td>Iguales → diagonal + 1; si no, max(arriba, izq.)</td><td>Subsecuencia ≠ subcadena (no tiene que ser contigua)</td></tr>
+            <tr><td>Bellman-Ford</td><td class="mono">O(V·E)</td><td class="mono">O(V)</td><td>Relajar todas las aristas V − 1 veces</td><td>Una pasada extra que mejora algo = ciclo negativo</td></tr>
+            <tr><td><a href="vpl-python.html#floyd" class="hover:text-[#D9B08C]">Floyd-Warshall</a></td><td class="mono">Θ(V³)</td><td class="mono">Θ(V²)</td><td><code>dist[i][k] + dist[k][j]</code></td><td>El bucle de <code>k</code> va afuera</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
   </main>

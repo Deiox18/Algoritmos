@@ -9,6 +9,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261208">
+  <script defer src="assets/eos.js?v=20261208"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
@@ -128,7 +130,7 @@ for i in range(n + 1):
         </div>
 
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <strong class="text-[#D9B08C] text-sm block mb-2">Mochila 0-1 — \(O(n \cdot W)\)</strong>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Mochila 0-1 — \(O(n \cdot W)\)</strong> <a href="vpl-python.html#mochila_01" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <p class="mb-2">Cada objeto se toma (1) o no se toma (0). Nunca se parte:</p>
           <p class="font-mono text-[#F2F0EC] bg-[#18202B] p-2 rounded">dp[i][w] = max(dp[i-1][w], val + dp[i-1][w - peso])</p>
         </div>
@@ -157,7 +159,7 @@ for _ in range(n - 1):
         </div>
 
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/20">
-          <strong class="text-[#D9B08C] text-sm block mb-2">Floyd-Warshall (Todas las parejas) — \(O(V^3)\)</strong>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Floyd-Warshall (Todas las parejas) — \(O(V^3)\)</strong> <a href="vpl-python.html#floyd" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <p class="leading-relaxed mb-3">Calcula el camino mínimo entre todo par \((i, j)\) probando cada vértice \(k\) como nodo intermedio. Si al final <code>dist[i][i] &lt; 0</code>, hay ciclo negativo.</p>
           <pre class="p-3.5 rounded-xl bg-[#0B0F14] border border-[#D9B08C]/20 text-xs font-mono text-slate-200 overflow-x-auto"><code>for k in range(n):
     for i in range(n):

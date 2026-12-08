@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Visualizador paso a paso de los 12 códigos
+   ========================================================================== */
+.viz-root { outline: none; }
+.viz-stage {
+  position: relative;
+  border-radius: 16px;
+  background:
+    radial-gradient(600px 240px at 50% 0%, rgba(217, 176, 140, 0.06), transparent 70%),
+    #0B0F14;
+  border: 1px solid rgba(217, 176, 140, 0.2);
+  padding: 18px 16px 14px;
+  min-height: 280px;
+  overflow: hidden;
+}
+.viz-stage > * + * { margin-top: 14px; }
+.viz-cap { font: 700 10px 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #6B7787; margin-bottom: 6px; }
+
+/* ---- colores de estado ---- */
+.viz-root { --c-act: #F3D5B5; --c-cmp: #8CB8E8; --c-cmp2: #C7A6F0; --c-swap: #E8A87C; --c-ok: #7FD1AE; --c-bad: #E88C8C; --c-piv: #C7A6F0; }
+
+/* ---- barras ---- */
+.viz-bars { position: relative; height: 190px; }
+.viz-bar {
+  position: absolute; bottom: 22px;
+  transition: left 0.5s cubic-bezier(0.65, 0, 0.35, 1), height 0.4s ease;
+  display: flex; justify-content: center;
+}
+.viz-bar > i {
+  display: block; width: 78%; height: 100%;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, #3A4656, #2A3442);
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: background 0.3s, box-shadow 0.3s, opacity 0.3s, transform 0.3s;
+}
+.viz-bar > b {
+  position: absolute; bottom: -20px; left: 0; right: 0; text-align: center;
+  font: 600 11px 'JetBrains Mono', monospace; color: #C7CFD9;
+}
+.viz-bar.v-act > i  { background: var(--c-act); box-shadow: 0 0 18px -2px rgba(243,213,181,0.55); }
+.viz-bar.v-cmp > i  { background: var(--c-cmp); box-shadow: 0 0 16px -4px rgba(140,184,232,0.6); }
+.viz-bar.v-swap > i { background: var(--c-swap); box-shadow: 0 0 18px -2px rgba(232,168,124,0.6); transform: translateY(-4px); }
+.viz-bar.v-piv > i  { background: var(--c-piv); box-shadow: 0 0 18px -2px rgba(199,166,240,0.55); }
+.viz-bar.v-ok > i   { background: linear-gradient(180deg, #7FD1AE, #4FA184); }
+.viz-bar.v-low > i  { background: linear-gradient(180deg, #4E6A8C, #3B516D); }
+.viz-bar.v-dim > i  { opacity: 0.28; }
+.viz-ptrs { position: relative; height: 16px; margin-top: 2px !important; }
+.viz-ptr {
+  position: absolute; top: 0; text-align: center;
+  font: 700 10px 'JetBrains Mono', monospace; color: #F3D5B5;
+  transition: left 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.viz-idx { position: relative; height: 12px; }
+.viz-idx span { position: absolute; text-align: center; font: 500 9px 'JetBrains Mono', monospace; color: #4A5666; }
+
+/* ---- SVG compartido (árbol y grafo) ---- */
+.viz-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.viz-svg .n circle { fill: #1F2937; stroke: rgba(217,176,140,0.45); stroke-width: 1.5; transition: fill 0.35s, stroke 0.35s, r 0.35s, opacity 0.35s; }
+.viz-svg .n text { fill: #F2F0EC; font: 700 14px 'JetBrains Mono', monospace; text-anchor: middle; dominant-baseline: central; transition: fill 0.3s; pointer-events: none; }
+.viz-svg .n .lbl { font: 700 11px 'JetBrains Mono', monospace; fill: #F3D5B5; }
+.viz-svg .n .lbl-bg { fill: #11161D; stroke: rgba(217,176,140,0.35); stroke-width: 1; transition: stroke 0.3s; }
+.viz-svg .n.v-act circle  { fill: var(--c-act); stroke: #fff; }
+.viz-svg .n.v-act text.v  { fill: #11161D; }
+.viz-svg .n.v-cmp circle  { fill: var(--c-cmp); stroke: #cfe2f7; }
+.viz-svg .n.v-cmp text.v  { fill: #0B0F14; }
+.viz-svg .n.v-cmp2 circle { fill: var(--c-cmp2); stroke: #e5d6fb; }
+.viz-svg .n.v-cmp2 text.v { fill: #0B0F14; }
+.viz-svg .n.v-swap circle { fill: var(--c-swap); stroke: #fff; }
+.viz-svg .n.v-swap text.v { fill: #11161D; }
+.viz-svg .n.v-ok circle   { fill: #2F6B57; stroke: var(--c-ok); }
+.viz-svg .n.v-vis circle  { fill: #4A3E33; stroke: #D9B08C; }
+.viz-svg .n.v-front circle { fill: #1D2C3D; stroke: var(--c-cmp); stroke-width: 2.5; stroke-dasharray: 4 3; }
+.viz-svg .n.v-out circle  { opacity: 0.25; }
+.viz-svg .n.v-out text    { opacity: 0.35; }
+.viz-svg .n.v-act circle, .viz-svg .n.v-swap circle { filter: drop-shadow(0 0 8px rgba(243,213,181,0.55)); }
+
+.viz-svg .e path, .viz-svg .e line { stroke: #3A4656; stroke-width: 2; fill: none; transition: stroke 0.35s, stroke-width 0.35s, opacity 0.35s; }
+.viz-svg .e text { font: 700 11px 'JetBrains Mono', monospace; fill: #9BA6B5; text-anchor: middle; dominant-baseline: central; transition: fill 0.3s; }
+.viz-svg .e rect { fill: #0B0F14; }
+.viz-svg .e.v-cmp path   { stroke: var(--c-cmp); stroke-width: 3; }
+.viz-svg .e.v-cmp text   { fill: var(--c-cmp); }
+.viz-svg .e.v-tree path  { stroke: var(--c-ok); stroke-width: 3.5; }
+.viz-svg .e.v-tree text  { fill: var(--c-ok); }
+.viz-svg .e.v-cand path  { stroke: #D9B08C; stroke-width: 2.5; stroke-dasharray: 6 4; }
+.viz-svg .e.v-cand text  { fill: #D9B08C; }
+.viz-svg .e.v-bad path   { stroke: var(--c-bad); stroke-width: 3; stroke-dasharray: 5 4; }
+.viz-svg .e.v-bad text   { fill: var(--c-bad); }
+.viz-svg .e.v-dim path   { opacity: 0.25; }
+.viz-svg .e.v-out line   { opacity: 0.15; stroke-dasharray: 3 4; }
+.viz-svg marker path { stroke: none; }
+
+/* ---- filas de celdas (arreglos) ---- */
+.viz-row { display: flex; align-items: center; gap: 10px; }
+.viz-row-l { width: 26px; flex-shrink: 0; font: 700 12px 'JetBrains Mono', monospace; color: #D9B08C; text-align: right; }
+.viz-cells { display: flex; gap: 4px; flex-wrap: wrap; }
+.viz-cell {
+  position: relative; min-width: 34px; height: 34px; padding: 0 6px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; background: #18202B; border: 1px solid rgba(255,255,255,0.08);
+  font: 600 13px 'JetBrains Mono', monospace; color: #F2F0EC;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.viz-cell sub { position: absolute; bottom: -14px; left: 0; right: 0; text-align: center; font: 500 9px 'JetBrains Mono', monospace; color: #4A5666; }
+.viz-cells.has-idx { padding-bottom: 14px; }
+.viz-cell.v-empty { color: #3A4656; }
+.viz-cell.v-act  { background: var(--c-act); color: #11161D; transform: translateY(-3px); box-shadow: 0 8px 18px -6px rgba(243,213,181,0.6); }
+.viz-cell.v-cmp  { background: var(--c-cmp); color: #0B0F14; }
+.viz-cell.v-cmp2 { background: var(--c-cmp2); color: #0B0F14; }
+.viz-cell.v-swap { background: var(--c-swap); color: #11161D; }
+.viz-cell.v-ok   { background: rgba(127,209,174,0.18); border-color: rgba(127,209,174,0.6); color: #BFF0DA; }
+.viz-cell.v-bad  { background: rgba(232,140,140,0.15); border-color: rgba(232,140,140,0.6); color: #F5C6C6; }
+.viz-cell.v-dim  { opacity: 0.35; }
+
+/* ---- tablas DP ---- */
+.viz-table-wrap { overflow-x: auto; padding-bottom: 4px; }
+.viz-table { border-collapse: separate; border-spacing: 3px; margin: 0 auto; }
+.viz-table th { font: 700 11px 'JetBrains Mono', monospace; color: #D9B08C; padding: 4px 6px; white-space: nowrap; }
+.viz-table th.rh { text-align: right; color: #9BA6B5; font-weight: 600; }
+.viz-table td {
+  min-width: 34px; height: 30px; padding: 0 6px; text-align: center;
+  font: 600 12px 'JetBrains Mono', monospace; color: #F2F0EC;
+  background: #18202B; border-radius: 7px; border: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.viz-table td.v-empty { color: #2E3846; }
+.viz-table td.v-base  { color: #6B7787; }
+.viz-table td.v-act   { background: var(--c-act); color: #11161D; box-shadow: 0 0 16px -3px rgba(243,213,181,0.6); transform: scale(1.08); }
+.viz-table td.v-cmp   { background: var(--c-cmp); color: #0B0F14; }
+.viz-table td.v-cmp2  { background: var(--c-cmp2); color: #0B0F14; }
+.viz-table td.v-ok    { background: rgba(127,209,174,0.22); color: #BFF0DA; border-color: rgba(127,209,174,0.55); }
+.viz-table td.v-hl    { background: rgba(217,176,140,0.12); }
+
+/* ---- medidor (mochila) ---- */
+.viz-meter { height: 34px; border-radius: 10px; background: #18202B; border: 1px solid rgba(255,255,255,0.08); display: flex; overflow: hidden; }
+.viz-meter > div {
+  height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap;
+  font: 700 11px 'JetBrains Mono', monospace; color: #11161D;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  border-right: 2px solid #0B0F14;
+}
+
+/* ---- mensajes, variables y controles ---- */
+.viz-msg {
+  min-height: 52px; padding: 12px 14px; border-radius: 12px;
+  background: rgba(217,176,140,0.08); border: 1px solid rgba(217,176,140,0.22);
+  font-size: 13px; line-height: 1.55; color: #F2F0EC;
+}
+.viz-msg code { color: #F3D5B5; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.viz-msg.flash { animation: viz-flash 0.45s ease; }
+@keyframes viz-flash { from { background: rgba(217,176,140,0.2); } to { background: rgba(217,176,140,0.08); } }
+.viz-vars { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; }
+.viz-var {
+  font: 500 11px 'JetBrains Mono', monospace; color: #9BA6B5;
+  padding: 4px 9px; border-radius: 8px; background: #11161D; border: 1px solid rgba(255,255,255,0.07);
+  transition: border-color 0.3s, color 0.3s;
+}
+.viz-var b { color: #F2F0EC; font-weight: 600; }
+.viz-var.changed { border-color: rgba(243,213,181,0.55); }
+.viz-var.changed b { color: #F3D5B5; }
+
+.viz-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.viz-btn {
+  width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  background: #18202B; color: #F2F0EC; border: 1px solid rgba(217,176,140,0.2);
+}
+.viz-btn:hover { border-color: rgba(217,176,140,0.6); background: #1F2937; }
+.viz-btn:disabled { opacity: 0.35; pointer-events: none; }
+.viz-btn.primary { width: auto; padding: 0 16px; gap: 8px; background: #D9B08C; color: #11161D; font-weight: 700; font-size: 12px; border-color: transparent; }
+.viz-btn.primary:hover { background: #F3D5B5; }
+.viz-range { flex: 1 1 160px; accent-color: #D9B08C; min-width: 120px; }
+.viz-count { font: 600 11px 'JetBrains Mono', monospace; color: #9BA6B5; min-width: 70px; text-align: center; }
+.viz-speed { font: 600 11px 'JetBrains Mono', monospace; color: #F2F0EC; background: #18202B; border: 1px solid rgba(217,176,140,0.2); border-radius: 10px; height: 38px; padding: 0 8px; }
+
+.viz-input {
+  font: 500 12px 'JetBrains Mono', monospace; color: #F2F0EC; background: #11161D;
+  border: 1px solid rgba(217,176,140,0.25); border-radius: 10px; padding: 8px 10px; min-width: 0;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.viz-input:focus { border-color: #D9B08C; box-shadow: 0 0 0 3px rgba(217,176,140,0.15); outline: none; }
+.viz-input.err { border-color: #E88C8C; }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #9BA6B5; }
+.viz-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.viz-legend i { width: 11px; height: 11px; border-radius: 4px; display: inline-block; }
+
+.viz-fade { animation: viz-fade 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes viz-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---- pantallas pequeñas: el SVG se escala ~0.5, así que agrandamos el texto ---- */
+@media (max-width: 640px) {
+  .viz-stage { min-height: 0; padding: 14px 10px 10px; }
+  .viz-svg .n circle { r: 27px; }
+  .viz-svg .n text { font-size: 22px; }
+  .viz-svg .n .lbl { font-size: 17px; }
+  .viz-svg .e text { font-size: 18px; }
+  .viz-svg .e rect { width: 30px; height: 24px; transform: translate(-4px, -3px); }
+  .viz-bars { height: 160px; }
+  .viz-bar > b { font-size: 10px; }
+  .viz-cell { min-width: 28px; height: 30px; font-size: 12px; }
+  .viz-msg { font-size: 12.5px; }
+  .viz-range { flex-basis: 100%; order: 10; }
+}
+@media (max-width: 640px) {
+  .viz-svg .n .lbl-bg { height: 26px; transform: translateY(-3px); }
+}
+
+/* Línea de código actual (solo cuando el código queda debajo) */
+.viz-curline:empty { display: none; }
+.viz-curline {
+  display: flex; align-items: center; gap: 10px; overflow-x: auto; white-space: nowrap;
+  padding: 8px 12px; border-radius: 10px; background: #0B0F14;
+  border: 1px solid rgba(217,176,140,0.2); border-left: 3px solid #F3D5B5;
+  font: 500 12px 'JetBrains Mono', monospace; color: #E2E8F0;
+}
+.viz-curline > span { font-size: 10px; color: #6B7787; text-transform: uppercase; letter-spacing: 0.1em; flex-shrink: 0; }
+@media (min-width: 1024px) { .viz-curline { display: none !important; } }

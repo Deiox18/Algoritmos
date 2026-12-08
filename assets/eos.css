@@ -1,0 +1,298 @@
+/* ==========================================================================
+   EOS — capa compartida de estética y animación para el Portal de Algoritmos
+   (se carga en todas las páginas después de Tailwind)
+   ========================================================================== */
+
+:root {
+  --eos-bg: #11161D;
+  --eos-surface: #18202B;
+  --eos-text: #F2F0EC;
+  --eos-muted: #9BA6B5;
+  --eos-accent: #D9B08C;
+  --eos-accent-light: #F3D5B5;
+  --eos-ok: #7FD1AE;
+  --eos-info: #8CB8E8;
+  --eos-warn: #E8A87C;
+  --eos-bad: #E88C8C;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* overflow-x: hidden en html+body rompe position: sticky del header; clip no crea contenedor de scroll */
+html, body { overflow-x: clip !important; }
+
+/* ---------- Fondo con profundidad sutil ---------- */
+body {
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(217, 176, 140, 0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(140, 184, 232, 0.05), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Entrada de página */
+body.eos-ready main,
+body.eos-ready > section {
+  animation: eos-page-in 0.7s var(--ease-out) both;
+}
+body.eos-leaving main,
+body.eos-leaving > section {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+@keyframes eos-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Barra de progreso de lectura ---------- */
+#eos-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(217,176,140,0.55), #F3D5B5 60%, #D9B08C);
+  box-shadow: 0 0 12px rgba(243, 213, 181, 0.45);
+  z-index: 60; pointer-events: none;
+}
+
+/* ---------- Revelado al hacer scroll ---------- */
+.eos-reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out),
+              border-color 0.3s, background 0.3s, box-shadow 0.3s;
+  transition-delay: var(--eos-delay, 0ms);
+}
+.eos-reveal.eos-in { opacity: 1; transform: none; }
+
+/* ---------- Tarjetas: brillo que sigue al cursor ---------- */
+.eos-card, .ocean-card, .eos-mini {
+  position: relative;
+  isolation: isolate;
+}
+.eos-card::before, .ocean-card::before, .eos-mini::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(217, 176, 140, 0.10), transparent 45%);
+}
+.eos-card:hover::before, .ocean-card:hover::before, .eos-mini:hover::before { opacity: 1; }
+
+/* borde luminoso que sigue al cursor */
+.eos-card::after, .eos-mini::after {
+  content: "";
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(243, 213, 181, 0.55), transparent 55%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.eos-card:hover::after, .eos-mini:hover::after { opacity: 1; }
+
+.ocean-card { transition: border-color 0.3s, box-shadow 0.3s, background 0.3s, opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+.ocean-card:hover {
+  border-color: rgba(217, 176, 140, 0.34);
+  box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(217,176,140,0.04);
+}
+
+/* Bloques internos (los rectángulos con rounded-xl dentro de las secciones) */
+.eos-mini {
+  transition: transform 0.35s var(--ease-out), border-color 0.3s, background-color 0.3s, box-shadow 0.35s, opacity 0.7s var(--ease-out);
+}
+.eos-mini:hover {
+  transform: translateY(-3px);
+  border-color: rgba(217, 176, 140, 0.38) !important;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Iconos que reaccionan al pasar por la tarjeta */
+.eos-card [data-lucide], .eos-card svg.lucide { transition: transform 0.4s var(--ease-out); }
+.eos-card:hover .w-14 svg.lucide { transform: rotate(-8deg) scale(1.08); }
+
+/* ---------- Botones: presión + onda ---------- */
+.btn-eos, .btn-teal, .tab-btn, .eos-btn, .viz-btn {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.25s, transform 0.18s var(--ease-out), border-color 0.2s;
+}
+.btn-eos:hover, .btn-teal:hover { transform: translateY(-1px); box-shadow: 0 10px 26px -8px rgba(217, 176, 140, 0.45); }
+.btn-eos:active, .btn-teal:active, .tab-btn:active, .eos-btn:active, .viz-btn:active { transform: scale(0.96); }
+.tab-btn:hover { transform: translateY(-1px); }
+.eos-ripple {
+  position: absolute; border-radius: 9999px; pointer-events: none;
+  width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  background: rgba(255, 255, 255, 0.45);
+  animation: eos-ripple 0.6s ease-out forwards;
+}
+@keyframes eos-ripple {
+  from { transform: scale(0); opacity: 0.55; }
+  to   { transform: scale(28); opacity: 0; }
+}
+
+/* ---------- Enlaces de navegación con subrayado animado ---------- */
+header nav a { position: relative; }
+header nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: right;
+  transition: transform 0.35s var(--ease-out);
+}
+header nav a:hover::after, header nav a.eos-current::after { transform: scaleX(1); transform-origin: left; }
+header nav a.eos-current { color: var(--eos-accent) !important; }
+
+/* Foco visible para teclado */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--eos-accent-light);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ---------- Menú móvil ---------- */
+#eos-menu-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 12px;
+  border: 1px solid rgba(217, 176, 140, 0.25);
+  color: var(--eos-text); background: rgba(24, 32, 43, 0.7);
+  margin-left: 8px;
+}
+@media (min-width: 1024px) { #eos-menu-btn { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { #eos-menu-btn.menu-xl { display: inline-flex; } }
+#eos-drawer {
+  position: fixed; inset: 0; z-index: 70; pointer-events: none;
+}
+#eos-drawer .eos-scrim {
+  position: absolute; inset: 0; background: rgba(5, 8, 12, 0.55);
+  backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.3s;
+}
+#eos-drawer .eos-panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(320px, 86vw);
+  background: #141B24; border-left: 1px solid rgba(217, 176, 140, 0.18);
+  transform: translateX(100%); transition: transform 0.4s var(--ease-out);
+  padding: 22px 18px; overflow-y: auto;
+}
+#eos-drawer.open { pointer-events: auto; }
+#eos-drawer.open .eos-scrim { opacity: 1; }
+#eos-drawer.open .eos-panel { transform: none; }
+#eos-drawer a.eos-drawer-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 12px; border-radius: 12px; color: var(--eos-text);
+  font-size: 14px; font-weight: 600;
+  opacity: 0; transform: translateX(16px);
+  transition: background 0.2s, opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+#eos-drawer.open a.eos-drawer-link { opacity: 1; transform: none; }
+#eos-drawer a.eos-drawer-link:hover { background: rgba(217, 176, 140, 0.1); }
+#eos-drawer a.eos-drawer-link.eos-current { background: rgba(217, 176, 140, 0.14); color: var(--eos-accent-light); }
+#eos-drawer .eos-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--eos-accent); width: 22px; }
+
+/* ---------- Botón volver arriba ---------- */
+#eos-top {
+  position: fixed; right: 18px; bottom: 18px; z-index: 55;
+  width: 44px; height: 44px; border-radius: 9999px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(24, 32, 43, 0.9); color: var(--eos-accent);
+  border: 1px solid rgba(217, 176, 140, 0.35);
+  box-shadow: 0 10px 28px -8px rgba(0,0,0,0.6);
+  opacity: 0; transform: translateY(14px) scale(0.9); pointer-events: none;
+  transition: opacity 0.3s, transform 0.4s var(--ease-out), background 0.2s;
+}
+#eos-top.show { opacity: 1; transform: none; pointer-events: auto; }
+#eos-top:hover { background: #D9B08C; color: #11161D; }
+
+/* ---------- Navegación anterior / siguiente ---------- */
+.eos-pager { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .eos-pager { grid-template-columns: 1fr 1fr; } }
+.eos-pager a {
+  display: block; padding: 20px 22px; border-radius: 18px;
+  background: rgba(24, 32, 43, 0.85); border: 1px solid rgba(217, 176, 140, 0.16);
+  transition: transform 0.35s var(--ease-out), border-color 0.3s, background 0.3s;
+}
+.eos-pager a:hover { transform: translateY(-3px); border-color: rgba(217, 176, 140, 0.45); background: rgba(30, 40, 54, 0.92); }
+.eos-pager .eos-pager-k { font: 600 10px 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--eos-muted); }
+.eos-pager .eos-pager-t { display: block; margin-top: 6px; font-weight: 700; color: var(--eos-text); font-size: 15px; }
+.eos-pager a:hover .eos-pager-t { color: var(--eos-accent); }
+.eos-pager .eos-next { text-align: right; }
+
+/* ---------- Bloques de código ---------- */
+pre { position: relative; }
+.eos-copy {
+  position: absolute; top: 8px; right: 8px;
+  font: 600 10px 'JetBrains Mono', monospace; letter-spacing: 0.06em;
+  padding: 5px 9px; border-radius: 8px;
+  color: var(--eos-accent-light); background: rgba(17, 22, 29, 0.9);
+  border: 1px solid rgba(217, 176, 140, 0.25);
+  opacity: 0; transition: opacity 0.2s, background 0.2s;
+}
+pre:hover .eos-copy, .eos-copy:focus-visible { opacity: 1; }
+.eos-copy:hover { background: #D9B08C; color: #11161D; }
+@media (hover: none) { .eos-copy { opacity: 0.85; } }
+
+/* Resaltado de sintaxis Python (sin librerías) */
+.tok-kw  { color: #E8A87C; }
+.tok-bi  { color: #8CB8E8; }
+.tok-fn  { color: #F3D5B5; }
+.tok-num { color: #C7A6F0; }
+.tok-str { color: #9DD6A8; }
+.tok-com { color: #6B7787; font-style: italic; }
+.tok-op  { color: #D9B08C; }
+
+/* Líneas numeradas del visor de códigos */
+.code-lines { counter-reset: ln; display: block; }
+.code-line {
+  display: block; position: relative; padding-left: 3.1em; padding-right: 8px;
+  border-left: 2px solid transparent; transition: background 0.25s, border-color 0.25s;
+  min-height: 1.6em;
+}
+.code-line::before {
+  counter-increment: ln; content: counter(ln);
+  position: absolute; left: 0; width: 2.2em; text-align: right;
+  color: #3E4A5A; user-select: none;
+}
+.code-line.is-active {
+  background: linear-gradient(90deg, rgba(217, 176, 140, 0.22), rgba(217, 176, 140, 0.04));
+  border-left-color: #F3D5B5;
+}
+.code-line.is-active::before { color: #F3D5B5; }
+
+/* ---------- Badge de cuenta regresiva ---------- */
+.eos-pulse { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #F3D5B5; }
+.eos-pulse::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit;
+  animation: eos-pulse 1.8s ease-out infinite;
+}
+@keyframes eos-pulse { from { transform: scale(1); opacity: 0.7; } to { transform: scale(3); opacity: 0; } }
+
+/* Tablas de resumen */
+.eos-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; }
+.eos-table th {
+  text-align: left; font: 700 10px 'JetBrains Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--eos-accent); padding: 10px 12px; border-bottom: 1px solid rgba(217, 176, 140, 0.25);
+}
+.eos-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: #C7CFD9; vertical-align: top; }
+.eos-table tr { transition: background 0.2s; }
+.eos-table tbody tr:hover { background: rgba(217, 176, 140, 0.06); }
+.eos-table td:first-child { color: var(--eos-text); font-weight: 600; }
+.eos-table .mono { font-family: 'JetBrains Mono', monospace; color: #F3D5B5; white-space: nowrap; }
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .eos-reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Barras de desplazamiento oscuras ---------- */
+* { scrollbar-color: rgba(217, 176, 140, 0.35) transparent; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(217, 176, 140, 0.25); border-radius: 9999px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(217, 176, 140, 0.5); background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
@@ -9,6 +9,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261208">
+  <script defer src="assets/eos.js?v=20261208"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
@@ -101,7 +103,7 @@
         </div>
 
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <strong class="text-[#D9B08C] text-sm block mb-2">Complejidades de Heapsort y Cola de Prioridad</strong>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Complejidades de Heapsort y Cola de Prioridad</strong> <a href="vpl-python.html#heapsort" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <ul class="space-y-1.5 leading-relaxed">
             <li>• <strong>MAX-HEAPIFY:</strong> \(O(\lg n)\) — baja un elemento mal ubicado hasta su lugar.</li>
             <li>• <strong>BUILD-MAX-HEAP:</strong> \(O(n)\) lineal — construye el heap desde <code>n//2 - 1</code> hasta <code>0</code>.</li>
@@ -145,7 +147,7 @@ def insertar_heap(A, clave):
           <i data-lucide="split" class="w-6 h-6"></i>
         </div>
         <div>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">QuickSort: Pivoteo Determinista vs Aleatorio</h2>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">QuickSort: Pivoteo Determinista vs Aleatorio</h2> <a href="vpl-python.html#quicksort" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <span class="text-xs text-[#9BA6B5] font-mono">Divide y Vencerás donde el trabajo pesado ocurre en la partición</span>
         </div>
       </div>
@@ -189,7 +191,7 @@ def insertar_heap(A, clave):
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#9BA6B5]">
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <strong class="text-[#D9B08C] text-sm block mb-2">Counting Sort</strong>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Counting Sort</strong> <a href="vpl-python.html#counting" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <p class="mb-2"><strong>Complejidad:</strong> \(\Theta(n + k)\) donde \(k = \max(A)\).</p>
           <p class="leading-relaxed">Solo sirve para enteros en un rango pequeño \([0..k]\). Es <strong>estable</strong> porque llena el arreglo de salida de atrás hacia adelante.</p>
         </div>

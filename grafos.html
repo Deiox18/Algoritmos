@@ -9,6 +9,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261208">
+  <script defer src="assets/eos.js?v=20261208"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
@@ -112,7 +114,7 @@ M[u][v] = 1</code></pre>
           <i data-lucide="waves" class="w-6 h-6"></i>
         </div>
         <div>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">2. Búsqueda en Amplitud (BFS) &amp; Componentes Conexas</h2>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">2. Búsqueda en Amplitud (BFS) &amp; Componentes Conexas</h2> <a href="vpl-python.html#bfs" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <span class="text-xs text-[#9BA6B5] font-mono">Complejidad: \(O(V + E)\) usando Cola (FIFO)</span>
         </div>
       </div>
@@ -159,7 +161,7 @@ M[u][v] = 1</code></pre>
           <i data-lucide="git-commit" class="w-6 h-6"></i>
         </div>
         <div>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">3. DFS, Ordenamiento Topológico y Componentes Fuertemente Conexas</h2>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">3. DFS, Ordenamiento Topológico y Componentes Fuertemente Conexas</h2> <a href="vpl-python.html#dfs_topo" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
           <span class="text-xs text-[#9BA6B5] font-mono">Complejidad: \(O(V + E)\) usando Pila / Recursión (LIFO)</span>
         </div>
       </div>
@@ -179,6 +181,105 @@ M[u][v] = 1</code></pre>
           <strong class="text-[#D9B08C] text-sm block mb-2">Componentes Fuertemente Conexas (CFC)</strong>
           <p class="leading-relaxed">En un grafo dirigido, es un grupo máximo de vértices donde todos pueden llegar a todos. <strong>Algoritmo de Kosaraju:</strong> (1) corre DFS y guarda orden de finalización, (2) invierte todas las aristas (\(G^T\)), (3) corre DFS en \(G^T\) siguiendo ese orden.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- DFS CON TIEMPOS Y KOSARAJU -->
+    <section id="kosaraju" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
+          <i data-lucide="git-merge" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">4. Código en papel: DFS con tiempos y Kosaraju (CFC)</h2>
+          <span class="text-xs text-[#9BA6B5] font-mono">Ambos en \(O(V + E)\) • Python puro, 0 imports</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 text-xs text-[#9BA6B5]">
+        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#F2F0EC] block mb-1">Blanco → Gris → Negro</strong>
+          Blanco = no descubierto; gris = descubierto pero sin terminar (está en la recursión); negro = terminado. <code>d[u]</code> se asigna al pintarlo gris y <code>f[u]</code> al pintarlo negro.
+        </div>
+        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#F2F0EC] block mb-1">Teorema del paréntesis</strong>
+          Para dos vértices u y v, los intervalos <code>[d, f]</code> o están <b>anidados</b> (uno es descendiente del otro) o son <b>disjuntos</b>. Nunca se cruzan.
+        </div>
+        <div class="p-4 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
+          <strong class="text-[#F2F0EC] block mb-1">Detectar ciclos</strong>
+          Si durante el DFS encuentras una arista hacia un vértice <b>gris</b>, es una arista de retroceso: el grafo dirigido tiene un ciclo y no admite orden topológico.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="p-4 rounded-xl bg-[#0B0F14] border border-[#D9B08C]/25 min-w-0">
+          <span class="text-[11px] font-mono text-[#F3D5B5] font-bold block mb-2">DFS con tiempos de descubrimiento y finalización</span>
+          <pre class="text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed"><code>def dfs_tiempos(u, grafo, color, d, f, tiempo):
+    color[u] = &quot;gris&quot;
+    tiempo[0] += 1
+    d[u] = tiempo[0]
+    for v in grafo[u]:
+        if color[v] == &quot;blanco&quot;:
+            dfs_tiempos(v, grafo, color, d, f, tiempo)
+    color[u] = &quot;negro&quot;
+    tiempo[0] += 1
+    f[u] = tiempo[0]
+
+# Uso: tiempo es una lista [0] para poder modificarlo dentro de la recursión
+color = ["blanco"] * n
+d = [0] * n
+f = [0] * n
+tiempo = [0]
+for i in range(n):
+    if color[i] == "blanco":
+        dfs_tiempos(i, grafo, color, d, f, tiempo)</code></pre>
+        </div>
+        <div class="p-4 rounded-xl bg-[#0B0F14] border border-[#D9B08C]/25 min-w-0">
+          <span class="text-[11px] font-mono text-[#F3D5B5] font-bold block mb-2">Kosaraju: componentes fuertemente conexas</span>
+          <pre class="text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed max-h-[460px]"><code>def dfs_orden(u, grafo, visitado, pila):
+    visitado[u] = True
+    for v in grafo[u]:
+        if not visitado[v]:
+            dfs_orden(v, grafo, visitado, pila)
+    pila.append(u)
+
+def dfs_componente(u, grafo_t, visitado, comp):
+    visitado[u] = True
+    comp.append(u)
+    for v in grafo_t[u]:
+        if not visitado[v]:
+            dfs_componente(v, grafo_t, visitado, comp)
+
+def kosaraju(grafo, n):
+    # 1. DFS normal guardando el orden de finalizacion
+    visitado = [False] * n
+    pila = []
+    for i in range(n):
+        if not visitado[i]:
+            dfs_orden(i, grafo, visitado, pila)
+
+    # 2. Grafo transpuesto (todas las aristas al reves)
+    grafo_t = [[] for _ in range(n)]
+    for u in range(n):
+        for v in grafo[u]:
+            grafo_t[v].append(u)
+
+    # 3. DFS sobre el transpuesto en orden decreciente de finalizacion
+    visitado = [False] * n
+    componentes = []
+    while len(pila) &gt; 0:
+        u = pila.pop()
+        if not visitado[u]:
+            comp = []
+            dfs_componente(u, grafo_t, visitado, comp)
+            componentes.append(comp)
+    return componentes</code></pre>
+        </div>
+      </div>
+
+      <div class="mt-6 p-4 rounded-xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-xs text-[#F2F0EC] leading-relaxed">
+        <strong class="text-[#F3D5B5]">Ejemplo verificado:</strong> con 8 vértices y aristas 0→1, 1→2, 2→0, 2→3, 3→4, 4→5, 5→3, 6→5, 6→7, 7→6 se obtiene
+        <code>d = [1, 2, 3, 4, 5, 6, 13, 14]</code>, <code>f = [12, 11, 10, 9, 8, 7, 16, 15]</code> y las CFC <code>{6, 7}</code>, <code>{0, 1, 2}</code>, <code>{3, 4, 5}</code>.
       </div>
     </section>
 

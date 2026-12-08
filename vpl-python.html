@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
@@ -6,6 +6,10 @@
   <title>12 Códigos Python Parcial 3 (Desde 0) | Portal Algoritmos UNAL</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261208">
+  <link rel="stylesheet" href="assets/viz.css?v=20261208">
+  <script defer src="assets/eos.js?v=20261208"></script>
+  <script defer src="assets/visualizer.js?v=20261208"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
@@ -128,7 +132,7 @@
           <h2 class="text-2xl font-bold text-[#F2F0EC] mt-1">Elige un algoritmo para estudiarlo paso a paso</h2>
         </div>
         <button onclick="copyCurrentCode()" class="flex items-center justify-center gap-2 text-xs font-bold btn-teal px-4 py-2.5 rounded-xl shadow-md active:scale-95 shrink-0">
-          <i data-lucide="copy" class="w-4 h-4"></i> Copiar Código Python
+          <i data-lucide="copy" class="w-4 h-4"></i> <span id="copyBtnLabel">Copiar Código Python</span>
         </button>
       </div>
 
@@ -163,38 +167,74 @@
         </div>
       </div>
 
-      <!-- Layout Código + Explicación -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Columna Código -->
-        <div class="lg:col-span-7 min-w-0">
-          <div class="flex items-center justify-between bg-[#0D1218] px-4 py-2.5 rounded-t-xl border border-[#D9B08C]/25 border-b-0">
-            <span id="codeTitle" class="text-xs font-mono text-[#F3D5B5] font-bold truncate"></span>
-            <span class="text-[11px] font-mono text-[#9BA6B5] shrink-0">Python 3 • 0 Imports</span>
+      <!-- Layout Visualizador + Código -->
+      <div id="visualizador" class="viz-root grid grid-cols-1 lg:grid-cols-12 gap-6" tabindex="-1">
+        <!-- Columna Visualización -->
+        <div class="lg:col-span-7 min-w-0 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-[#D9B08C]/15 border border-[#D9B08C]/30 text-[#D9B08C] flex items-center justify-center"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#D9B08C] font-bold block">Visualización paso a paso</span>
+                <span class="text-[11px] text-[#9BA6B5]">La línea resaltada en el código es la que se está ejecutando</span>
+              </div>
+            </div>
+            <span class="hidden sm:inline text-[10px] font-mono text-[#6B7787]">← → para avanzar · espacio = play</span>
           </div>
-          <pre class="bg-[#0B0F14] p-4 sm:p-5 rounded-b-xl border border-[#D9B08C]/25 overflow-x-auto text-xs text-slate-200 font-mono leading-relaxed max-h-[540px]"><code id="codeDisplay"></code></pre>
+          <div class="viz-inputs flex flex-wrap items-center gap-2"></div>
+          <div class="viz-stage" aria-live="off"></div>
+          <div class="viz-curline lg:hidden"></div>
+          <div class="viz-msg" aria-live="polite"></div>
+          <div class="viz-vars"></div>
+          <div class="viz-controls">
+            <button class="viz-btn" data-act="first" title="Ir al inicio" aria-label="Ir al inicio"><i data-lucide="skip-back" class="w-4 h-4"></i></button>
+            <button class="viz-btn" data-act="prev" title="Paso anterior" aria-label="Paso anterior"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <button class="viz-btn primary" data-act="play"><i data-lucide="play" class="w-4 h-4"></i> Reproducir</button>
+            <button class="viz-btn" data-act="next" title="Paso siguiente" aria-label="Paso siguiente"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            <button class="viz-btn" data-act="last" title="Ir al final" aria-label="Ir al final"><i data-lucide="skip-forward" class="w-4 h-4"></i></button>
+            <input type="range" class="viz-range" min="0" max="0" value="0" aria-label="Línea de tiempo">
+            <span class="viz-count">Paso 1 / 1</span>
+            <select class="viz-speed" aria-label="Velocidad">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+          <div class="viz-legend"></div>
         </div>
 
-        <!-- Columna Explicación desde 0 -->
-        <div class="lg:col-span-5 flex flex-col gap-4 min-w-0">
-          <div class="p-5 rounded-xl bg-[#11161D]/90 border border-[#D9B08C]/20">
-            <span class="text-[10px] font-mono uppercase text-[#D9B08C] font-bold block mb-1">¿Qué hace este algoritmo?</span>
-            <p id="codeOverview" class="text-xs text-[#F2F0EC] leading-relaxed"></p>
+        <!-- Columna Código -->
+        <div class="lg:col-span-5 min-w-0">
+          <div class="lg:sticky lg:top-24">
+            <div class="flex items-center justify-between gap-2 bg-[#0D1218] px-4 py-2.5 rounded-t-xl border border-[#D9B08C]/25 border-b-0">
+              <span id="codeTitle" class="text-xs font-mono text-[#F3D5B5] font-bold truncate"></span>
+              <span class="text-[11px] font-mono text-[#9BA6B5] shrink-0">Python 3 • 0 imports</span>
+            </div>
+            <pre class="bg-[#0B0F14] py-4 rounded-b-xl border border-[#D9B08C]/25 overflow-auto text-xs text-slate-200 font-mono leading-relaxed max-h-[620px] lg:max-h-[calc(100vh-150px)]"><code id="codeDisplay"></code></pre>
           </div>
+        </div>
+      </div>
 
-          <div class="p-5 rounded-xl bg-[#11161D]/90 border border-[#D9B08C]/20">
-            <span class="text-[10px] font-mono uppercase text-[#D9B08C] font-bold block mb-2">Explicación bloque por bloque (desde 0)</span>
-            <ul id="codeBreakdown" class="space-y-2.5 text-xs text-[#9BA6B5] leading-relaxed"></ul>
-          </div>
-
-          <div class="p-5 rounded-xl bg-[#D9B08C]/10 border border-[#D9B08C]/30">
-            <span class="text-[10px] font-mono uppercase text-[#F3D5B5] font-bold block mb-2">📝 Esqueleto para escribirlo en papel</span>
-            <ol id="codePaperSteps" class="list-decimal list-inside space-y-1.5 text-xs text-[#F2F0EC] leading-relaxed"></ol>
-          </div>
-
-          <div class="p-4 rounded-xl bg-[#11161D]/85 border border-white/10 text-[11px] font-mono text-[#9BA6B5]">
+      <!-- Explicación desde 0 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+        <div class="p-5 rounded-xl bg-[#11161D]/90 border border-[#D9B08C]/20">
+          <span class="text-[10px] font-mono uppercase text-[#D9B08C] font-bold block mb-1">¿Qué hace este algoritmo?</span>
+          <p id="codeOverview" class="text-xs text-[#F2F0EC] leading-relaxed"></p>
+          <div class="mt-4 pt-3 border-t border-white/10 text-[11px] font-mono text-[#9BA6B5]">
             <strong class="text-[#D9B08C] block mb-1">Entrada / Salida típica en Moodle:</strong>
             <span id="codeIO"></span>
           </div>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#D9B08C]/10 border border-[#D9B08C]/30">
+          <span class="text-[10px] font-mono uppercase text-[#F3D5B5] font-bold block mb-2">📝 Esqueleto para escribirlo en papel</span>
+          <ol id="codePaperSteps" class="list-decimal list-inside space-y-1.5 text-xs text-[#F2F0EC] leading-relaxed"></ol>
+        </div>
+
+        <div class="md:col-span-2 p-5 rounded-xl bg-[#11161D]/90 border border-[#D9B08C]/20">
+          <span class="text-[10px] font-mono uppercase text-[#D9B08C] font-bold block mb-2">Explicación bloque por bloque (desde 0)</span>
+          <ul id="codeBreakdown" class="grid md:grid-cols-2 gap-x-6 gap-y-2.5 text-xs text-[#9BA6B5] leading-relaxed"></ul>
         </div>
       </div>
     </section>
@@ -727,7 +767,9 @@ for fila in res:
       activeTabKey = key;
       const data = codeRepo[key];
       document.getElementById('codeTitle').innerText = data.title;
-      document.getElementById('codeDisplay').innerText = data.code;
+      const codeEl = document.getElementById('codeDisplay');
+      codeEl.innerHTML = EOS.highlightLines(data.code);
+      if (window.VIZ) VIZ.load(key, data.code, codeEl);
       document.getElementById('codeOverview').innerText = data.overview;
       document.getElementById('codeIO').innerText = data.io;
 
@@ -748,12 +790,17 @@ for fila in res:
     }
 
     function copyCurrentCode() {
-      navigator.clipboard.writeText(codeRepo[activeTabKey].code);
-      alert('¡Código copiado al portapapeles!');
+      EOS.copyText(codeRepo[activeTabKey].code, document.getElementById('copyBtnLabel'));
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      showCodeTab('heapsort');
+      if (window.VIZ) VIZ.init();
+      const fromHash = location.hash.slice(1);
+      showCodeTab(codeRepo[fromHash] ? fromHash : 'heapsort');
+      if (codeRepo[fromHash]) setTimeout(() => document.getElementById('visor-codigos').scrollIntoView({ behavior: 'smooth' }), 250);
+      tabKeys.forEach(t => document.getElementById('tab_' + t).addEventListener('click', () => {
+        history.replaceState(null, '', '#' + t);
+      }));
     });
   </script>
 </body>

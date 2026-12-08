@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
@@ -6,6 +6,8 @@
   <title>Simulador Parcial 3 | Portal Algoritmos UNAL</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261208">
+  <script defer src="assets/eos.js?v=20261208"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
@@ -25,6 +27,10 @@
     }
     .btn-teal { background-color: #D9B08C; color: #11161D; transition: all 0.2s; }
     .btn-teal:hover { background-color: #F3D5B5; }
+    .quiz-shake { animation: quiz-shake .45s ease; }
+    @keyframes quiz-shake { 0%,100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+    .quiz-pop { animation: quiz-pop .45s cubic-bezier(.16,1,.3,1); }
+    @keyframes quiz-pop { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
   </style>
 </head>
 <body class="min-h-screen relative overflow-x-hidden selection:bg-[#D9B08C] selection:text-[#11161D]">
@@ -69,22 +75,24 @@
         Simulador Parcial 3 UNAL
       </h1>
       <p class="text-[#9BA6B5] text-sm max-w-2xl mx-auto">
-        15 preguntas de selección múltiple sobre Heaps, QuickSort, Ordenamiento Lineal, Grafos, Voraces, Programación Dinámica, Complejidad NP y código Python en papel.
+        20 preguntas de selección múltiple (las opciones cambian de orden en cada intento) sobre Heaps, QuickSort, Ordenamiento Lineal, Grafos, Voraces, Programación Dinámica, Complejidad NP y código Python en papel.
       </p>
     </div>
 
     <!-- SCORE BAR -->
     <div class="ocean-card p-5 mb-8 flex flex-wrap items-center justify-between gap-4">
       <div class="text-xs font-mono text-[#9BA6B5]">
-        Progreso: <strong id="progressText" class="text-[#F2F0EC]">0 / 15</strong> respondidas
+        Progreso: <strong id="progressText" class="text-[#F2F0EC]">0 / 20</strong> respondidas
       </div>
       <div class="text-xs font-mono text-[#9BA6B5]">
-        Puntaje actual: <strong id="scoreText" class="text-[#D9B08C]">0 / 15</strong>
+        Puntaje actual: <strong id="scoreText" class="text-[#D9B08C]">0 / 20</strong>
       </div>
+      <div class="w-full h-1.5 rounded-full bg-[#1F2937] overflow-hidden"><div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-[#D9B08C] to-[#F3D5B5]" style="width:0%;transition:width .5s cubic-bezier(.16,1,.3,1)"></div></div>
     </div>
 
     <!-- QUESTIONS CONTAINER -->
     <div id="quizContainer" class="space-y-6"></div>
+    <div id="quizResult" class="mt-8"></div>
 
   </main>
 
@@ -281,12 +289,85 @@
         ],
         ans: 1,
         exp: "Siempre se reduce desde el problema YA CONOCIDO como difícil (3-SAT) hacia el problema nuevo (X): 3-SAT ≤p X. Eso prueba que X es al menos tan difícil como 3-SAT."
+      },
+      {
+        topic: "1.4 Heaps - Traza",
+        q: "Se aplica BUILD-MAX-HEAP (0-index) al arreglo [4, 10, 3, 5, 1]. ¿Cuál es el arreglo resultante?",
+        opts: [
+          "[10, 5, 3, 4, 1]",
+          "[10, 4, 3, 5, 1]",
+          "[1, 3, 4, 5, 10]",
+          "[10, 5, 4, 3, 1]"
+        ],
+        ans: 0,
+        exp: "n//2 - 1 = 1. En i = 1: hijos 5 y 1 → 10 ya es mayor. En i = 0: hijos 10 y 3 → swap 4↔10 → [10, 4, 3, 5, 1]; el 4 baja a la posición 1, sus hijos son 5 y 1 → swap 4↔5 → [10, 5, 3, 4, 1]."
+      },
+      {
+        topic: "1.5 Counting Sort",
+        q: "¿Cuál es la complejidad temporal de Counting Sort con n elementos cuyos valores están entre 0 y k?",
+        opts: [
+          "Θ(n lg n)",
+          "Θ(n + k)",
+          "Θ(n · k)",
+          "Θ(k lg k)"
+        ],
+        ans: 1,
+        exp: "Recorre A para contar (n), acumula C (k) y vuelve a recorrer A para ubicar (n): Θ(n + k). Si k = O(n), el algoritmo es lineal."
+      },
+      {
+        topic: "1.7 Voraces - Dijkstra",
+        q: "¿Por qué Dijkstra puede dar una respuesta incorrecta si hay aristas con peso negativo?",
+        opts: [
+          "Porque entra en un ciclo infinito siempre.",
+          "Porque al marcar un vértice como visitado asume que su distancia ya es definitiva, y una arista negativa posterior podría mejorarla.",
+          "Porque no puede representar números negativos sin imports.",
+          "Porque solo funciona en grafos no dirigidos."
+        ],
+        ans: 1,
+        exp: "La elección voraz supone que ninguna ruta futura puede mejorar una distancia ya fijada. Con pesos negativos esa suposición se rompe; por eso se usa Bellman-Ford."
+      },
+      {
+        topic: "1.8 DP - LCS",
+        q: "En la tabla de LCS, si X[i-1] ≠ Y[j-1], ¿cómo se calcula dp[i][j]?",
+        opts: [
+          "dp[i-1][j-1] + 1",
+          "max(dp[i-1][j], dp[i][j-1])",
+          "min(dp[i-1][j], dp[i][j-1])",
+          "0"
+        ],
+        ans: 1,
+        exp: "Si los caracteres no coinciden, descartamos el último de X o el último de Y y nos quedamos con la mejor opción: max(arriba, izquierda). La diagonal + 1 es solo cuando coinciden."
+      },
+      {
+        topic: "1.6 Grafos - DFS",
+        q: "En el código de orden topológico con DFS, ¿en qué momento se agrega el vértice u a la pila?",
+        opts: [
+          "Apenas se marca como visitado.",
+          "Antes de recorrer sus vecinos.",
+          "Cuando termina de explorar todos sus vecinos (al finalizar dfs(u)).",
+          "Solo si no tiene aristas de entrada."
+        ],
+        ans: 2,
+        exp: "Se apila al terminar: así cada vértice queda en la pila después de todos los que alcanza. Al invertir la pila, toda arista u → v respeta que u va antes que v."
       }
     ];
 
-    let answers = new Array(questions.length).fill(null);
+    // Ordena por unidad (orden estable): las preguntas nuevas quedan junto a su tema
+    questions.sort((x, y) => parseFloat(x.topic) - parseFloat(y.topic));
+
+    const OPT_BASE = "quiz-opt w-full text-left p-3.5 rounded-xl text-xs sm:text-sm flex items-start gap-3 border transition-all duration-200";
+    const OPT_IDLE = OPT_BASE + " bg-[#11161D]/85 hover:bg-[#D9B08C]/12 hover:border-[#D9B08C]/45 hover:translate-x-1 border-[#D9B08C]/15 text-[#F2F0EC]";
+    let order = [];   // order[q] = permutación de opciones mostrada
+    let answers = [];
+
+    function shuffle(a) {
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
 
     function renderQuiz() {
+      order = questions.map(q => shuffle(q.opts.map((_, i) => i)));
+      answers = new Array(questions.length).fill(null);
       const container = document.getElementById('quizContainer');
       container.innerHTML = questions.map((item, idx) => `
         <div class="ocean-card p-6 sm:p-8" id="qcard_${idx}">
@@ -296,16 +377,17 @@
           </div>
           <h3 class="text-base sm:text-lg font-bold text-[#F2F0EC] mb-4 leading-snug">${item.q}</h3>
           <div class="space-y-2.5">
-            ${item.opts.map((opt, oIdx) => `
-              <button onclick="selectOption(${idx}, ${oIdx})" id="q${idx}_opt${oIdx}" class="w-full text-left p-3.5 rounded-xl bg-[#11161D]/85 hover:bg-[#D9B08C]/15 border border-[#D9B08C]/15 text-xs sm:text-sm text-[#F2F0EC] transition flex items-start gap-3">
-                <span class="font-mono font-bold text-[#D9B08C] shrink-0">${String.fromCharCode(65 + oIdx)}.</span>
-                <span>${opt}</span>
+            ${order[idx].map((orig, pos) => `
+              <button onclick="selectOption(${idx}, ${orig})" id="q${idx}_opt${orig}" class="${OPT_IDLE}">
+                <span class="font-mono font-bold text-[#D9B08C] shrink-0">${String.fromCharCode(65 + pos)}.</span>
+                <span>${item.opts[orig]}</span>
               </button>
             `).join('')}
           </div>
           <div id="q${idx}_feedback" class="hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
         </div>
       `).join('');
+      document.getElementById('quizResult').innerHTML = '';
       updateStats();
     }
 
@@ -314,27 +396,24 @@
       answers[qIdx] = oIdx;
       const item = questions[qIdx];
       const isCorrect = (oIdx === item.ans);
-
       for (let i = 0; i < item.opts.length; i++) {
         const btn = document.getElementById(`q${qIdx}_opt${i}`);
         btn.disabled = true;
         if (i === item.ans) {
-          btn.className = "w-full text-left p-3.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-xs sm:text-sm text-emerald-100 flex items-start gap-3";
+          btn.className = OPT_BASE + " bg-emerald-500/20 border-emerald-400/60 text-emerald-100 shadow-[0_0_24px_-8px_rgba(52,211,153,0.6)]";
         } else if (i === oIdx && !isCorrect) {
-          btn.className = "w-full text-left p-3.5 rounded-xl bg-rose-500/20 border border-rose-400/60 text-xs sm:text-sm text-rose-100 flex items-start gap-3";
+          btn.className = OPT_BASE + " bg-rose-500/20 border-rose-400/60 text-rose-100 quiz-shake";
         } else {
-          btn.className = "w-full text-left p-3.5 rounded-xl bg-[#11161D]/50 border border-white/5 text-xs sm:text-sm text-[#9BA6B5] opacity-60 flex items-start gap-3";
+          btn.className = OPT_BASE + " bg-[#11161D]/50 border-white/5 text-[#9BA6B5] opacity-50";
         }
       }
-
       const fb = document.getElementById(`q${qIdx}_feedback`);
-      fb.classList.remove('hidden');
-      fb.className = isCorrect
+      fb.className = (isCorrect
         ? "mt-4 p-4 rounded-xl text-xs leading-relaxed bg-emerald-500/10 border border-emerald-400/30 text-emerald-200"
-        : "mt-4 p-4 rounded-xl text-xs leading-relaxed bg-rose-500/10 border border-rose-400/30 text-rose-200";
+        : "mt-4 p-4 rounded-xl text-xs leading-relaxed bg-rose-500/10 border border-rose-400/30 text-rose-200") + " quiz-pop";
       fb.innerHTML = `<strong class="block mb-1">${isCorrect ? '¡Correcto!' : 'Incorrecto'}</strong>${item.exp}`;
-
       updateStats();
+      if (answers.every(a => a !== null)) showResult();
     }
 
     function updateStats() {
@@ -342,10 +421,55 @@
       const correct = answers.filter((a, i) => a === questions[i].ans).length;
       document.getElementById('progressText').innerText = `${answered} / ${questions.length}`;
       document.getElementById('scoreText').innerText = `${correct} / ${questions.length}`;
+      document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
+    }
+
+    function showResult() {
+      const total = questions.length;
+      const correct = answers.filter((a, i) => a === questions[i].ans).length;
+      const nota = (correct / total * 5).toFixed(1);
+      const best = Math.max(correct, +(localStorage.getItem('quizBest') || 0));
+      try { localStorage.setItem('quizBest', best); } catch (e) { /* modo privado */ }
+      const byUnit = {};
+      questions.forEach((q, i) => {
+        const u = q.topic.split(' ')[0];
+        byUnit[u] = byUnit[u] || { ok: 0, n: 0, temas: [] };
+        byUnit[u].n++;
+        if (answers[i] === q.ans) byUnit[u].ok++; else byUnit[u].temas.push(q.topic);
+      });
+      const links = { '1.4': 'algoritmos-ordenamiento.html', '1.5': 'algoritmos-ordenamiento.html', '1.6': 'grafos.html', '1.7': 'voraces.html', '1.8': 'programacion-dinamica.html', '1.9': 'complejidad-np.html' };
+      const msg = correct === total ? '¡Perfecto! Estás listo para el parcial.' : correct >= total * 0.7 ? 'Muy bien. Repasa los temas en rojo y vuelve a intentarlo.' : 'Vas en camino. Revisa los temas marcados antes de reintentar.';
+      document.getElementById('quizResult').innerHTML = `
+        <div class="ocean-card p-6 sm:p-8 quiz-pop border-[#D9B08C]/40">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-6 mb-6">
+            <div class="relative w-28 h-28 shrink-0 mx-auto sm:mx-0">
+              <svg viewBox="0 0 36 36" class="w-28 h-28 -rotate-90"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#1F2937" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="#D9B08C" stroke-width="3" stroke-linecap="round" stroke-dasharray="${correct / total * 100} 100" style="transition: stroke-dasharray 1s ease"/></svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center"><span class="text-2xl font-black text-[#F2F0EC]">${nota}</span><span class="text-[10px] font-mono text-[#9BA6B5]">/ 5.0</span></div>
+            </div>
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[#D9B08C] font-bold">Resultado final</span>
+              <h2 class="text-2xl font-bold text-[#F2F0EC] mt-1">${correct} de ${total} correctas</h2>
+              <p class="text-sm text-[#9BA6B5] mt-1">${msg}</p>
+              <p class="text-[11px] font-mono text-[#6B7787] mt-2">Mejor puntaje en este navegador: ${best} / ${total}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+            ${Object.keys(byUnit).sort().map(u => {
+              const r = byUnit[u], pct = r.ok / r.n;
+              const col = pct === 1 ? '#7FD1AE' : pct >= 0.5 ? '#D9B08C' : '#E88C8C';
+              return `<a href="${links[u] || 'index.html'}" class="block p-3 rounded-xl bg-[#11161D]/85 border border-white/10 hover:border-[#D9B08C]/45 transition">
+                <div class="flex items-center justify-between text-xs font-mono"><span class="text-[#F2F0EC] font-bold">Unidad ${u}</span><span style="color:${col}">${r.ok}/${r.n}</span></div>
+                <div class="h-1.5 rounded-full bg-[#1F2937] mt-2 overflow-hidden"><div class="h-full rounded-full" style="width:${pct * 100}%;background:${col}"></div></div>
+              </a>`;
+            }).join('')}
+          </div>
+          <button onclick="resetQuiz()" class="btn-teal px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Intentar de nuevo (opciones en otro orden)</button>
+        </div>`;
+      lucide.createIcons();
+      setTimeout(() => document.getElementById('quizResult').scrollIntoView({ behavior: 'smooth', block: 'center' }), 600);
     }
 
     function resetQuiz() {
-      answers = new Array(questions.length).fill(null);
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
