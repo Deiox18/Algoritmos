@@ -7,6 +7,7 @@
 
   const PAGES = [
     { href: 'index.html', title: 'Inicio', icon: 'home' },
+    { href: 'parcial-final.html', title: 'Parcial Final desde 0', icon: 'graduation-cap' },
     { href: 'vpl-python.html', title: 'Los 12 Códigos Python', icon: 'terminal' },
     { href: 'algoritmos-ordenamiento.html', title: 'Heaps, QuickSort & Lineales', icon: 'layers' },
     { href: 'grafos.html', title: 'Grafos: BFS, DFS & Topológico', icon: 'share-2' },
@@ -114,10 +115,11 @@
       entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('eos-in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
     targets.forEach(el => {
       const r = el.getBoundingClientRect();
       if (r.top < innerHeight * 0.96) return; // ya visible: no lo escondas
+      if (r.height > innerHeight * 1.5) return; // bloques muy altos: sin animación (evita que queden ocultos)
       const sibs = Array.from(el.parentElement ? el.parentElement.children : []);
       const i = Math.max(0, sibs.indexOf(el));
       el.style.setProperty('--eos-delay', Math.min(i, 6) * 70 + 'ms');

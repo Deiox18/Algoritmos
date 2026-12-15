@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcial Final desde 0: Montículos, Ordenamiento Lineal y PD | Portal Algoritmos UNAL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261214">
+  <link rel="stylesheet" href="assets/parcial.css?v=20261214">
+  <script defer src="assets/eos.js?v=20261214"></script>
+  <script defer src="assets/tracer.js?v=20261214"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    body { background-color: #11161D; color: #F2F0EC; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    .ocean-card { background: rgba(24, 32, 43, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(217, 176, 140, 0.16); border-radius: 1.25rem; min-width: 0; box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.4); }
+    .btn-eos { background-color: #D9B08C; color: #11161D; }
+    .btn-eos:hover { background-color: #F3D5B5; }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-[#D9B08C] selection:text-[#11161D]">
+
+  <header class="border-b border-[#D9B08C]/15 bg-[#11161D]/85 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#D9B08C] flex items-center justify-center font-bold text-[#11161D] text-base sm:text-lg group-hover:scale-105 transition-transform">★</div>
+        <div class="min-w-0">
+          <span class="text-base sm:text-xl font-bold tracking-tight text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors block truncate">Portal<span class="text-[#D9B08C]">Algoritmos</span></span>
+          <span class="text-[10px] block font-mono uppercase tracking-widest text-[#9BA6B5] truncate">Parcial final • desde 0</span>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#9BA6B5]">
+        <a href="index.html" class="hover:text-[#D9B08C] transition-colors">← Hub</a>
+        <a href="#taller" class="hover:text-[#D9B08C] transition-colors">Taller resuelto</a>
+        <a href="#practica" class="hover:text-[#D9B08C] transition-colors">Práctica</a>
+        <a href="#verificador" class="hover:text-[#D9B08C] transition-colors">Verificador</a>
+      </nav>
+      <a href="quiz.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-[#D9B08C]/12 text-[#D9B08C] hover:bg-[#D9B08C]/25 transition border border-[#D9B08C]/30 flex items-center gap-1.5">
+        <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Quiz
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-12 relative z-10">
+    <div class="mb-12 text-center max-w-3xl mx-auto">
+      <span class="px-3 py-1 rounded-full bg-[#D9B08C]/12 border border-[#D9B08C]/30 text-[#F3D5B5] text-[11px] font-mono font-bold mb-4 inline-flex items-center gap-2">
+        <span class="eos-pulse"></span> Parcial final • 3 laboratorios + 2 escritos • <span data-countdown="2026-12-16"></span>
+      </span>
+      <h1 class="text-4xl md:text-6xl font-black text-[#F2F0EC] leading-[1.05] mb-4">Todo para el parcial,<br><span class="text-[#D9B08C]">desde cero.</span></h1>
+      <p class="text-[#9BA6B5] text-sm md:text-base leading-relaxed">Montículos y Heapsort, Counting Sort estable, Radix y Bucket Sort, QuickSort con pivotes y Programación Dinámica. Teoría explicada desde 0, el <b class="text-[#F2F0EC]">Taller 3 resuelto paso a paso</b>, ejercicios extra con solución, <b class="text-[#F2F0EC]">47 códigos probados</b> para Moodle y un verificador para revisar tus respuestas.</p>
+    </div>
+
+    <div class="pf-layout">
+      <nav class="pf-toc" aria-label="Contenido">
+        <div class="pf-kicker mb-3 px-2">Contenido</div>
+        <a href="#formato"><span>00</span>Cómo es el parcial</a><a href="#monticulos"><span>01</span>Montículos y Heapsort</a><a href="#counting"><span>02</span>Counting Sort estable</a><a href="#radix"><span>03</span>Radix Sort</a><a href="#bucket"><span>04</span>Bucket Sort</a><a href="#quicksort"><span>05</span>QuickSort y pivotes</a><a href="#dinamica"><span>06</span>Programación dinámica</a><a href="#taller"><span>07</span>Taller 3 resuelto</a><a href="#practica"><span>08</span>Ejercicios extra</a><a href="#verificador"><span>09</span>Verificador</a><a href="#checklist"><span>10</span>Checklist final</a>
+      </nav>
+      <div class="space-y-10 min-w-0">
+        
+<section id="formato" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="calendar-check" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">00 · Antes de empezar</div><h2 class="pf-h2 mt-1">Cómo es el parcial y cómo estudiar en 2 días</h2></div>
+  </div>
+  
+<div class="pf-format">
+  <div class="eos-mini p-5 rounded-2xl bg-[#11161D]/85 border border-[#D9B08C]/20">
+    <div class="pf-big">3</div>
+    <div class="text-[#F2F0EC] font-bold mt-2">Laboratorios en Moodle (3 puntos)</div>
+    <p class="pf-prose mt-2">Programas en Python que leen con <code>input()</code> e imprimen con <code>print()</code>. Casi seguro serán <b>Heapsort / montículos</b>, <b>Counting Sort estable</b>, <b>Radix Sort</b> o <b>Bucket Sort</b>, y algo de <b>programación dinámica</b>. Cada tema trae aquí su <b>código base</b> y las <b>variaciones</b> que el profe puede pedir, todas probadas.</p>
+  </div>
+  <div class="eos-mini p-5 rounded-2xl bg-[#11161D]/85 border border-[#D9B08C]/20">
+    <div class="pf-big">2</div>
+    <div class="text-[#F2F0EC] font-bold mt-2">Ejercicios escritos tipo taller</div>
+    <p class="pf-prose mt-2">“Se ejecuta un algoritmo y se escribe la respuesta”: construir un montículo, eliminar o insertar una llave, ordenar con radix mostrando cada pasada, llenar los casilleros de bucket, hacer las particiones de quicksort o llenar una tabla de PD. Abajo está el <b>taller resuelto paso a paso</b> y ejercicios extra con solución.</p>
+  </div>
+</div>
+<div class="pf-tip ok"><strong>Plan sugerido</strong>
+<ol class="pf-plan">
+<li><span>DÍA 1 · MAÑANA</span><b>Montículos</b>: la teoría de esta página + taller ej. 1 a mano, y compáralo con la solución. Luego escribe de memoria <code>heapify</code> y <code>heapsort</code>.</li>
+<li><span>DÍA 1 · TARDE</span><b>Counting, Radix y Bucket</b>: taller ej. 3 y 4 a mano + ejercicios extra. Escribe de memoria counting estable y radix con casilleros.</li>
+<li><span>DÍA 2 · MAÑANA</span><b>Programación dinámica</b>: aprende el método de 5 pasos y haz las tablas de monedas, LIS y mochila.</li>
+<li><span>DÍA 2 · TARDE</span>Simula el parcial: 3 códigos en Moodle sin mirar (usa las variaciones como enunciados) + 2 ejercicios escritos del bloque de práctica. Revisa con el verificador.</li>
+</ol></div>
+
+</section>
+        
+<section id="monticulos" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="layers" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">01 · Unidad 1.4</div><h2 class="pf-h2 mt-1">Montículos (heaps) y Heapsort desde cero</h2></div>
+  </div>
+  
+<div class="pf-prose">
+<p>Un <b>montículo binario</b> es un árbol binario <b>casi completo</b> (todos los niveles llenos excepto quizás el último, que se llena de <b>izquierda a derecha</b>) que se guarda en un <b>arreglo</b>, sin punteros. Leer el arreglo de izquierda a derecha es leer el árbol <b>por niveles</b>.</p>
+<p>Además cumple una <b>propiedad de orden</b> entre cada padre y sus hijos:</p>
+</div>
+<ul class="pf-li">
+<li><b>Montículo máximo (max-heap):</b> cada padre es ≥ que sus hijos → la <b>raíz A[0] es el máximo</b>.</li>
+<li><b>Montículo mínimo (min-heap):</b> cada padre es ≤ que sus hijos → la <b>raíz A[0] es el mínimo</b>.</li>
+<li>Entre hermanos <b>no hay ningún orden</b>. Un montículo NO es un arreglo ordenado (aunque un arreglo ordenado ascendente sí es un min-heap).</li>
+</ul>
+
+<h3 class="pf-h3">Las fórmulas de los índices</h3>
+<div class="pf-formula">
+<div><span>Python (desde 0)</span><b>hijo izq = 2i + 1</b></div>
+<div><span>Python (desde 0)</span><b>hijo der = 2i + 2</b></div>
+<div><span>Python (desde 0)</span><b>padre = (i − 1) // 2</b></div>
+<div><span>Cormen (desde 1)</span><b>2i · 2i + 1 · i // 2</b></div>
+<div><span>Última hoja interna</span><b>n // 2 − 1</b></div>
+<div><span>Altura</span><b>⌊lg n⌋</b></div>
+</div>
+<div class="pf-tip warn"><strong>Error típico</strong>Mezclar las fórmulas de 1-index (libro) con las de Python. En el código siempre usa 2i+1 y 2i+2. Si en el papel te dan posiciones desde 1, aclara cuál usas.</div>
+
+<h3 class="pf-h3">Las dos operaciones básicas</h3>
+<ul class="pf-li">
+<li><b>Bajar (heapify / sift-down)</b>: el nodo i puede violar la propiedad con sus hijos. Se compara con ellos, se intercambia con el <b>mejor hijo</b> (el mayor en max-heap, el menor en min-heap) y se repite desde donde quedó. Cuesta <b>O(lg n)</b> (la altura).</li>
+<li><b>Subir (sift-up)</b>: un nodo nuevo al final se compara con su padre; si es mejor se intercambian, y se sigue subiendo. También <b>O(lg n)</b>. Se usa para <b>insertar</b> o para <b>aumentar/disminuir una llave</b>.</li>
+</ul>
+
+<h3 class="pf-h3">Construir el montículo (Build-Heap) — “tome las letras como si fuera un montículo”</h3>
+<div class="pf-prose"><p>Se toma el arreglo tal cual (como árbol) y se aplica <b>heapify desde i = n//2 − 1 hasta 0</b> (de abajo hacia arriba, de derecha a izquierda). Las hojas (i ≥ n//2) ya son montículos de un elemento. Aunque parezca n·lg n, cuesta <b>O(n)</b>: la mayoría de los nodos están abajo y bajan muy poco.</p></div>
+<div class="pf-tip"><strong>Ojo con el método</strong>Si el enunciado dice “inserte las llaves una por una en un montículo vacío”, NO es Build-Heap: es hacer <b>sift-up</b> por cada llave, y el resultado puede ser <b>distinto</b>. Lee bien cuál piden. El taller dice “tome las letras en el orden que se dan como si fuera un montículo” → Build-Heap.</div>
+<p class="pf-prose">Ejemplo pequeño (min-heap de <code>[9, 4, 7, 1, 8, 2]</code>):</p>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-build&quot;, &quot;list&quot;: &quot;9 4 7 1 8 2&quot;, &quot;type&quot;: &quot;min&quot;}'><div class="tr-out"></div></div>
+
+<h3 class="pf-h3">Heapsort</h3>
+<ul class="pf-li">
+<li>1) Construir el montículo (O(n)).</li>
+<li>2) Repetir para i = n−1 hasta 1: <b>intercambiar A[0] (la raíz) con A[i]</b>, reducir el tamaño del heap a i y hacer <b>heapify(0)</b>. La parte ordenada crece desde el final.</li>
+<li><b>Con max-heap → queda ASCENDENTE</b> (el máximo va al final). <b>Con min-heap → queda DESCENDENTE</b> (el mínimo va al final). Esto es justo lo que pide el taller 1a.</li>
+<li>Tiempo <b>Θ(n lg n)</b> en todos los casos, memoria extra <b>O(1)</b> (in-place). <b>No es estable.</b></li>
+</ul>
+
+<h3 class="pf-h3">Cola de prioridad (insertar y eliminar)</h3>
+<ul class="pf-li">
+<li><b>Ver el mínimo/máximo:</b> A[0], O(1).</li>
+<li><b>Extraer la raíz:</b> guardar A[0], mover el <b>último</b> elemento a la raíz, acortar el arreglo y hacer <b>heapify(0)</b> (bajar). O(lg n).</li>
+<li><b>Insertar x:</b> ponerlo al <b>final</b> (siguiente hoja libre) y <b>subirlo</b> mientras sea mejor que su padre. O(lg n).</li>
+<li><b>Cambiar una llave:</b> si mejora (disminuye en min-heap) se sube; si empeora se baja.</li>
+</ul>
+<div class="pf-tip ok"><strong>Cómo escribirlo en el papel</strong>Para cada respuesta da <b>el arreglo</b> y, si lo piden, <b>el árbol</b>: dibuja nivel por nivel tomando 1, 2, 4, 8… elementos del arreglo. Muestra los intercambios: el profe suele dar puntos por el proceso.</div>
+
+<div class="cc-group"><div class="cc-group-t">Códigos para el laboratorio (Moodle)</div>
+<details class="code-card" open id="code-heap_base">
+  <summary><span class="cc-tag base">Base</span><span class="cc-t">Heapsort ascendente (Max-Heap)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">El código base. Construye un Max-Heap de abajo hacia arriba y saca el máximo al final, una y otra vez.</p>
+    <pre><code>def max_heapify(A, n, i):
+    mayor = i
+    izq = 2 * i + 1
+    der = 2 * i + 2
+    if izq &lt; n and A[izq] &gt; A[mayor]:
+        mayor = izq
+    if der &lt; n and A[der] &gt; A[mayor]:
+        mayor = der
+    if mayor != i:
+        A[i], A[mayor] = A[mayor], A[i]
+        max_heapify(A, n, mayor)
+
+def build_max_heap(A):
+    n = len(A)
+    for i in range(n // 2 - 1, -1, -1):
+        max_heapify(A, n, i)
+
+def heapsort(A):
+    build_max_heap(A)
+    for i in range(len(A) - 1, 0, -1):
+        A[0], A[i] = A[i], A[0]     # el maximo va al final
+        max_heapify(A, i, 0)        # el heap se encoge a tamano i
+
+A = [int(x) for x in input().split()]
+heapsort(A)
+print(&quot; &quot;.join(map(str, A)))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>4 10 3 5 1</pre></div><div><span>Salida</span><pre>1 3 4 5 10</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-heap_desc">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Heapsort descendente (Min-Heap) — como el taller</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Igual que el base pero con la propiedad de montículo MÍNIMO: la raíz es el menor, se manda al final y el arreglo queda de MAYOR a MENOR. Funciona con letras porque Python compara strings en orden lexicográfico/ASCII.</p>
+    <pre><code>def min_heapify(A, n, i):
+    menor = i
+    izq = 2 * i + 1
+    der = 2 * i + 2
+    if izq &lt; n and A[izq] &lt; A[menor]:
+        menor = izq
+    if der &lt; n and A[der] &lt; A[menor]:
+        menor = der
+    if menor != i:
+        A[i], A[menor] = A[menor], A[i]
+        min_heapify(A, n, menor)
+
+def heapsort_desc(A):
+    n = len(A)
+    for i in range(n // 2 - 1, -1, -1):   # Build-Min-Heap
+        min_heapify(A, n, i)
+    for i in range(n - 1, 0, -1):
+        A[0], A[i] = A[i], A[0]           # el minimo va al final
+        min_heapify(A, i, 0)
+
+A = input().split()          # sirve para letras: Q H X J ...
+heapsort_desc(A)
+print(&quot; &quot;.join(A))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>Q H X J W S U C R P V E M</pre></div><div><span>Salida</span><pre>X W V U S R Q P M J H E C</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-heap_ops">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Cola de prioridad: insertar, extraer y consultar</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Típico laboratorio de Moodle: una lista de comandos. INSERT x mete x (sube con sift-up), EXTRACT saca el mínimo (el último pasa a la raíz y baja con sift-down), PEEK muestra el mínimo sin sacarlo y PRINT imprime el arreglo del montículo.</p>
+    <pre><code>def subir(H, i):                      # sift-up (para insertar)
+    while i &gt; 0:
+        padre = (i - 1) // 2
+        if H[i] &lt; H[padre]:
+            H[i], H[padre] = H[padre], H[i]
+            i = padre
+        else:
+            break
+
+def bajar(H, n, i):                   # sift-down (min_heapify)
+    menor = i
+    izq = 2 * i + 1
+    der = 2 * i + 2
+    if izq &lt; n and H[izq] &lt; H[menor]:
+        menor = izq
+    if der &lt; n and H[der] &lt; H[menor]:
+        menor = der
+    if menor != i:
+        H[i], H[menor] = H[menor], H[i]
+        bajar(H, n, menor)
+
+def insertar(H, x):
+    H.append(x)
+    subir(H, len(H) - 1)
+
+def extraer_min(H):
+    minimo = H[0]
+    H[0] = H[len(H) - 1]              # el ultimo pasa a la raiz
+    H.pop()
+    if len(H) &gt; 0:
+        bajar(H, len(H), 0)
+    return minimo
+
+H = []
+q = int(input())
+for _ in range(q):
+    cmd = input().split()
+    if cmd[0] == &quot;INSERT&quot;:
+        insertar(H, int(cmd[1]))
+    elif cmd[0] == &quot;EXTRACT&quot;:
+        print(extraer_min(H) if len(H) &gt; 0 else &quot;VACIO&quot;)
+    elif cmd[0] == &quot;PEEK&quot;:
+        print(H[0] if len(H) &gt; 0 else &quot;VACIO&quot;)
+    elif cmd[0] == &quot;PRINT&quot;:
+        print(&quot; &quot;.join(map(str, H)))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>8
+INSERT 5
+INSERT 3
+INSERT 8
+INSERT 1
+PRINT
+EXTRACT
+PRINT
+PEEK</pre></div><div><span>Salida</span><pre>1 3 8 5
+1
+3 5 8
+3</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-heap_build_print">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Construir el montículo e imprimirlo (sin ordenar)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Pregunta frecuente: “exprese el montículo como arreglo”. Se lee la lista, se aplica Build-Heap (de n//2 − 1 hasta 0) y se imprime el arreglo, que ya es el árbol leído por niveles. Cambia el signo de la comparación para Max-Heap.</p>
+    <pre><code>def min_heapify(A, n, i):
+    menor = i
+    izq = 2 * i + 1
+    der = 2 * i + 2
+    if izq &lt; n and A[izq] &lt; A[menor]:
+        menor = izq
+    if der &lt; n and A[der] &lt; A[menor]:
+        menor = der
+    if menor != i:
+        A[i], A[menor] = A[menor], A[i]
+        min_heapify(A, n, menor)
+
+A = input().split()
+n = len(A)
+for i in range(n // 2 - 1, -1, -1):
+    min_heapify(A, n, i)
+print(&quot; &quot;.join(A))
+
+# Imprimir por niveles (como arbol): nivel d tiene los indices 2^d - 1 ... 2^(d+1) - 2
+inicio = 0
+tam = 1
+while inicio &lt; n:
+    print(&quot; &quot;.join(A[inicio:inicio + tam]))
+    inicio += tam
+    tam *= 2</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>Q H X J W S U C R P V E M</pre></div><div><span>Salida</span><pre>C H E J P M U Q R W V S X
+C
+H E
+J P M U
+Q R W V S X</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-heap_trace">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Heapsort imprimiendo el arreglo en cada extracción</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Algunos laboratorios piden la traza: imprimir el arreglo después de construir el heap y después de cada intercambio + heapify. Así se ve cómo crece la parte ordenada al final.</p>
+    <pre><code>def max_heapify(A, n, i):
+    mayor = i
+    izq = 2 * i + 1
+    der = 2 * i + 2
+    if izq &lt; n and A[izq] &gt; A[mayor]:
+        mayor = izq
+    if der &lt; n and A[der] &gt; A[mayor]:
+        mayor = der
+    if mayor != i:
+        A[i], A[mayor] = A[mayor], A[i]
+        max_heapify(A, n, mayor)
+
+A = [int(x) for x in input().split()]
+n = len(A)
+for i in range(n // 2 - 1, -1, -1):
+    max_heapify(A, n, i)
+print(&quot; &quot;.join(map(str, A)))          # el heap construido
+for i in range(n - 1, 0, -1):
+    A[0], A[i] = A[i], A[0]
+    max_heapify(A, i, 0)
+    print(&quot; &quot;.join(map(str, A)))      # despues de cada extraccion</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>4 10 3 5 1</pre></div><div><span>Salida</span><pre>10 5 3 4 1
+5 4 3 1 10
+4 1 3 5 10
+3 1 4 5 10
+1 3 4 5 10</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-heap_k">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Los k mayores y el k-ésimo menor con un montículo</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Con un Max-Heap: extraer k veces da los k mayores en orden. Con un Min-Heap: la k-ésima extracción es el k-ésimo menor. Costo O(n + k lg n).</p>
+    <pre><code>def max_heapify(A, n, i):
+    mayor = i
+    izq = 2 * i + 1
+    der = 2 * i + 2
+    if izq &lt; n and A[izq] &gt; A[mayor]:
+        mayor = izq
+    if der &lt; n and A[der] &gt; A[mayor]:
+        mayor = der
+    if mayor != i:
+        A[i], A[mayor] = A[mayor], A[i]
+        max_heapify(A, n, mayor)
+
+A = [int(x) for x in input().split()]
+k = int(input())
+n = len(A)
+for i in range(n // 2 - 1, -1, -1):
+    max_heapify(A, n, i)
+
+mayores = []
+for _ in range(k):
+    mayores.append(A[0])               # la raiz es el maximo actual
+    A[0] = A[n - 1]
+    n -= 1
+    max_heapify(A, n, 0)
+print(&quot; &quot;.join(map(str, mayores)))     # los k mayores, de mayor a menor</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>7 2 9 4 9 1 6
+3</pre></div><div><span>Salida</span><pre>9 9 7</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-heap_check">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">¿Es un montículo? (verificar la propiedad)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Recorre cada padre i < n//2 y revisa a sus hijos. Si algún hijo es menor que su padre, no es Min-Heap. Pregunta clásica de teoría: un arreglo ordenado ascendente SIEMPRE es un Min-Heap.</p>
+    <pre><code>def es_min_heap(A):
+    n = len(A)
+    for i in range(n // 2):
+        izq = 2 * i + 1
+        der = 2 * i + 2
+        if izq &lt; n and A[izq] &lt; A[i]:
+            return False
+        if der &lt; n and A[der] &lt; A[i]:
+            return False
+    return True
+
+A = [int(x) for x in input().split()]
+print(&quot;SI&quot; if es_min_heap(A) else &quot;NO&quot;)</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>1 3 2 7 4</pre></div><div><span>Salida</span><pre>SI</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-heap_tuples">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Heapsort por clave (tuplas: nombre y nota)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Cuando cada elemento tiene varios campos se compara solo la clave. Aquí se ordena por nota de mayor a menor con un Min-Heap sobre la nota. Ojo: Heapsort NO es estable, empates pueden cambiar de orden.</p>
+    <pre><code>def min_heapify(A, n, i):
+    menor = i
+    izq = 2 * i + 1
+    der = 2 * i + 2
+    if izq &lt; n and A[izq][1] &lt; A[menor][1]:
+        menor = izq
+    if der &lt; n and A[der][1] &lt; A[menor][1]:
+        menor = der
+    if menor != i:
+        A[i], A[menor] = A[menor], A[i]
+        min_heapify(A, n, menor)
+
+n = int(input())
+A = []
+for _ in range(n):
+    nombre, nota = input().split()
+    A.append((nombre, int(nota)))
+
+for i in range(n // 2 - 1, -1, -1):
+    min_heapify(A, n, i)
+for i in range(n - 1, 0, -1):
+    A[0], A[i] = A[i], A[0]
+    min_heapify(A, i, 0)
+
+for nombre, nota in A:
+    print(nombre, nota)</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>4
+ana 35
+luis 48
+eva 20
+juan 41</pre></div><div><span>Salida</span><pre>luis 48
+juan 41
+ana 35
+eva 20</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-heap_iter">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">max_heapify sin recursión (versión iterativa)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Si el profe prohíbe la recursión: el mismo sift-down con un while. Útil también porque es más fácil de rastrear a mano.</p>
+    <pre><code>def max_heapify(A, n, i):
+    while True:
+        mayor = i
+        izq = 2 * i + 1
+        der = 2 * i + 2
+        if izq &lt; n and A[izq] &gt; A[mayor]:
+            mayor = izq
+        if der &lt; n and A[der] &gt; A[mayor]:
+            mayor = der
+        if mayor == i:
+            break
+        A[i], A[mayor] = A[mayor], A[i]
+        i = mayor
+
+A = [int(x) for x in input().split()]
+n = len(A)
+for i in range(n // 2 - 1, -1, -1):
+    max_heapify(A, n, i)
+for i in range(n - 1, 0, -1):
+    A[0], A[i] = A[i], A[0]
+    max_heapify(A, i, 0)
+print(&quot; &quot;.join(map(str, A)))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>4 10 3 5 1 8</pre></div><div><span>Salida</span><pre>1 3 4 5 8 10</pre></div></div>
+  </div>
+</details></div>
+
+</section>
+        
+<section id="counting" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">02 · Unidad 1.5</div><h2 class="pf-h2 mt-1">Counting Sort estable desde cero</h2></div>
+  </div>
+  
+<div class="pf-prose">
+<p>Counting Sort <b>no compara</b> elementos: cuenta cuántas veces aparece cada valor. Sirve cuando las llaves son <b>enteros pequeños</b> en un rango 0..k (o letras, que son códigos ASCII). Tiempo <b>Θ(n + k)</b>: si k es O(n), es <b>lineal</b>, por eso le gana a la cota Ω(n lg n) de los algoritmos por comparación.</p>
+</div>
+<h3 class="pf-h3">Las tres fases</h3>
+<ul class="pf-li">
+<li><b>1. Contar:</b> <code>C[x] += 1</code> por cada x de A. Ahora C[v] = cuántas veces aparece v.</li>
+<li><b>2. Acumular:</b> <code>C[i] += C[i − 1]</code>. Ahora C[v] = cuántos elementos son ≤ v = <b>la posición (contando desde 1) donde va el último v</b>.</li>
+<li><b>3. Colocar:</b> recorrer A <b>de atrás hacia adelante</b>: <code>B[C[A[j]] − 1] = A[j]</code> y luego <code>C[A[j]] −= 1</code>.</li>
+</ul>
+<div class="pf-tip"><strong>¿Por qué de atrás hacia adelante? → ESTABILIDAD</strong>El último v que aparece en A ocupa la última casilla reservada para v, el penúltimo la anterior, etc. Así los elementos con <b>la misma llave conservan su orden original</b>. Esa propiedad (ser <b>estable</b>) es lo que permite usarlo dentro de Radix Sort. Si se recorre hacia adelante con el mismo C acumulado, los iguales quedan al revés.</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;counting&quot;, &quot;list&quot;: &quot;2 5 3 0 2 3 0 3&quot;}'><div class="tr-out"></div></div>
+<ul class="pf-li">
+<li><b>Espacio:</b> Θ(n + k) (arreglos B y C). No es in-place.</li>
+<li><b>Negativos:</b> se desplaza restando el mínimo: casilla = x − min, tamaño max − min + 1.</li>
+<li><b>Letras:</b> usar <code>ord(c)</code>. En ASCII las MAYÚSCULAS (65–90) van antes que las minúsculas (97–122).</li>
+<li><b>¿Cuándo NO conviene?</b> Si k es enorme comparado con n (por ejemplo, 5 números hasta 10⁹), C sería gigante.</li>
+</ul>
+<div class="cc-group"><div class="cc-group-t">Códigos para el laboratorio (Moodle)</div>
+<details class="code-card" open id="code-count_base">
+  <summary><span class="cc-tag base">Base</span><span class="cc-t">Counting Sort estable (enteros 0..k)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">El código base: contar, acumular y colocar recorriendo A de atrás hacia adelante para que sea ESTABLE.</p>
+    <pre><code>def counting_sort(A, k):
+    C = [0] * (k + 1)
+    B = [0] * len(A)
+    for x in A:                       # 1. contar
+        C[x] += 1
+    for i in range(1, k + 1):         # 2. acumular
+        C[i] += C[i - 1]
+    for j in range(len(A) - 1, -1, -1):   # 3. colocar (de atras hacia adelante)
+        B[C[A[j]] - 1] = A[j]
+        C[A[j]] -= 1
+    return B
+
+A = [int(x) for x in input().split()]
+print(&quot; &quot;.join(map(str, counting_sort(A, max(A)))))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>2 5 3 0 2 3 0 3</pre></div><div><span>Salida</span><pre>0 0 2 2 3 3 3 5</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-count_neg">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Counting Sort con negativos (desplazamiento)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Si hay negativos se resta el mínimo: el valor x se guarda en la casilla x − min. El tamaño de C es max − min + 1.</p>
+    <pre><code>def counting_sort(A):
+    mn = min(A)
+    mx = max(A)
+    k = mx - mn
+    C = [0] * (k + 1)
+    B = [0] * len(A)
+    for x in A:
+        C[x - mn] += 1
+    for i in range(1, k + 1):
+        C[i] += C[i - 1]
+    for j in range(len(A) - 1, -1, -1):
+        B[C[A[j] - mn] - 1] = A[j]
+        C[A[j] - mn] -= 1
+    return B
+
+A = [int(x) for x in input().split()]
+print(&quot; &quot;.join(map(str, counting_sort(A))))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>3 -2 0 -2 5 1</pre></div><div><span>Salida</span><pre>-2 -2 0 1 3 5</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-count_chars">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Counting Sort de letras (orden ASCII)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Cada letra se convierte en número con ord(). Mayúsculas (65–90) quedan antes que minúsculas (97–122). Para solo minúsculas se puede usar ord(c) − ord('a') y C de tamaño 26.</p>
+    <pre><code>def counting_sort_letras(A):
+    k = 255
+    C = [0] * (k + 1)
+    B = [&quot;&quot;] * len(A)
+    for c in A:
+        C[ord(c)] += 1
+    for i in range(1, k + 1):
+        C[i] += C[i - 1]
+    for j in range(len(A) - 1, -1, -1):
+        B[C[ord(A[j])] - 1] = A[j]
+        C[ord(A[j])] -= 1
+    return B
+
+A = input().split()
+print(&quot; &quot;.join(counting_sort_letras(A)))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>d i j s S l B w o f e C k K H x</pre></div><div><span>Salida</span><pre>B C H K S d e f i j k l o s w x</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-count_records">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Counting Sort por clave (registros) — aquí se ve la estabilidad</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Se ordenan estudiantes por nota (0..5 entera). Los que tienen la misma nota conservan el orden de entrada: eso es ESTABILIDAD, y es lo que Radix necesita.</p>
+    <pre><code>def counting_por_clave(R, k):
+    C = [0] * (k + 1)
+    B = [None] * len(R)
+    for nombre, nota in R:
+        C[nota] += 1
+    for i in range(1, k + 1):
+        C[i] += C[i - 1]
+    for j in range(len(R) - 1, -1, -1):
+        nota = R[j][1]
+        B[C[nota] - 1] = R[j]
+        C[nota] -= 1
+    return B
+
+n = int(input())
+R = []
+for _ in range(n):
+    nombre, nota = input().split()
+    R.append((nombre, int(nota)))
+for nombre, nota in counting_por_clave(R, 5):
+    print(nombre, nota)</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>5
+ana 4
+luis 3
+eva 4
+juan 3
+sol 5</pre></div><div><span>Salida</span><pre>luis 3
+juan 3
+ana 4
+eva 4
+sol 5</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-count_desc">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Counting Sort descendente (estable)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Para ordenar de mayor a menor sin perder estabilidad, se acumula de derecha a izquierda (C[i] += C[i + 1]) y se sigue recorriendo A de atrás hacia adelante.</p>
+    <pre><code>def counting_desc(A, k):
+    C = [0] * (k + 2)
+    B = [0] * len(A)
+    for x in A:
+        C[x] += 1
+    for i in range(k - 1, -1, -1):        # acumular desde la derecha
+        C[i] += C[i + 1]
+    for j in range(len(A) - 1, -1, -1):
+        B[C[A[j]] - 1] = A[j]
+        C[A[j]] -= 1
+    return B
+
+A = [int(x) for x in input().split()]
+print(&quot; &quot;.join(map(str, counting_desc(A, max(A)))))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>2 5 3 0 2 3 0 3</pre></div><div><span>Salida</span><pre>5 3 3 3 2 2 0 0</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-count_trace">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Counting Sort mostrando C en cada fase (traza)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Para practicar la parte escrita: imprime C después de contar, C después de acumular y B al final.</p>
+    <pre><code>A = [int(x) for x in input().split()]
+k = max(A)
+C = [0] * (k + 1)
+for x in A:
+    C[x] += 1
+print(&quot;C contado:   &quot;, &quot; &quot;.join(map(str, C)))
+for i in range(1, k + 1):
+    C[i] += C[i - 1]
+print(&quot;C acumulado: &quot;, &quot; &quot;.join(map(str, C)))
+B = [0] * len(A)
+for j in range(len(A) - 1, -1, -1):
+    B[C[A[j]] - 1] = A[j]
+    C[A[j]] -= 1
+print(&quot;B:           &quot;, &quot; &quot;.join(map(str, B)))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>2 5 3 0 2 3 0 3</pre></div><div><span>Salida</span><pre>C contado:    2 0 2 3 0 1
+C acumulado:  2 2 4 7 7 8
+B:            0 0 2 2 3 3 3 5</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-count_simple">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Conteo sin estabilidad (solo números) y frecuencias</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Si solo hay números sueltos (sin datos asociados), basta con contar y reescribir. Ojo: esta versión NO sirve dentro de Radix porque no mueve elementos, solo los regenera.</p>
+    <pre><code>A = [int(x) for x in input().split()]
+k = max(A)
+C = [0] * (k + 1)
+for x in A:
+    C[x] += 1
+salida = []
+for v in range(k + 1):
+    for _ in range(C[v]):
+        salida.append(v)
+print(&quot; &quot;.join(map(str, salida)))
+for v in range(k + 1):
+    if C[v] &gt; 0:
+        print(v, &quot;aparece&quot;, C[v], &quot;veces&quot;)</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>3 1 3 0</pre></div><div><span>Salida</span><pre>0 1 3 3
+0 aparece 1 veces
+1 aparece 1 veces
+3 aparece 2 veces</pre></div></div>
+  </div>
+</details></div>
+
+</section>
+        
+<section id="radix" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="list-ordered" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">03 · Unidad 1.5</div><h2 class="pf-h2 mt-1">Radix Sort desde cero</h2></div>
+  </div>
+  
+<div class="pf-prose">
+<p>Radix Sort ordena números (o palabras) de <b>d dígitos</b> mirándolos <b>un dígito a la vez</b>. La versión LSD (<i>least significant digit</i>) empieza por el dígito <b>menos significativo</b> (el de más a la derecha) y termina en el más significativo. En cada pasada usa un ordenamiento <b>estable</b> (Counting Sort o 10 casilleros/colas).</p>
+<p><b>¿Por qué funciona?</b> Después de la pasada k, los números están ordenados por sus últimos k dígitos. En la siguiente pasada, si dos números tienen el mismo dígito, la estabilidad mantiene el orden que ya traían por los dígitos de la derecha.</p>
+</div>
+<div class="pf-formula">
+<div><span>Tiempo</span><b>Θ(d · (n + k))</b></div>
+<div><span>Base 10</span><b>k = 10 casilleros</b></div>
+<div><span>Dígito de x</span><b>(x // exp) % 10</b></div>
+<div><span>Espacio</span><b>Θ(n + k)</b></div>
+</div>
+<div class="pf-tip warn"><strong>Errores típicos</strong>• Empezar por la izquierda (eso es MSD, otro algoritmo).<br>• Usar un ordenamiento NO estable en cada pasada.<br>• Olvidar rellenar con ceros: <b>0.94 → 0.9400</b> en decimales y <b>7 → 007</b> en enteros. En decimales los ceros van a la <b>derecha</b>; en enteros, a la <b>izquierda</b>.<br>• Reordenar dentro de un casillero: se respeta el orden de llegada.</div>
+<h3 class="pf-h3">Ejemplo con enteros</h3>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;radix&quot;, &quot;list&quot;: &quot;329 457 657 839 436 720 355&quot;}'><div class="tr-out"></div></div>
+<h3 class="pf-h3">Variantes que pueden preguntar</h3>
+<ul class="pf-li">
+<li><b>Decimales en [0, 1)</b> (taller 3): igualar la cantidad de decimales y empezar por el último decimal.</li>
+<li><b>Palabras:</b> desde la última letra; si tienen distinto largo se rellenan con un carácter “menor que todo”.</li>
+<li><b>Otra base b:</b> el dígito es (x // exp) % b y exp se multiplica por b. Menos pasadas, casilleros más grandes.</li>
+<li><b>MSD</b> (más significativo primero): se reparte por el primer dígito y se ordena recursivamente cada casillero. Se parece al bucket sort por dígito del taller 4.</li>
+</ul>
+<div class="cc-group"><div class="cc-group-t">Códigos para el laboratorio (Moodle)</div>
+<details class="code-card" open id="code-radix_base">
+  <summary><span class="cc-tag base">Base</span><span class="cc-t">Radix Sort LSD (enteros, base 10) con Counting Sort estable</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">El código base: ordena por unidades, luego decenas, luego centenas… usando Counting Sort estable sobre el dígito (A[j] // exp) % 10.</p>
+    <pre><code>def counting_por_digito(A, exp):
+    C = [0] * 10
+    B = [0] * len(A)
+    for x in A:
+        C[(x // exp) % 10] += 1
+    for i in range(1, 10):
+        C[i] += C[i - 1]
+    for j in range(len(A) - 1, -1, -1):
+        d = (A[j] // exp) % 10
+        B[C[d] - 1] = A[j]
+        C[d] -= 1
+    return B
+
+def radix_sort(A):
+    exp = 1
+    while max(A) // exp &gt; 0:
+        A = counting_por_digito(A, exp)
+        exp *= 10
+    return A
+
+A = [int(x) for x in input().split()]
+print(&quot; &quot;.join(map(str, radix_sort(A))))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>170 45 75 90 802 24 2 66</pre></div><div><span>Salida</span><pre>2 24 45 66 75 90 170 802</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-radix_passes">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Radix LSD imprimiendo cada pasada (como piden en el taller)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">La pregunta típica: “escriba la lista después de analizar cada dígito”. Se usan 10 casilleros (listas) y se concatenan; es lo mismo que el Counting Sort estable.</p>
+    <pre><code>A = [int(x) for x in input().split()]
+d = len(str(max(A)))                  # cantidad de digitos
+exp = 1
+for paso in range(1, d + 1):
+    casilleros = [[] for _ in range(10)]
+    for x in A:
+        casilleros[(x // exp) % 10].append(x)   # append = estable
+    A = []
+    for c in casilleros:
+        A = A + c
+    print(&quot;Paso&quot;, paso, &quot;:&quot;, &quot; &quot;.join(map(str, A)))
+    exp *= 10</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>170 45 75 90 802 24 2 66</pre></div><div><span>Salida</span><pre>Paso 1 : 170 90 802 2 24 45 75 66
+Paso 2 : 802 2 24 45 66 170 75 90
+Paso 3 : 2 24 45 66 75 90 170 802</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-radix_decimals">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Radix LSD de decimales (ejercicio 3 del taller)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Se completa con ceros a la derecha hasta que todos tengan la misma cantidad de decimales (0.94 → 0.9400) y se ordena desde el último decimal. Se trabaja con los dígitos como texto para no tener errores de redondeo.</p>
+    <pre><code>datos = input().replace(&quot;,&quot;, &quot; &quot;).split()
+m = 0
+for s in datos:
+    m = max(m, len(s.split(&quot;.&quot;)[1]))
+dig = [s.split(&quot;.&quot;)[1] + &quot;0&quot; * (m - len(s.split(&quot;.&quot;)[1])) for s in datos]
+
+orden = list(range(len(datos)))          # indices, para mover juntos dato y digitos
+for pos in range(m - 1, -1, -1):         # del decimal menos significativo al mas
+    casilleros = [[] for _ in range(10)]
+    for i in orden:
+        casilleros[int(dig[i][pos])].append(i)
+    orden = []
+    for c in casilleros:
+        orden = orden + c
+    print(&quot;Decimal&quot;, pos + 1, &quot;:&quot;, &quot;, &quot;.join(datos[i] for i in orden))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>0.6647, 0.1835, 0.5049, 0.94, 0.9273, 0.6992, 0.2506, 0.0597, 0.627, 0.5139, 0.0761, 0.6, 0.3122</pre></div><div><span>Salida</span><pre>Decimal 4 : 0.94, 0.627, 0.6, 0.0761, 0.6992, 0.3122, 0.9273, 0.1835, 0.2506, 0.6647, 0.0597, 0.5049, 0.5139
+Decimal 3 : 0.94, 0.6, 0.2506, 0.3122, 0.1835, 0.5139, 0.6647, 0.5049, 0.0761, 0.627, 0.9273, 0.6992, 0.0597
+Decimal 2 : 0.6, 0.5049, 0.3122, 0.5139, 0.627, 0.9273, 0.94, 0.2506, 0.0597, 0.6647, 0.0761, 0.1835, 0.6992
+Decimal 1 : 0.0597, 0.0761, 0.1835, 0.2506, 0.3122, 0.5049, 0.5139, 0.6, 0.627, 0.6647, 0.6992, 0.9273, 0.94</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-radix_strings">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Radix de palabras (misma longitud o rellenando)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Para palabras se ordena desde la última letra hasta la primera. Si tienen distinta longitud se rellenan a la derecha con un carácter menor que cualquier letra (aquí chr(0)), así “ca” queda antes que “cab”.</p>
+    <pre><code>P = input().split()
+L = max(len(p) for p in P)
+for pos in range(L - 1, -1, -1):
+    casilleros = [[] for _ in range(256)]
+    for p in P:
+        c = p[pos] if pos &lt; len(p) else chr(0)
+        casilleros[ord(c)].append(p)
+    P = []
+    for c in casilleros:
+        P = P + c
+print(&quot; &quot;.join(P))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>cab abc bca ca a bab</pre></div><div><span>Salida</span><pre>a abc bab bca ca cab</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-radix_base_b">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Radix en base b (por ejemplo base 2 o base 16)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Cambiar la base solo cambia el 10 por b: el dígito es (x // exp) % b y exp se multiplica por b. Con base más grande hay menos pasadas pero casilleros más grandes.</p>
+    <pre><code>def radix_base(A, b):
+    exp = 1
+    while max(A) // exp &gt; 0:
+        casilleros = [[] for _ in range(b)]
+        for x in A:
+            casilleros[(x // exp) % b].append(x)
+        A = []
+        for c in casilleros:
+            A = A + c
+        exp *= b
+    return A
+
+A = [int(x) for x in input().split()]
+b = int(input())
+print(&quot; &quot;.join(map(str, radix_base(A, b))))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>13 7 2 10 5
+2</pre></div><div><span>Salida</span><pre>2 5 7 10 13</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-radix_neg">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Radix con números negativos</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Radix solo trabaja con no negativos. Truco: se separan negativos y positivos, se ordenan los valores absolutos de los negativos, se invierten y se les pone el signo de nuevo.</p>
+    <pre><code>def radix(A):
+    if len(A) == 0:
+        return A
+    exp = 1
+    while max(A) // exp &gt; 0:
+        casilleros = [[] for _ in range(10)]
+        for x in A:
+            casilleros[(x // exp) % 10].append(x)
+        A = []
+        for c in casilleros:
+            A = A + c
+        exp *= 10
+    return A
+
+A = [int(x) for x in input().split()]
+neg = radix([-x for x in A if x &lt; 0])
+pos = radix([x for x in A if x &gt;= 0])
+res = [-x for x in neg[::-1]] + pos
+print(&quot; &quot;.join(map(str, res)))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>-5 12 -100 0 7 -8</pre></div><div><span>Salida</span><pre>-100 -8 -5 0 7 12</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-radix_padded">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Radix con dígitos fijos y ceros a la izquierda</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Si el enunciado dice “números de 3 dígitos” se hacen exactamente 3 pasadas aunque el máximo tenga menos. Imprimir con str(x).zfill(d) ayuda a escribir la traza en papel.</p>
+    <pre><code>A = [int(x) for x in input().split()]
+d = int(input())
+exp = 1
+for _ in range(d):
+    casilleros = [[] for _ in range(10)]
+    for x in A:
+        casilleros[(x // exp) % 10].append(x)
+    A = []
+    for c in casilleros:
+        A = A + c
+    print(&quot; &quot;.join(str(x).zfill(d) for x in A))
+    exp *= 10</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>329 457 657 839 436 720 355
+3</pre></div><div><span>Salida</span><pre>720 355 436 457 657 329 839
+720 329 436 839 355 457 657
+329 355 436 457 657 720 839</pre></div></div>
+  </div>
+</details></div>
+
+</section>
+        
+<section id="bucket" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="archive" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">04 · Unidad 1.5</div><h2 class="pf-h2 mt-1">Bucket Sort desde cero (“el otro”)</h2></div>
+  </div>
+  
+<div class="pf-prose">
+<p>Bucket Sort supone que los datos están <b>distribuidos uniformemente</b> en un intervalo, típicamente [0, 1). Se crean casilleros (buckets) que parten el intervalo en pedazos iguales, cada número cae en su casillero, <b>cada casillero se ordena</b> (por inserción) y al final se <b>concatenan</b> en orden.</p>
+</div>
+<ul class="pf-li">
+<li><b>Versión del libro (Cormen):</b> n casilleros, x va al casillero <code>⌊n · x⌋</code>.</li>
+<li><b>Versión del taller 4:</b> la llave es el <b>primer decimal</b> → 10 casilleros (0 a 9), y la inserción en cada casillero se hace <b>ordenada</b>.</li>
+<li><b>Tiempo:</b> promedio <b>Θ(n)</b> si los datos son uniformes; peor caso <b>Θ(n²)</b> si todos caen en el mismo casillero (la inserción se vuelve cuadrática).</li>
+<li>Es estable si la inserción en cada casillero es estable (insertar después de los iguales).</li>
+</ul>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;bucket&quot;, &quot;list&quot;: &quot;0.78 0.17 0.39 0.26 0.72 0.94 0.21 0.12 0.23 0.68&quot;, &quot;mode&quot;: &quot;n&quot;}'><div class="tr-out"></div></div>
+<div class="pf-tip"><strong>Bucket vs Radix vs Counting</strong><b>Counting</b>: enteros pequeños, un casillero por valor. <b>Radix</b>: varias pasadas de counting, una por dígito (de derecha a izquierda). <b>Bucket</b>: una sola repartición por rangos y luego se ordena dentro de cada casillero.</div>
+<div class="cc-group"><div class="cc-group-t">Códigos para el laboratorio (Moodle)</div>
+<details class="code-card" open id="code-bucket_base">
+  <summary><span class="cc-tag base">Base</span><span class="cc-t">Bucket Sort en [0, 1) con inserción ordenada</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">El código base: n números en [0,1) van al casillero int(n·x). Cada casillero se mantiene ordenado (inserción) y al final se concatenan.</p>
+    <pre><code>def insertar_ordenado(L, x):
+    i = len(L)
+    L.append(x)
+    while i &gt; 0 and L[i - 1] &gt; x:
+        L[i] = L[i - 1]
+        i -= 1
+    L[i] = x
+
+def bucket_sort(A):
+    n = len(A)
+    B = [[] for _ in range(n)]
+    for x in A:
+        insertar_ordenado(B[int(n * x)], x)
+    salida = []
+    for b in B:
+        salida = salida + b
+    return salida
+
+A = [float(x) for x in input().split()]
+print(&quot; &quot;.join(map(str, bucket_sort(A))))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>0.78 0.17 0.39 0.26 0.72 0.94 0.21 0.12 0.23 0.68</pre></div><div><span>Salida</span><pre>0.12 0.17 0.21 0.23 0.26 0.39 0.68 0.72 0.78 0.94</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-bucket_digit">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Bucket Sort por el primer decimal (ejercicio 4 del taller)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">La llave es el dígito decimal MÁS significativo, así que hay 10 casilleros (0..9). Se imprime cada fila como pide el taller.</p>
+    <pre><code>def insertar_ordenado(L, x):
+    i = len(L)
+    L.append(x)
+    while i &gt; 0 and float(L[i - 1]) &gt; float(x):
+        L[i] = L[i - 1]
+        i -= 1
+    L[i] = x
+
+datos = input().replace(&quot;,&quot;, &quot; &quot;).split()
+B = [[] for _ in range(10)]
+for s in datos:
+    llave = int(s.split(&quot;.&quot;)[1][0])       # primer decimal
+    insertar_ordenado(B[llave], s)
+for d in range(10):
+    print(d, &quot;:&quot;, &quot;, &quot;.join(B[d]))
+salida = []
+for b in B:
+    salida = salida + b
+print(&quot;Resultado:&quot;, &quot;, &quot;.join(salida))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>0.6647, 0.1835, 0.5049, 0.94, 0.9273, 0.6992, 0.2506, 0.0597, 0.627, 0.5139, 0.0761, 0.6, 0.3122</pre></div><div><span>Salida</span><pre>0 : 0.0597, 0.0761
+1 : 0.1835
+2 : 0.2506
+3 : 0.3122
+4 : 
+5 : 0.5049, 0.5139
+6 : 0.6, 0.627, 0.6647, 0.6992
+7 : 
+8 : 
+9 : 0.9273, 0.94
+Resultado: 0.0597, 0.0761, 0.1835, 0.2506, 0.3122, 0.5049, 0.5139, 0.6, 0.627, 0.6647, 0.6992, 0.9273, 0.94</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-bucket_ints">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Bucket Sort de enteros en un rango [min, max]</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Para enteros se normaliza: casillero = (x − min) · k // (max − min + 1). Cada casillero se ordena por inserción.</p>
+    <pre><code>def insertar_ordenado(L, x):
+    i = len(L)
+    L.append(x)
+    while i &gt; 0 and L[i - 1] &gt; x:
+        L[i] = L[i - 1]
+        i -= 1
+    L[i] = x
+
+A = [int(x) for x in input().split()]
+k = int(input())                         # cantidad de casilleros
+mn = min(A)
+mx = max(A)
+B = [[] for _ in range(k)]
+for x in A:
+    insertar_ordenado(B[(x - mn) * k // (mx - mn + 1)], x)
+salida = []
+for b in B:
+    salida = salida + b
+print(&quot; &quot;.join(map(str, salida)))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>42 32 33 52 37 47 51 10
+5</pre></div><div><span>Salida</span><pre>10 32 33 37 42 47 51 52</pre></div></div>
+  </div>
+</details></div>
+
+</section>
+        
+<section id="quicksort" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="split" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">05 · Taller · ejercicio 2</div><h2 class="pf-h2 mt-1">QuickSort y estrategias de pivote</h2></div>
+  </div>
+  
+<div class="pf-prose">
+<p>El taller trae QuickSort con tres formas de elegir el pivote; puede caer en la parte escrita. La partición siempre es la misma (<b>Lomuto</b>): el pivote está en <code>A[r]</code>, <code>i</code> marca el final de la zona “≤ pivote” y <code>j</code> recorre; al final el pivote se pone en <code>i + 1</code>.</p>
+</div>
+<ul class="pf-li">
+<li><b>a) Pivote = último</b>: la versión normal. Peor caso Θ(n²) si el arreglo ya está ordenado.</li>
+<li><b>b) Pivote = primero, enviado al final</b>: intercambiar A[p] ↔ A[r] y particionar normal.</li>
+<li><b>c) Mediana de tres</b>: mirar A[p], A[(p+r)//2] y A[r], tomar el valor del medio, mandarlo al final y particionar. Evita el peor caso con datos ordenados.</li>
+<li>En <b>ASCII</b> las mayúsculas van antes que las minúsculas: B &lt; C &lt; H &lt; K &lt; S &lt; d &lt; e …</li>
+</ul>
+<div class="cc-group"><div class="cc-group-t">Códigos (imprimen cada partición)</div>
+<details class="code-card" open id="code-quick_last">
+  <summary><span class="cc-tag base">Base</span><span class="cc-t">QuickSort, pivote = último (imprime cada partición)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">La versión de clase (Lomuto). Se imprime el pivote y el arreglo después de cada partición, que es justo lo que se escribe en el papel.</p>
+    <pre><code>def particion(A, p, r):                   # Lomuto: pivote = A[r]
+    pivote = A[r]
+    i = p - 1
+    for j in range(p, r):
+        if A[j] &lt;= pivote:
+            i += 1
+            A[i], A[j] = A[j], A[i]
+    A[i + 1], A[r] = A[r], A[i + 1]
+    return i + 1
+
+def quicksort(A, p, r):
+    if p &lt; r:
+        q = particion(A, p, r)
+        print(&quot;pivote&quot;, A[q], &quot;:&quot;, &quot; &quot;.join(A))
+        quicksort(A, p, q - 1)
+        quicksort(A, q + 1, r)
+
+A = input().split()
+quicksort(A, 0, len(A) - 1)
+print(&quot; &quot;.join(A))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>d i j s S l B w o f e C k K H x</pre></div><div><span>Salida</span><pre>(imprime cada partición; compárala con el taller resuelto)</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-quick_first">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">QuickSort, pivote = primero enviado al final (taller 2b)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Antes de particionar se intercambia A[p] con A[r]; desde ahí es la partición normal.</p>
+    <pre><code>def particion(A, p, r):                   # Lomuto: pivote = A[r]
+    pivote = A[r]
+    i = p - 1
+    for j in range(p, r):
+        if A[j] &lt;= pivote:
+            i += 1
+            A[i], A[j] = A[j], A[i]
+    A[i + 1], A[r] = A[r], A[i + 1]
+    return i + 1
+
+def quicksort(A, p, r):
+    if p &lt; r:
+        A[p], A[r] = A[r], A[p]           # el primero se va al final
+        q = particion(A, p, r)
+        print(&quot;pivote&quot;, A[q], &quot;:&quot;, &quot; &quot;.join(A))
+        quicksort(A, p, q - 1)
+        quicksort(A, q + 1, r)
+
+A = input().split()
+quicksort(A, 0, len(A) - 1)
+print(&quot; &quot;.join(A))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>d i j s S l B w o f e C k K H x</pre></div><div><span>Salida</span><pre>(imprime cada partición; compárala con el taller resuelto)</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-quick_median">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">QuickSort, pivote = mediana de tres (taller 2c)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Se miran A[p], A[medio] y A[r] con medio = (p + r) // 2, se elige el del medio de los tres valores y se manda al final antes de particionar.</p>
+    <pre><code>def particion(A, p, r):                   # Lomuto: pivote = A[r]
+    pivote = A[r]
+    i = p - 1
+    for j in range(p, r):
+        if A[j] &lt;= pivote:
+            i += 1
+            A[i], A[j] = A[j], A[i]
+    A[i + 1], A[r] = A[r], A[i + 1]
+    return i + 1
+
+def mediana_de_tres(A, p, r):
+    m = (p + r) // 2
+    a, b, c = A[p], A[m], A[r]
+    if (a &lt;= b &lt;= c) or (c &lt;= b &lt;= a):
+        return m
+    if (b &lt;= a &lt;= c) or (c &lt;= a &lt;= b):
+        return p
+    return r
+
+def quicksort(A, p, r):
+    if p &lt; r:
+        k = mediana_de_tres(A, p, r)
+        A[k], A[r] = A[r], A[k]           # la mediana se va al final
+        q = particion(A, p, r)
+        print(&quot;pivote&quot;, A[q], &quot;:&quot;, &quot; &quot;.join(A))
+        quicksort(A, p, q - 1)
+        quicksort(A, q + 1, r)
+
+A = input().split()
+quicksort(A, 0, len(A) - 1)
+print(&quot; &quot;.join(A))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>d i j s S l B w o f e C k K H x</pre></div><div><span>Salida</span><pre>(imprime cada partición; compárala con el taller resuelto)</pre></div></div>
+  </div>
+</details></div>
+
+</section>
+        
+<section id="dinamica" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="table" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">06 · Unidad 1.8</div><h2 class="pf-h2 mt-1">Programación dinámica en una dimensión y en tabla</h2></div>
+  </div>
+  
+<div class="pf-prose">
+<p>La programación dinámica (PD) sirve cuando un problema se parte en <b>subproblemas que se repiten</b> (subestructura óptima + solapamiento). En vez de recalcularlos (como la recursión ingenua de Fibonacci, que es exponencial), se <b>guardan en un arreglo</b> y se reutilizan.</p>
+</div>
+<h3 class="pf-h3">El método de 5 pasos (úsalo en el papel)</h3>
+<ul class="pf-li">
+<li><b>1. Estado:</b> escribe en palabras qué significa <code>dp[i]</code> (o <code>dp[i][j]</code>). Es el paso más importante.</li>
+<li><b>2. Recurrencia:</b> cómo se calcula dp[i] usando casillas anteriores (“¿cuál fue la última decisión?”).</li>
+<li><b>3. Casos base:</b> los valores que se conocen sin calcular (dp[0], la fila 0, la columna 0…).</li>
+<li><b>4. Orden de llenado:</b> que cuando llenes una casilla, las que necesita ya estén llenas (normalmente de izquierda a derecha y de arriba hacia abajo).</li>
+<li><b>5. Respuesta:</b> dónde está (dp[n], dp[n][W], max(dp)…) y, si la piden, cómo <b>reconstruir</b> la solución caminando hacia atrás.</li>
+</ul>
+<div class="pf-tip"><strong>Memoización vs tabulación</strong><b>Memoización</b> (arriba-abajo): la recursión de siempre + un arreglo <code>memo</code> que guarda lo ya calculado. <b>Tabulación</b> (abajo-arriba): un <code>for</code> que llena el arreglo desde los casos base. En Moodle conviene tabular: no hay límite de recursión y es más fácil de rastrear.</div>
+<h3 class="pf-h3">Resumen de recurrencias</h3>
+
+<div class="overflow-x-auto -mx-2 my-4"><table class="eos-table min-w-[720px]">
+<thead><tr><th>Problema</th><th>Estado dp[…]</th><th>Recurrencia</th><th>Base · Respuesta</th></tr></thead><tbody>
+<tr><td>Fibonacci / escaleras</td><td>formas de llegar a i</td><td class="mono">dp[i] = dp[i−1] + dp[i−2]</td><td>dp[0]=1 · dp[n]</td></tr>
+<tr><td>Escalera costo mínimo</td><td>costo mínimo para pisar i</td><td class="mono">c[i] + min(dp[i−1], dp[i−2])</td><td>dp[0]=c0, dp[1]=c1 · min de los 2 últimos</td></tr>
+<tr><td>Ladrón de casas</td><td>mejor botín hasta i</td><td class="mono">max(dp[i−1], dp[i−2] + v[i])</td><td>dp[0]=v0 · dp[n−1]</td></tr>
+<tr><td>Monedas (mínimo)</td><td>mín. monedas para m</td><td class="mono">1 + min(dp[m − c])</td><td>dp[0]=0, resto ∞ · dp[M]</td></tr>
+<tr><td>Monedas (formas)</td><td>formas de pagar m</td><td class="mono">dp[m] += dp[m − c] (monedas afuera)</td><td>dp[0]=1 · dp[M]</td></tr>
+<tr><td>Corte de varilla</td><td>mejor precio largo j</td><td class="mono">max(p[i] + dp[j − i])</td><td>dp[0]=0 · dp[n]</td></tr>
+<tr><td>LIS</td><td>LIS que termina en i</td><td class="mono">1 + max(dp[j]), j&lt;i, A[j]&lt;A[i]</td><td>todos 1 · max(dp)</td></tr>
+<tr><td>Subarreglo máximo</td><td>mejor suma que termina en i</td><td class="mono">max(A[i], dp[i−1] + A[i])</td><td>dp[0]=A0 · max(dp)</td></tr>
+<tr><td>Caminos en cuadrícula</td><td>formas de llegar a (i,j)</td><td class="mono">dp[i−1][j] + dp[i][j−1]</td><td>dp[0][0]=1 · esquina</td></tr>
+<tr><td>Mochila 0-1</td><td>mejor valor (i objetos, cap. w)</td><td class="mono">max(dp[i−1][w], v + dp[i−1][w−p])</td><td>fila/col 0 = 0 · dp[n][W]</td></tr>
+<tr><td>LCS</td><td>LCS de prefijos i, j</td><td class="mono">igual: diag+1 · distinto: max(arriba, izq)</td><td>fila/col 0 = 0 · dp[n][m]</td></tr>
+<tr><td>Distancia de edición</td><td>ops. para prefijos i, j</td><td class="mono">igual: diag · distinto: 1 + min(3 vecinos)</td><td>dp[i][0]=i, dp[0][j]=j</td></tr>
+</tbody></table></div>
+<div class="pf-tip warn"><strong>Trampas frecuentes</strong>• Monedas: el <b>voraz no siempre es óptimo</b> (con [1, 3, 4] y 6, el voraz da 4+1+1 y la PD 3+3).<br>• Formas de pagar: si el for de monedas va <b>adentro</b>, cuentas permutaciones (1+2 y 2+1 por separado).<br>• Mochila 0-1 en 1D: el for de w va <b>hacia abajo</b>; hacia arriba se vuelve mochila ilimitada.<br>• dp con ∞: usa <code>float("inf")</code>, no un número “grande” inventado.</div>
+<h3 class="pf-h3">Ejemplo de tabla 1D: mínimo de monedas</h3>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-coins-min&quot;, &quot;list&quot;: &quot;1 3 4&quot;, &quot;M&quot;: 6}'><div class="tr-out"></div></div>
+<h3 class="pf-h3">Ejemplo de tabla 2D: mochila 0-1</h3>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-knap&quot;, &quot;items&quot;: &quot;3 2; 4 3; 5 4; 6 5&quot;, &quot;W&quot;: 5}'><div class="tr-out"></div></div>
+<div class="cc-group"><div class="cc-group-t">Códigos para el laboratorio (Moodle)</div>
+<details class="code-card" open id="code-dp_fib">
+  <summary><span class="cc-tag base">Base</span><span class="cc-t">Fibonacci: memoización vs tabulación</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">La plantilla de toda la PD: un arreglo dp, casos base, y un for que usa valores ya calculados.</p>
+    <pre><code>n = int(input())
+memo = [-1] * (n + 1)
+
+def fib_memo(i):                     # de arriba hacia abajo
+    if i &lt;= 1:
+        return i
+    if memo[i] != -1:
+        return memo[i]
+    memo[i] = fib_memo(i - 1) + fib_memo(i - 2)
+    return memo[i]
+
+dp = [0] * (n + 1)                   # de abajo hacia arriba
+if n &gt;= 1:
+    dp[1] = 1
+for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]
+
+print(fib_memo(n), dp[n])</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>10</pre></div><div><span>Salida</span><pre>55 55</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_stairs">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Escaleras: ¿de cuántas formas subo n escalones?</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Pasos de 1 o 2: dp[i] = dp[i−1] + dp[i−2]. Variación: con pasos permitidos en una lista, dp[i] = suma de dp[i−p].</p>
+    <pre><code>n = int(input())
+pasos = [int(x) for x in input().split()]   # ej: 1 2   o   1 2 3
+dp = [0] * (n + 1)
+dp[0] = 1                                  # una forma de estar en el piso: no moverse
+for i in range(1, n + 1):
+    for p in pasos:
+        if i - p &gt;= 0:
+            dp[i] += dp[i - p]
+print(dp[n])</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>5
+1 2</pre></div><div><span>Salida</span><pre>8</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_mincost">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Escalera de costo mínimo</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Cada escalón tiene un costo; puedo subir 1 o 2. dp[i] = costo[i] + min(dp[i−1], dp[i−2]). Se termina en el último o el penúltimo.</p>
+    <pre><code>c = [int(x) for x in input().split()]
+n = len(c)
+dp = [0] * n
+dp[0] = c[0]
+dp[1] = c[1]
+for i in range(2, n):
+    dp[i] = c[i] + min(dp[i - 1], dp[i - 2])
+print(min(dp[n - 1], dp[n - 2]))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>10 15 20</pre></div><div><span>Salida</span><pre>15</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_robber">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">El ladrón de casas (no tomar vecinos)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Decisión tomar / no tomar: dp[i] = max(dp[i−1], dp[i−2] + v[i]). Es el patrón de muchísimos ejercicios.</p>
+    <pre><code>v = [int(x) for x in input().split()]
+n = len(v)
+if n == 1:
+    print(v[0])
+else:
+    dp = [0] * n
+    dp[0] = v[0]
+    dp[1] = max(v[0], v[1])
+    for i in range(2, n):
+        dp[i] = max(dp[i - 1], dp[i - 2] + v[i])
+    print(dp[n - 1])</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>2 7 9 3 1</pre></div><div><span>Salida</span><pre>12</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_coins_min">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Cambio de monedas: mínimo número de monedas</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">dp[m] = 1 + min(dp[m − c]) para cada moneda c ≤ m. dp[0] = 0, el resto empieza en infinito. Si queda infinito, no hay forma.</p>
+    <pre><code>monedas = [int(x) for x in input().split()]
+M = int(input())
+INF = float(&quot;inf&quot;)
+dp = [INF] * (M + 1)
+dp[0] = 0
+for m in range(1, M + 1):
+    for c in monedas:
+        if c &lt;= m and dp[m - c] + 1 &lt; dp[m]:
+            dp[m] = dp[m - c] + 1
+print(dp[M] if dp[M] != INF else -1)</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>1 3 4
+6</pre></div><div><span>Salida</span><pre>2</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_coins_ways">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Cambio de monedas: ¿de cuántas formas?</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Contar combinaciones (sin importar el orden): el for de monedas va AFUERA. Si va adentro se cuentan permutaciones. Pregunta trampa clásica.</p>
+    <pre><code>monedas = [int(x) for x in input().split()]
+M = int(input())
+dp = [0] * (M + 1)
+dp[0] = 1
+for c in monedas:                 # monedas afuera = combinaciones
+    for m in range(c, M + 1):
+        dp[m] += dp[m - c]
+print(dp[M])</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>1 2 5
+5</pre></div><div><span>Salida</span><pre>4</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_coins_reconstruct">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Cambio de monedas: mostrar QUÉ monedas se usan</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Además del valor óptimo se guarda la última moneda usada para cada monto y se reconstruye hacia atrás.</p>
+    <pre><code>monedas = [int(x) for x in input().split()]
+M = int(input())
+INF = float(&quot;inf&quot;)
+dp = [INF] * (M + 1)
+ultima = [-1] * (M + 1)
+dp[0] = 0
+for m in range(1, M + 1):
+    for c in monedas:
+        if c &lt;= m and dp[m - c] + 1 &lt; dp[m]:
+            dp[m] = dp[m - c] + 1
+            ultima[m] = c
+usadas = []
+m = M
+while m &gt; 0:
+    usadas.append(ultima[m])
+    m -= ultima[m]
+print(dp[M])
+print(&quot; &quot;.join(map(str, usadas)))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>1 3 4
+6</pre></div><div><span>Salida</span><pre>2
+3 3</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_rod">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Corte de varilla (rod cutting)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">precio[i] = precio de un trozo de largo i. dp[j] = max(precio[i] + dp[j − i]) para i = 1..j.</p>
+    <pre><code>precio = [0] + [int(x) for x in input().split()]   # precio[1] = largo 1
+n = len(precio) - 1
+dp = [0] * (n + 1)
+for j in range(1, n + 1):
+    for i in range(1, j + 1):
+        dp[j] = max(dp[j], precio[i] + dp[j - i])
+print(dp[n])</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>1 5 8 9 10 17 17 20</pre></div><div><span>Salida</span><pre>22</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_lis">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Subsecuencia creciente más larga (LIS)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">dp[i] = largo de la mejor subsecuencia que TERMINA en i = 1 + max(dp[j]) con j < i y A[j] < A[i]. La respuesta es max(dp).</p>
+    <pre><code>A = [int(x) for x in input().split()]
+n = len(A)
+dp = [1] * n
+prev = [-1] * n
+for i in range(n):
+    for j in range(i):
+        if A[j] &lt; A[i] and dp[j] + 1 &gt; dp[i]:
+            dp[i] = dp[j] + 1
+            prev[i] = j
+fin = 0
+for i in range(n):
+    if dp[i] &gt; dp[fin]:
+        fin = i
+sub = []
+while fin != -1:
+    sub.append(A[fin])
+    fin = prev[fin]
+print(max(dp))
+print(&quot; &quot;.join(map(str, sub[::-1])))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>10 9 2 5 3 7 101 18</pre></div><div><span>Salida</span><pre>4
+2 5 7 101</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_kadane">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Suma máxima de un subarreglo (Kadane)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">dp[i] = mejor suma que termina en i = max(A[i], dp[i−1] + A[i]). O sea: ¿sigo con lo que traía o empiezo de nuevo aquí?</p>
+    <pre><code>A = [int(x) for x in input().split()]
+actual = A[0]
+mejor = A[0]
+for i in range(1, len(A)):
+    actual = max(A[i], actual + A[i])
+    mejor = max(mejor, actual)
+print(mejor)</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>-2 1 -3 4 -1 2 1 -5 4</pre></div><div><span>Salida</span><pre>6</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_grid">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Caminos en una cuadrícula (tabla)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Solo se mueve a la derecha o abajo. dp[i][j] = dp[i−1][j] + dp[i][j−1]; con obstáculos (#) la casilla vale 0.</p>
+    <pre><code>f, c = [int(x) for x in input().split()]
+G = [input() for _ in range(f)]          # &#x27;.&#x27; libre, &#x27;#&#x27; obstaculo
+dp = [[0] * c for _ in range(f)]
+for i in range(f):
+    for j in range(c):
+        if G[i][j] == &quot;#&quot;:
+            dp[i][j] = 0
+        elif i == 0 and j == 0:
+            dp[i][j] = 1
+        else:
+            arriba = dp[i - 1][j] if i &gt; 0 else 0
+            izq = dp[i][j - 1] if j &gt; 0 else 0
+            dp[i][j] = arriba + izq
+print(dp[f - 1][c - 1])</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>3 3
+...
+.#.
+...</pre></div><div><span>Salida</span><pre>2</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_minpath">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Camino de suma mínima / máxima en una tabla</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Igual que el anterior pero con min y sumando el valor de la casilla: dp[i][j] = T[i][j] + min(arriba, izquierda). Cambiar min por max para la suma máxima.</p>
+    <pre><code>f, c = [int(x) for x in input().split()]
+T = [[int(x) for x in input().split()] for _ in range(f)]
+INF = float(&quot;inf&quot;)
+dp = [[0] * c for _ in range(f)]
+for i in range(f):
+    for j in range(c):
+        if i == 0 and j == 0:
+            dp[i][j] = T[0][0]
+        else:
+            arriba = dp[i - 1][j] if i &gt; 0 else INF
+            izq = dp[i][j - 1] if j &gt; 0 else INF
+            dp[i][j] = T[i][j] + min(arriba, izq)
+print(dp[f - 1][c - 1])</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>3 3
+1 3 1
+1 5 1
+4 2 1</pre></div><div><span>Salida</span><pre>7</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_lcs">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">LCS con reconstrucción</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Tabla (n+1)×(m+1). Si coinciden: diagonal + 1; si no: max(arriba, izquierda). Para reconstruir se camina desde la esquina.</p>
+    <pre><code>X = input().strip()
+Y = input().strip()
+n, m = len(X), len(Y)
+dp = [[0] * (m + 1) for _ in range(n + 1)]
+for i in range(1, n + 1):
+    for j in range(1, m + 1):
+        if X[i - 1] == Y[j - 1]:
+            dp[i][j] = dp[i - 1][j - 1] + 1
+        else:
+            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+i, j = n, m
+s = []
+while i &gt; 0 and j &gt; 0:
+    if X[i - 1] == Y[j - 1]:
+        s.append(X[i - 1])
+        i -= 1
+        j -= 1
+    elif dp[i - 1][j] &gt;= dp[i][j - 1]:
+        i -= 1
+    else:
+        j -= 1
+print(dp[n][m])
+print(&quot;&quot;.join(s[::-1]))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>ABCBDAB
+BDCABA</pre></div><div><span>Salida</span><pre>4
+BCBA</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_knap">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Mochila 0-1 (tabla) con objetos elegidos</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">dp[i][w] = max(dp[i−1][w], v[i] + dp[i−1][w − p[i]]). La reconstrucción: si dp[i][w] ≠ dp[i−1][w], el objeto i se tomó.</p>
+    <pre><code>n, W = [int(x) for x in input().split()]
+v, p = [], []
+for _ in range(n):
+    a, b = [int(x) for x in input().split()]
+    v.append(a)
+    p.append(b)
+dp = [[0] * (W + 1) for _ in range(n + 1)]
+for i in range(1, n + 1):
+    for w in range(W + 1):
+        dp[i][w] = dp[i - 1][w]
+        if p[i - 1] &lt;= w:
+            dp[i][w] = max(dp[i][w], v[i - 1] + dp[i - 1][w - p[i - 1]])
+tomados = []
+w = W
+for i in range(n, 0, -1):
+    if dp[i][w] != dp[i - 1][w]:
+        tomados.append(i)
+        w -= p[i - 1]
+print(dp[n][W])
+print(&quot; &quot;.join(map(str, tomados[::-1])))</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>4 5
+3 2
+4 3
+5 4
+6 5</pre></div><div><span>Salida</span><pre>7
+1 2</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_knap1d">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Mochila 0-1 en UNA dimensión</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">La misma mochila con un solo arreglo: el for de w va de W hacia abajo para no usar dos veces el mismo objeto. Si va hacia arriba se vuelve la mochila ilimitada.</p>
+    <pre><code>n, W = [int(x) for x in input().split()]
+dp = [0] * (W + 1)
+for _ in range(n):
+    v, p = [int(x) for x in input().split()]
+    for w in range(W, p - 1, -1):        # hacia abajo: cada objeto una vez
+        dp[w] = max(dp[w], v + dp[w - p])
+print(dp[W])</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>4 5
+3 2
+4 3
+5 4
+6 5</pre></div><div><span>Salida</span><pre>7</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_edit">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Distancia de edición (Levenshtein)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Mínimo de inserciones, borrados y reemplazos para convertir X en Y. dp[i][0] = i, dp[0][j] = j; si coinciden se copia la diagonal, si no 1 + min de los tres vecinos.</p>
+    <pre><code>X = input().strip()
+Y = input().strip()
+n, m = len(X), len(Y)
+dp = [[0] * (m + 1) for _ in range(n + 1)]
+for i in range(n + 1):
+    dp[i][0] = i
+for j in range(m + 1):
+    dp[0][j] = j
+for i in range(1, n + 1):
+    for j in range(1, m + 1):
+        if X[i - 1] == Y[j - 1]:
+            dp[i][j] = dp[i - 1][j - 1]
+        else:
+            dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+print(dp[n][m])</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>gato
+pato</pre></div><div><span>Salida</span><pre>1</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_binom">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Coeficiente binomial (triángulo de Pascal)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">C(n, k) = C(n−1, k−1) + C(n−1, k), con C(n, 0) = C(n, n) = 1. En una dimensión: recorrer k hacia abajo.</p>
+    <pre><code>n, k = [int(x) for x in input().split()]
+C = [0] * (k + 1)
+C[0] = 1
+for i in range(1, n + 1):
+    for j in range(min(i, k), 0, -1):
+        C[j] = C[j] + C[j - 1]
+print(C[k])</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>5 2</pre></div><div><span>Salida</span><pre>10</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-dp_subset">
+  <summary><span class="cc-tag ">Variación</span><span class="cc-t">Suma de subconjunto (¿se puede formar S?)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">PD booleana en 1D: posible[s] = True si se puede formar s. Por cada número se recorre s de S hacia abajo.</p>
+    <pre><code>A = [int(x) for x in input().split()]
+S = int(input())
+posible = [False] * (S + 1)
+posible[0] = True
+for x in A:
+    for s in range(S, x - 1, -1):
+        if posible[s - x]:
+            posible[s] = True
+print(&quot;SI&quot; if posible[S] else &quot;NO&quot;)</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>3 34 4 12 5 2
+9</pre></div><div><span>Salida</span><pre>SI</pre></div></div>
+  </div>
+</details></div>
+
+</section>
+        
+<section id="taller" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="clipboard-check" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">07 · Taller Preparcial #3</div><h2 class="pf-h2 mt-1">El taller resuelto paso a paso</h2></div>
+  </div>
+  
+<div class="pf-prose"><p>Intenta cada punto en una hoja <b>antes</b> de abrir la solución. Las soluciones se calculan con los mismos algoritmos de los códigos de esta página, así que coinciden con lo que imprimiría Python.</p></div>
+<div class="pf-tip"><strong>Convenciones que usamos (dilas en el examen si hay duda)</strong>• Montículo armado con Build-Heap (heapify desde n//2 − 1 hasta 0).<br>• En heapify, si los dos hijos empatan se elige el izquierdo; solo se intercambia si el hijo es estrictamente mejor.<br>• QuickSort con la partición de Lomuto (la de clase).<br>• En radix, los decimales se completan con ceros a la derecha y dentro de cada casillero se respeta el orden de llegada.</div>
+<h3 class="pf-h3">Ejercicio 1 · Montículos con [Q, H, X, J, W, S, U, C, R, P, V, E, M] (orden lexicográfico)</h3>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-sort&quot;, &quot;list&quot;: &quot;Q H X J W S U C R P V E M&quot;, &quot;type&quot;: &quot;min&quot;}'>
+  <div class="ex-h"><span class="ex-n">1</span><div><div class="ex-q"><b>1a)</b> Ordene de forma <b>descendente</b> con heap sort usando la propiedad de <b>montículo mínimo</b>.</div><div class="ex-src">Taller 3 · 1a</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-build&quot;, &quot;list&quot;: &quot;Q H X J W S U C R P V E M&quot;, &quot;type&quot;: &quot;min&quot;}'>
+  <div class="ex-h"><span class="ex-n">2</span><div><div class="ex-q"><b>1b)</b> Construya un <b>montículo mínimo</b>; expréselo como arreglo y como árbol binario.</div><div class="ex-src">Taller 3 · 1b</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-extract&quot;, &quot;list&quot;: &quot;Q H X J W S U C R P V E M&quot;, &quot;type&quot;: &quot;min&quot;, &quot;fromBuild&quot;: true}'>
+  <div class="ex-h"><span class="ex-n">3</span><div><div class="ex-q"><b>1c)</b> Del montículo de 1b, <b>elimine la llave mínima</b> y expréselo como arreglo.</div><div class="ex-src">Taller 3 · 1c</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-insert&quot;, &quot;list&quot;: &quot;Q H X J W S U C R P V E M&quot;, &quot;type&quot;: &quot;min&quot;, &quot;fromBuild&quot;: true, &quot;extractFirst&quot;: true, &quot;key&quot;: &quot;D&quot;}'>
+  <div class="ex-h"><span class="ex-n">4</span><div><div class="ex-q"><b>1d)</b> Del montículo de 1c, <b>inserte la llave D</b> y expréselo como árbol binario.</div><div class="ex-src">Taller 3 · 1d</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div><h3 class="pf-h3">Ejercicio 2 · QuickSort con [d, i, j, s, S, l, B, w, o, f, e, C, k, K, H, x] (orden ASCII)</h3>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;quick&quot;, &quot;list&quot;: &quot;d i j s S l B w o f e C k K H x&quot;, &quot;strat&quot;: &quot;last&quot;}'>
+  <div class="ex-h"><span class="ex-n">5</span><div><div class="ex-q"><b>2a)</b> Ordene con quick sort (pivote = último elemento).</div><div class="ex-src">Taller 3 · 2a</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;quick&quot;, &quot;list&quot;: &quot;d i j s S l B w o f e C k K H x&quot;, &quot;strat&quot;: &quot;first&quot;}'>
+  <div class="ex-h"><span class="ex-n">6</span><div><div class="ex-q"><b>2b)</b> Pivote = <b>primer elemento</b>, enviándolo al final.</div><div class="ex-src">Taller 3 · 2b</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;quick&quot;, &quot;list&quot;: &quot;d i j s S l B w o f e C k K H x&quot;, &quot;strat&quot;: &quot;median&quot;}'>
+  <div class="ex-h"><span class="ex-n">7</span><div><div class="ex-q"><b>2c)</b> Pivote = <b>mediana</b> del primer, último y elemento medio.</div><div class="ex-src">Taller 3 · 2c</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div><h3 class="pf-h3">Ejercicio 3 · Radix Sort LSD con decimales</h3>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;radix&quot;, &quot;list&quot;: &quot;0.6647, 0.1835, 0.5049, 0.94, 0.9273, 0.6992, 0.2506, 0.0597, 0.627, 0.5139, 0.0761, 0.6, 0.3122&quot;}'>
+  <div class="ex-h"><span class="ex-n">8</span><div><div class="ex-q">Ordene con radix sort empezando por el dígito decimal <b>menos significativo</b> y escriba la lista después de cada dígito:<br><code>0.6647, 0.1835, 0.5049, 0.94, 0.9273, 0.6992, 0.2506, 0.0597, 0.627, 0.5139, 0.0761, 0.6, 0.3122</code></div><div class="ex-src">Taller 3 · 3</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div><h3 class="pf-h3">Ejercicio 4 · Bucket Sort por el primer decimal</h3>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;bucket&quot;, &quot;list&quot;: &quot;0.6647, 0.1835, 0.5049, 0.94, 0.9273, 0.6992, 0.2506, 0.0597, 0.627, 0.5139, 0.0761, 0.6, 0.3122&quot;, &quot;mode&quot;: &quot;digit&quot;}'>
+  <div class="ex-h"><span class="ex-n">9</span><div><div class="ex-q">Ordene los números del ejercicio 3 con bucket sort, con llave = dígito decimal <b>más significativo</b>. Escriba las 10 listas como filas, insertando de forma ordenada.</div><div class="ex-src">Taller 3 · 4</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+</section>
+        
+<section id="practica" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="pencil-line" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">08 · Para practicar</div><h2 class="pf-h2 mt-1">Ejercicios extra tipo parcial (con solución)</h2></div>
+  </div>
+  
+<div class="pf-prose"><p>Variantes de lo que suele aparecer: max-heap en vez de min-heap, insertar/eliminar, counting con letras, radix de palabras, bucket con n casilleros y tablas de PD. Algunos son clásicos del libro de Cormen (el de la clase).</p></div>
+<div class="cc-group-t">Montículos</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-build&quot;, &quot;list&quot;: &quot;5 12 3 9 20 7 15 1&quot;, &quot;type&quot;: &quot;max&quot;}'>
+  <div class="ex-h"><span class="ex-n">1</span><div><div class="ex-q">Construya un <b>max-heap</b> con <code>[5, 12, 3, 9, 20, 7, 15, 1]</code> y dibuje el árbol.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-sort&quot;, &quot;list&quot;: &quot;16 4 10 14 7 9 3 2 8 1&quot;, &quot;type&quot;: &quot;max&quot;}'>
+  <div class="ex-h"><span class="ex-n">2</span><div><div class="ex-q">Aplique <b>heapsort ascendente</b> (max-heap) a <code>[16, 4, 10, 14, 7, 9, 3, 2, 8, 1]</code>. Muestre el arreglo tras cada extracción.</div><div class="ex-src">Cormen 6.4-1</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-extract&quot;, &quot;list&quot;: &quot;90 70 80 40 60 50 30 10&quot;, &quot;type&quot;: &quot;max&quot;}'>
+  <div class="ex-h"><span class="ex-n">3</span><div><div class="ex-q">Del max-heap <code>[90, 70, 80, 40, 60, 50, 30, 10]</code> <b>elimine el máximo</b>.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-insert&quot;, &quot;list&quot;: &quot;90 70 80 40 60 50 30 10&quot;, &quot;key&quot;: &quot;85&quot;, &quot;type&quot;: &quot;max&quot;}'>
+  <div class="ex-h"><span class="ex-n">4</span><div><div class="ex-q">En el max-heap <code>[90, 70, 80, 40, 60, 50, 30, 10]</code> <b>inserte 85</b>.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-build&quot;, &quot;list&quot;: &quot;M O N T I C U L O&quot;, &quot;type&quot;: &quot;min&quot;}'>
+  <div class="ex-h"><span class="ex-n">5</span><div><div class="ex-q">Construya un <b>min-heap</b> con las letras <code>[M, O, N, T, I, C, U, L, O]</code> (hay letras repetidas).</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;heap-sort&quot;, &quot;list&quot;: &quot;7 2 9 4 1 8&quot;, &quot;type&quot;: &quot;min&quot;}'>
+  <div class="ex-h"><span class="ex-n">6</span><div><div class="ex-q">Ordene <b>descendentemente</b> con heapsort de min-heap: <code>[7, 2, 9, 4, 1, 8]</code>.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div><div class="cc-group-t mt-8">Counting, Radix y Bucket</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;counting&quot;, &quot;list&quot;: &quot;4 1 3 4 3 0 1 4 2&quot;}'>
+  <div class="ex-h"><span class="ex-n">7</span><div><div class="ex-q">Counting Sort de <code>[4, 1, 3, 4, 3, 0, 1, 4, 2]</code>: muestre C contado, C acumulado y la colocación.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;counting&quot;, &quot;list&quot;: &quot;c A b c a B b&quot;}'>
+  <div class="ex-h"><span class="ex-n">8</span><div><div class="ex-q">Counting Sort de las letras <code>[c, A, b, c, a, B, b]</code> (orden ASCII).</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;radix&quot;, &quot;list&quot;: &quot;170 45 75 90 802 24 2 66&quot;}'>
+  <div class="ex-h"><span class="ex-n">9</span><div><div class="ex-q">Radix LSD de <code>[170, 45, 75, 90, 802, 24, 2, 66]</code> mostrando cada pasada.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;radix&quot;, &quot;list&quot;: &quot;0.32 0.4517 0.0901 0.875 0.5 0.3121 0.0094&quot;}'>
+  <div class="ex-h"><span class="ex-n">10</span><div><div class="ex-q">Radix LSD de los decimales <code>[0.32, 0.4517, 0.0901, 0.875, 0.5, 0.3121, 0.0094]</code>.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;radix&quot;, &quot;list&quot;: &quot;COW DOG SEA RUG ROW MOB BOX TAB&quot;}'>
+  <div class="ex-h"><span class="ex-n">11</span><div><div class="ex-q">Radix de palabras <code>[COW, DOG, SEA, RUG, ROW, MOB, BOX, TAB]</code>.</div><div class="ex-src">Cormen 8.3-1</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;bucket&quot;, &quot;list&quot;: &quot;0.32 0.4517 0.0901 0.875 0.5 0.3121 0.0094&quot;, &quot;mode&quot;: &quot;digit&quot;}'>
+  <div class="ex-h"><span class="ex-n">12</span><div><div class="ex-q">Bucket Sort por el primer decimal de <code>[0.32, 0.4517, 0.0901, 0.875, 0.5, 0.3121, 0.0094]</code>.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;bucket&quot;, &quot;list&quot;: &quot;0.79 0.13 0.64 0.39 0.20 0.89 0.53 0.71 0.42&quot;, &quot;mode&quot;: &quot;n&quot;}'>
+  <div class="ex-h"><span class="ex-n">13</span><div><div class="ex-q">Bucket Sort con n casilleros (⌊n·x⌋) de <code>[0.79, 0.13, 0.64, 0.39, 0.20, 0.89, 0.53, 0.71, 0.42]</code>.</div><div class="ex-src">Cormen 8.4-1</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;quick&quot;, &quot;list&quot;: &quot;2 8 7 1 3 5 6 4&quot;, &quot;strat&quot;: &quot;median&quot;}'>
+  <div class="ex-h"><span class="ex-n">14</span><div><div class="ex-q">QuickSort con mediana de tres de <code>[2, 8, 7, 1, 3, 5, 6, 4]</code>.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div><div class="cc-group-t mt-8">Programación dinámica</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-coins-min&quot;, &quot;list&quot;: &quot;1 5 6 9&quot;, &quot;M&quot;: 11}'>
+  <div class="ex-h"><span class="ex-n">15</span><div><div class="ex-q">Mínimo de monedas para pagar <b>11</b> con <code>[1, 5, 6, 9]</code>. ¿Qué da el voraz?</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-coins-ways&quot;, &quot;list&quot;: &quot;2 3 5&quot;, &quot;M&quot;: 10}'>
+  <div class="ex-h"><span class="ex-n">16</span><div><div class="ex-q">¿De cuántas formas se pagan <b>10</b> con monedas <code>[2, 3, 5]</code>?</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-stairs&quot;, &quot;n&quot;: 7, &quot;list&quot;: &quot;1 2 3&quot;}'>
+  <div class="ex-h"><span class="ex-n">17</span><div><div class="ex-q">¿De cuántas formas se sube una escalera de <b>7</b> escalones con pasos de 1, 2 o 3?</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-robber&quot;, &quot;list&quot;: &quot;6 7 1 30 8 2 4&quot;}'>
+  <div class="ex-h"><span class="ex-n">18</span><div><div class="ex-q">Ladrón de casas con valores <code>[6, 7, 1, 30, 8, 2, 4]</code>.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-lis&quot;, &quot;list&quot;: &quot;3 1 8 2 5 7 4 6&quot;}'>
+  <div class="ex-h"><span class="ex-n">19</span><div><div class="ex-q">LIS de <code>[3, 1, 8, 2, 5, 7, 4, 6]</code> con dp y prev.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-kadane&quot;, &quot;list&quot;: &quot;2 -4 3 -1 5 -6 4&quot;}'>
+  <div class="ex-h"><span class="ex-n">20</span><div><div class="ex-q">Subarreglo de suma máxima de <code>[2, −4, 3, −1, 5, −6, 4]</code>.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-rod&quot;, &quot;list&quot;: &quot;2 5 7 8 10&quot;}'>
+  <div class="ex-h"><span class="ex-n">21</span><div><div class="ex-q">Corte de varilla de largo 5 con precios <code>[2, 5, 7, 8, 10]</code>.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-knap&quot;, &quot;items&quot;: &quot;10 5; 40 4; 30 6; 50 3&quot;, &quot;W&quot;: 10}'>
+  <div class="ex-h"><span class="ex-n">22</span><div><div class="ex-q">Mochila 0-1 con capacidad <b>10</b> y objetos (valor, peso): (10, 5), (40, 4), (30, 6), (50, 3).</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+<div class="ex" data-trace='{&quot;algo&quot;: &quot;dp-lcs&quot;, &quot;X&quot;: &quot;ALGORITMO&quot;, &quot;Y&quot;: &quot;LOGARITMO&quot;}'>
+  <div class="ex-h"><span class="ex-n">23</span><div><div class="ex-q">LCS entre <code>ALGORITMO</code> y <code>LOGARITMO</code>.</div></div></div>
+  <button class="tr-toggle" aria-expanded="false"><span>Ver solución paso a paso</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tr-out" hidden></div>
+</div>
+</section>
+        
+<section id="verificador" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="wand-2" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">09 · Herramienta</div><h2 class="pf-h2 mt-1">Verificador: escribe tu propio ejercicio y mira la solución</h2></div>
+  </div>
+  
+<div class="pf-prose"><p>Inventa ejercicios (o copia los del parcial de práctica), resuélvelos en papel y compáralos aquí. Acepta números, decimales o letras separados por espacio o coma.</p></div>
+<div id="verificador" class="mt-5">
+  <div class="vf-bar">
+    <label class="vf-field" style="flex:1 1 220px"><span>Ejercicio</span><select class="vf-algo"></select></label>
+    <div class="vf-fields"></div>
+    <button class="vf-go btn-eos px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2" style="height:42px"><i data-lucide="play" class="w-4 h-4"></i> Resolver</button>
+  </div>
+  <div class="vf-out mt-4"></div>
+</div>
+
+</section>
+        
+<section id="checklist" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="check-circle-2" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">10 · Última revisión</div><h2 class="pf-h2 mt-1">Checklist antes de entrar</h2></div>
+  </div>
+  
+<div class="grid md:grid-cols-2 gap-4">
+<div class="eos-mini p-5 rounded-2xl bg-[#11161D]/85 border border-[#D9B08C]/20"><div class="text-[#F3D5B5] font-bold mb-2">Teoría que debes poder decir</div><ul class="pf-li">
+<li>Hijos 2i+1, 2i+2; padre (i−1)//2; hojas desde n//2.</li>
+<li>Build-Heap O(n); heapify O(lg n); heapsort Θ(n lg n), in-place, no estable.</li>
+<li>Min-heap → heapsort descendente; max-heap → ascendente.</li>
+<li>Counting Θ(n+k), estable por recorrer al revés.</li>
+<li>Radix Θ(d(n+k)), LSD, necesita orden estable en cada pasada.</li>
+<li>Bucket Θ(n) promedio con datos uniformes, Θ(n²) peor caso.</li>
+<li>Cota Ω(n lg n) solo para algoritmos por comparación.</li>
+<li>PD: estado, recurrencia, base, orden, respuesta.</li>
+</ul></div>
+<div class="eos-mini p-5 rounded-2xl bg-[#11161D]/85 border border-[#D9B08C]/20"><div class="text-[#F3D5B5] font-bold mb-2">En Moodle</div><ul class="pf-li">
+<li>Lee la entrada exactamente como la dan: <code>input().split()</code>, <code>int(input())</code>…</li>
+<li>Nada de texto dentro de <code>input()</code>.</li>
+<li>Imprime sin corchetes: <code>" ".join(map(str, A))</code>.</li>
+<li>Sin imports: <code>float("inf")</code> para infinito, listas para colas.</li>
+<li>Prueba con el ejemplo del enunciado y con casos borde (un elemento, repetidos, negativos).</li>
+<li>Si VPL corta la última línea, el truco del ciclo de espera al final.</li>
+</ul></div>
+</div>
+<div class="pf-tip ok mt-5"><strong>¡Mucha suerte!</strong>Repasa también la página de <a class="underline" href="vpl-python.html">los 12 códigos</a> con animaciones (Heapsort, Counting, Mochila, LCS) y haz el <a class="underline" href="quiz.html">simulador</a> una última vez.</div>
+
+</section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#D9B08C]/15 bg-[#0D1218]/90 backdrop-blur-md py-10 text-center text-xs text-[#9BA6B5] relative z-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <span class="font-bold text-[#F2F0EC]">Portal de Algoritmos UNAL</span>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-[#D9B08C] font-semibold hover:underline">← Hub Principal</a>
+        <span>• Portal de aprendizaje UNAL</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    // índice lateral: resaltar la sección visible
+    (function () {
+      const links = [...document.querySelectorAll('.pf-toc a')];
+      const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)); } });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      secs.forEach(s => s && io.observe(s));
+    })();
+  </script>
+</body>
+</html>
