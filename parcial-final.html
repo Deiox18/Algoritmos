@@ -6,10 +6,10 @@
   <title>Parcial Final desde 0: Montículos, Ordenamiento Lineal y PD | Portal Algoritmos UNAL</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="assets/eos.css?v=20261215">
-  <link rel="stylesheet" href="assets/parcial.css?v=20261215">
-  <script defer src="assets/eos.js?v=20261215"></script>
-  <script defer src="assets/tracer.js?v=20261215"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261216">
+  <link rel="stylesheet" href="assets/parcial.css?v=20261216">
+  <script defer src="assets/eos.js?v=20261216"></script>
+  <script defer src="assets/tracer.js?v=20261216"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
     body { background-color: #11161D; color: #F2F0EC; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
@@ -47,13 +47,13 @@
         <span class="eos-pulse"></span> Parcial final • 3 laboratorios + 2 escritos • <span data-countdown="2026-12-16"></span>
       </span>
       <h1 class="text-4xl md:text-6xl font-black text-[#F2F0EC] leading-[1.05] mb-4">Todo para el parcial,<br><span class="text-[#D9B08C]">desde cero.</span></h1>
-      <p class="text-[#9BA6B5] text-sm md:text-base leading-relaxed">Montículos y Heapsort, Counting Sort estable, Radix y Bucket Sort, QuickSort con pivotes y Programación Dinámica. Teoría explicada desde 0, el <b class="text-[#F2F0EC]">Taller 3 resuelto paso a paso</b>, ejercicios extra con solución, <b class="text-[#F2F0EC]">48 códigos probados</b> para Moodle y un verificador para revisar tus respuestas.</p>
+      <p class="text-[#9BA6B5] text-sm md:text-base leading-relaxed">Montículos y Heapsort, Counting Sort estable, Radix y Bucket Sort, QuickSort con pivotes y Programación Dinámica. Teoría explicada desde 0, el <b class="text-[#F2F0EC]">Taller 3 resuelto paso a paso</b>, ejercicios extra con solución, <b class="text-[#F2F0EC]">50 códigos probados</b> para Moodle y un verificador para revisar tus respuestas.</p>
     </div>
 
     <div class="pf-layout">
       <nav class="pf-toc" aria-label="Contenido">
         <div class="pf-kicker mb-3 px-2">Contenido</div>
-        <a href="#formato"><span>00</span>Cómo es el parcial</a><a href="#monticulos"><span>01</span>Montículos y Heapsort</a><a href="#counting"><span>02</span>Counting Sort estable</a><a href="#radix"><span>03</span>Radix Sort</a><a href="#bucket"><span>04</span>Bucket Sort</a><a href="#quicksort"><span>05</span>QuickSort y pivotes</a><a href="#dinamica"><span>06</span>Programación dinámica</a><a href="#taller"><span>07</span>Taller 3 resuelto</a><a href="#practica"><span>08</span>Ejercicios extra</a><a href="#verificador"><span>09</span>Verificador</a><a href="#checklist"><span>10</span>Checklist final</a>
+        <a href="#formato"><span>00</span>Cómo es el parcial</a><a href="#labs"><span>★</span>Labs del profe <em class="pf-new">Nuevo</em></a><a href="#monticulos"><span>01</span>Montículos y Heapsort</a><a href="#counting"><span>02</span>Counting Sort estable</a><a href="#radix"><span>03</span>Radix Sort</a><a href="#bucket"><span>04</span>Bucket Sort</a><a href="#quicksort"><span>05</span>QuickSort y pivotes</a><a href="#dinamica"><span>06</span>Programación dinámica</a><a href="#taller"><span>07</span>Taller 3 resuelto</a><a href="#practica"><span>08</span>Ejercicios extra</a><a href="#verificador"><span>09</span>Verificador</a><a href="#checklist"><span>10</span>Checklist final</a>
       </nav>
       <div class="space-y-10 min-w-0">
         
@@ -83,6 +83,121 @@
 <li><span>DÍA 2 · TARDE</span>Simula el parcial: 3 códigos en Moodle sin mirar (usa las variaciones como enunciados) + 2 ejercicios escritos del bloque de práctica. Revisa con el verificador.</li>
 </ol></div>
 
+</section>
+        
+<section id="labs" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
+  <div class="flex items-start gap-4 mb-6">
+    <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center"><i data-lucide="flask-conical" class="w-6 h-6"></i></div>
+    <div><div class="pf-kicker">★ · Nuevo · Laboratorios de práctica del profe</div><h2 class="pf-h2 mt-1">Los 2 labs que puso el profe, resueltos</h2></div>
+  </div>
+  
+<div class="lab">
+  <div class="lab-h"><span class="ex-n">1</span><div><div class="lab-t">QuickSort híbrido con Selection Sort (subarreglos ≤ 7) <em class="pf-new">Nuevo</em></div><div class="ex-src">Laboratorio de práctica en Moodle</div></div></div>
+  <p class="pf-prose mt-3">Ordenar enteros con <b>QuickSort</b> (la <code>PARTITION</code> de Cormen, pivote = último) pero, cuando un subarreglo tiene <b>≤ 7 elementos</b>, ordenarlo con un <b>Selection Sort recursivo</b>: buscar el <b>mayor</b>, cambiarlo con el <b>último</b> y llamar de nuevo sin el último, hasta que queden 2.</p>
+  <h4 class="lab-sub">Lo que hay que entender</h4>
+  <ul class="pf-li"><li>La decisión va al <b>inicio</b> de quicksort: <code>if r − p + 1 &lt;= 7</code> → selection sort; si no → particionar, <b>imprimir el pivote</b> <code>A[q]</code> y llamar a la izquierda y luego a la derecha.</li><li>Selection sort <b>imprime el subarreglo ANTES</b> de buscar el mayor, y solo si tiene <b>≥ 2</b> elementos. Por eso un subarreglo de tamaño 0 o 1 no imprime nada (en el ejemplo 2 el lado izquierdo del pivote 1 está vacío).</li><li>Busca el <b>mayor</b> (no el menor) y lo manda al <b>final</b>: <code>A[m], A[r] = A[r], A[m]</code>, y llama con <code>r − 1</code>. Si el mayor ya está al final, se intercambia consigo mismo.</li><li>El orden de las líneas es el del recorrido: pivote → todo el lado izquierdo → todo el lado derecho → arreglo final.</li><li>Selection sort hace Θ(k²) comparaciones, pero con k ≤ 7 es muy poco; por eso se usa para los subarreglos pequeños (así funcionan los <i>sort</i> reales).</li></ul>
+  <div class="pf-tip"><strong>¿Ya estaba en la página?</strong><b>En parte.</b> La <code>partition</code> y el quicksort eran iguales a los de la sección 05, pero el cambio a <b>Selection Sort para subarreglos ≤ 7</b> y el formato de impresión <b>no estaban</b>. Ahora sí: este código y su tarjeta en la sección 05.</div>
+  <h4 class="lab-sub">Código completo (probado con los ejemplos del enunciado)</h4>
+  <pre class="lab-code"><code>def partition(A, p, r):
+    x = A[r]
+    i = p - 1
+    for j in range(p, r):
+        if A[j] &lt;= x:
+            i += 1
+            A[i], A[j] = A[j], A[i]
+    A[i + 1], A[r] = A[r], A[i + 1]
+    return i + 1
+
+def selection_sort(A, p, r):
+    if r - p + 1 &gt;= 2:
+        print(&quot; &quot;.join(map(str, A[p:r + 1])))   # subarreglo que se va a ordenar
+        m = p
+        for k in range(p + 1, r + 1):           # posicion del MAYOR
+            if A[k] &gt; A[m]:
+                m = k
+        A[m], A[r] = A[r], A[m]                 # el mayor va al final
+        selection_sort(A, p, r - 1)             # sin contar el ultimo
+
+def quicksort(A, p, r):
+    if r - p + 1 &lt;= 7:                          # subarreglo pequeno
+        selection_sort(A, p, r)
+    else:
+        q = partition(A, p, r)
+        print(A[q])                             # el pivote usado
+        quicksort(A, p, q - 1)
+        quicksort(A, q + 1, r)
+
+A = [int(x) for x in input().split()]
+quicksort(A, 0, len(A) - 1)
+print(&quot; &quot;.join(map(str, A)))
+espera = 0
+for _ in range(3000000):
+    espera += 1</code></pre>
+  <div class="cc-io"><div><span>Entrada · ejemplo 1</span><pre>7 -1 9 1 5 0 6 2 8 3 4</pre></div><div><span>Salida esperada (verificada)</span><pre>4
+-1 1 0 2 3
+-1 1 0 2
+-1 1 0
+-1 0
+6 7 8 5 9
+6 7 8 5
+6 7 5
+6 5
+-1 0 1 2 3 4 5 6 7 8 9</pre></div></div><div class="cc-io"><div><span>Entrada · ejemplo 2</span><pre>2 8 7 4 3 5 6 1</pre></div><div><span>Salida esperada (verificada)</span><pre>1
+8 7 4 3 5 6 2
+2 7 4 3 5 6
+2 6 4 3 5
+2 5 4 3
+2 3 4
+2 3
+1 2 3 4 5 6 7 8</pre></div></div><div class="cc-io"><div><span>Entrada · ejemplo 3</span><pre>43 39 1 11 6 48 33 3 16 20 4 29 44 31 24</pre></div><div><span>Salida esperada (verificada)</span><pre>24
+1 11 6 3 16 20 4
+1 11 6 3 16 4
+1 11 6 3 4
+1 4 6 3
+1 4 3
+1 3
+43 48 33 29 44 31 39
+43 39 33 29 44 31
+43 39 33 29 31
+31 39 33 29
+31 29 33
+31 29
+1 3 4 6 11 16 20 24 29 31 33 39 43 44 48</pre></div></div>
+  <a href="#code-lab_quick_selection" class="ex-golink inline-block mt-3">Ver también en la sección de códigos →</a>
+</div>
+<div class="lab">
+  <div class="lab-h"><span class="ex-n">2</span><div><div class="lab-t">Radix de cadenas en tiempo lineal (A–Z, misma longitud) <em class="pf-new">Nuevo</em></div><div class="ex-src">Laboratorio de práctica en Moodle</div></div></div>
+  <p class="pf-prose mt-3">Ordenar en orden lexicográfico cadenas <b>distintas, de la misma longitud</b> y solo con <b>letras MAYÚSCULAS</b>, usando <b>Radix Sort</b> desde el último símbolo hasta el primero, con un orden <b>estable</b> (Counting Sort) en cada posición. Se imprime la lista después de cada posición.</p>
+  <h4 class="lab-sub">Lo que hay que entender</h4>
+  <ul class="pf-li"><li>Una pasada por cada posición: <code>for pos in range(len(A[0]) − 1, −1, −1)</code> (de la última letra a la primera).</li><li>Como solo hay A–Z, la letra se vuelve un número 0..25 con <code>ord(c) − 65</code> (<code>ord('A') = 65</code>), y C tiene <b>26</b> casillas.</li><li>Es el Counting Sort estable de siempre: contar, acumular y colocar <b>de atrás hacia adelante</b>. Aquí primero se resta <code>C[d] −= 1</code> y luego <code>B[C[d]] = A[j]</code>, que es lo mismo que <code>B[C[d] − 1]</code> y después restar.</li><li>Hay que hacer <code>A = B</code> al terminar cada pasada, para que la siguiente parta del orden nuevo, y luego imprimir.</li><li>Tiempo Θ(d·(n + 26)): lineal en n si el largo d es fijo. El ciclo <code>espera</code> del final es el truco de VPL para que no se corte la salida.</li></ul>
+  <div class="pf-tip"><strong>¿Ya estaba en la página?</strong><b>Casi.</b> La sección 03 tenía <i>Radix de palabras</i> con casilleros de 256 y solo imprimía el resultado final. Este lab usa <b>Counting Sort con 26 casillas</b> e <b>imprime cada pasada</b>, así que lo agregué tal cual lo pide el enunciado (es el mismo <code>radix.py</code> del profe, con comentarios).</div>
+  <h4 class="lab-sub">Código completo (probado con los ejemplos del enunciado)</h4>
+  <pre class="lab-code"><code>A = input().split()
+n = len(A)
+for pos in range(len(A[0]) - 1, -1, -1):    # de la ultima letra a la primera
+    C = [0] * 26
+    for w in A:                             # 1. contar
+        C[ord(w[pos]) - 65] += 1
+    for d in range(1, 26):                  # 2. acumular
+        C[d] += C[d - 1]
+    B = [&quot;&quot;] * n
+    for j in range(n - 1, -1, -1):          # 3. colocar de atras hacia adelante (estable)
+        d = ord(A[j][pos]) - 65
+        C[d] -= 1
+        B[C[d]] = A[j]
+    A = B
+    print(&quot; &quot;.join(A))
+espera = 0
+for _ in range(3000000):
+    espera += 1</code></pre>
+  <div class="cc-io"><div><span>Entrada · ejemplo 1</span><pre>ABA BAA AAB BAB BBB BBA ABB AAA</pre></div><div><span>Salida esperada (verificada)</span><pre>ABA BAA BBA AAA AAB BAB BBB ABB
+BAA AAA AAB BAB ABA BBA BBB ABB
+AAA AAB ABA ABB BAA BAB BBA BBB</pre></div></div><div class="cc-io"><div><span>Entrada · ejemplo 2</span><pre>ZXYZ ZYXX XZYY ZYZX XZXY YZYZ</pre></div><div><span>Salida esperada (verificada)</span><pre>ZYXX ZYZX XZYY XZXY ZXYZ YZYZ
+ZYXX XZXY XZYY ZXYZ YZYZ ZYZX
+ZXYZ ZYXX ZYZX XZXY XZYY YZYZ
+XZXY XZYY YZYZ ZXYZ ZYXX ZYZX</pre></div></div>
+  <a href="#code-lab_radix_strings" class="ex-golink inline-block mt-3">Ver también en la sección de códigos →</a>
+</div>
 </section>
         
 <section id="monticulos" class="pf-sec ocean-card p-6 sm:p-8 md:p-10">
@@ -763,11 +878,39 @@ for v in range(k + 1):
 <ul class="pf-li">
 <li><b>Decimales en [0, 1)</b> (taller 3): igualar la cantidad de decimales y empezar por el último decimal.</li>
 <li><b>Palabras:</b> desde la última letra; si tienen distinto largo se rellenan con un carácter “menor que todo”.</li>
+<li><b>Solo mayúsculas, mismo largo</b> <em class="pf-new">Nuevo · Lab</em>: Counting Sort de 26 casillas con <code>ord(c) − 65</code>, imprimiendo cada pasada. <a class="ex-golink" href="#labs">Ver el lab resuelto →</a></li>
 <li><b>Otra base b:</b> el dígito es (x // exp) % b y exp se multiplica por b. Menos pasadas, casilleros más grandes.</li>
 <li><b>MSD</b> (más significativo primero): se reparte por el primer dígito y se ordena recursivamente cada casillero. Se parece al bucket sort por dígito del taller 4.</li>
 </ul>
 <div class="cc-group"><div class="cc-group-t">Códigos para el laboratorio (Moodle)</div>
-<details class="code-card" open id="code-radix_base">
+<details class="code-card" open id="code-lab_radix_strings">
+  <summary><span class="cc-tag new">Nuevo · Lab</span><span class="cc-t">LAB del profe: Radix de cadenas en tiempo lineal (A–Z, misma longitud)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Laboratorio “Ordenamiento de cadenas en tiempo lineal”. Todas las cadenas tienen el mismo largo y solo letras MAYÚSCULAS, así que el símbolo de la posición pos se convierte en 0..25 con ord(c) − 65 y se ordena con Counting Sort estable (26 casillas), desde la última posición hasta la primera. Imprime la lista después de cada posición.</p>
+    <pre><code>A = input().split()
+n = len(A)
+for pos in range(len(A[0]) - 1, -1, -1):    # de la ultima letra a la primera
+    C = [0] * 26
+    for w in A:                             # 1. contar
+        C[ord(w[pos]) - 65] += 1
+    for d in range(1, 26):                  # 2. acumular
+        C[d] += C[d - 1]
+    B = [&quot;&quot;] * n
+    for j in range(n - 1, -1, -1):          # 3. colocar de atras hacia adelante (estable)
+        d = ord(A[j][pos]) - 65
+        C[d] -= 1
+        B[C[d]] = A[j]
+    A = B
+    print(&quot; &quot;.join(A))
+espera = 0
+for _ in range(3000000):
+    espera += 1</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>ABA BAA AAB BAB BBB BBA ABB AAA</pre></div><div><span>Salida</span><pre>ABA BAA BBA AAA AAB BAB BBB ABB
+BAA AAA AAB BAB ABA BBA BBB ABB
+AAA AAB ABA ABB BAA BAB BBA BBB</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-radix_base">
   <summary><span class="cc-tag base">Base</span><span class="cc-t">Radix Sort LSD (enteros, base 10) con Counting Sort estable</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
   <div class="cc-body">
     <p class="cc-desc">El código base: ordena por unidades, luego decenas, luego centenas… usando Counting Sort estable sobre el dígito (A[j] // exp) % 10.</p>
@@ -1058,10 +1201,62 @@ print(&quot; &quot;.join(map(str, salida)))</code></pre>
 <li><b>a) Pivote = último</b>: la versión normal. Peor caso Θ(n²) si el arreglo ya está ordenado.</li>
 <li><b>b) Pivote = primero, enviado al final</b>: intercambiar A[p] ↔ A[r] y particionar normal.</li>
 <li><b>c) Mediana de tres</b>: mirar A[p], A[(p+r)//2] y A[r], tomar el valor del medio, mandarlo al final y particionar. Evita el peor caso con datos ordenados.</li>
+<li><b>Híbrido con Selection Sort</b> <em class="pf-new">Nuevo · Lab</em>: si el subarreglo tiene ≤ 7 elementos no se particiona, se ordena con selection sort recursivo (mayor al final). <a class="ex-golink" href="#labs">Ver el lab resuelto →</a></li>
 <li>En <b>ASCII</b> las mayúsculas van antes que las minúsculas: B &lt; C &lt; H &lt; K &lt; S &lt; d &lt; e …</li>
 </ul>
 <div class="cc-group"><div class="cc-group-t">Códigos (imprimen cada partición)</div>
-<details class="code-card" open id="code-quick_last">
+<details class="code-card" open id="code-lab_quick_selection">
+  <summary><span class="cc-tag new">Nuevo · Lab</span><span class="cc-t">LAB del profe: QuickSort híbrido con Selection Sort (subarreglos ≤ 7)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="cc-body">
+    <p class="cc-desc">Laboratorio “Ordenamiento híbrido quick-selection de enteros”. QuickSort normal (Lomuto) pero cuando el subarreglo tiene 7 elementos o menos se ordena con un Selection Sort RECURSIVO: busca el MAYOR, lo cambia con el último y se llama de nuevo sin el último, hasta que queden 2. Imprime cada pivote, cada subarreglo (de tamaño ≥ 2) que entra a selection sort y al final el arreglo ordenado.</p>
+    <pre><code>def partition(A, p, r):
+    x = A[r]
+    i = p - 1
+    for j in range(p, r):
+        if A[j] &lt;= x:
+            i += 1
+            A[i], A[j] = A[j], A[i]
+    A[i + 1], A[r] = A[r], A[i + 1]
+    return i + 1
+
+def selection_sort(A, p, r):
+    if r - p + 1 &gt;= 2:
+        print(&quot; &quot;.join(map(str, A[p:r + 1])))   # subarreglo que se va a ordenar
+        m = p
+        for k in range(p + 1, r + 1):           # posicion del MAYOR
+            if A[k] &gt; A[m]:
+                m = k
+        A[m], A[r] = A[r], A[m]                 # el mayor va al final
+        selection_sort(A, p, r - 1)             # sin contar el ultimo
+
+def quicksort(A, p, r):
+    if r - p + 1 &lt;= 7:                          # subarreglo pequeno
+        selection_sort(A, p, r)
+    else:
+        q = partition(A, p, r)
+        print(A[q])                             # el pivote usado
+        quicksort(A, p, q - 1)
+        quicksort(A, q + 1, r)
+
+A = [int(x) for x in input().split()]
+quicksort(A, 0, len(A) - 1)
+print(&quot; &quot;.join(map(str, A)))
+espera = 0
+for _ in range(3000000):
+    espera += 1</code></pre>
+    <div class="cc-io"><div><span>Entrada de ejemplo</span><pre>7 -1 9 1 5 0 6 2 8 3 4</pre></div><div><span>Salida</span><pre>4
+-1 1 0 2 3
+-1 1 0 2
+-1 1 0
+-1 0
+6 7 8 5 9
+6 7 8 5
+6 7 5
+6 5
+-1 0 1 2 3 4 5 6 7 8 9</pre></div></div>
+  </div>
+</details>
+<details class="code-card" id="code-quick_last">
   <summary><span class="cc-tag base">Base</span><span class="cc-t">QuickSort, pivote = último (imprime cada partición)</span><svg class="cc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
   <div class="cc-body">
     <p class="cc-desc">La versión de clase (Lomuto). Se imprime el pivote y el arreglo después de cada partición, que es justo lo que se escribe en el papel.</p>
@@ -2878,7 +3073,7 @@ LGRITMO</pre></div></div>
   </div>
   
 <div class="pf-prose"><p>Inventa ejercicios (o copia los del parcial de práctica), resuélvelos en papel y compáralos aquí. Acepta números, decimales o letras separados por espacio o coma.</p></div>
-<div id="verificador" class="mt-5">
+<div class="mt-5">
   <div class="vf-bar">
     <label class="vf-field" style="flex:1 1 220px"><span>Ejercicio</span><select class="vf-algo"></select></label>
     <div class="vf-fields"></div>
