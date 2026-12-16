@@ -335,6 +335,124 @@
     return { html: h };
   }
 
+
+  /* ------------------------------------------------------------ EXTRA (sección nueva) */
+  function heapCheck(A, type) {
+    const n = A.length, better = heapLess(type); let rows = '', ok = true;
+    for (let i = 0; i < Math.floor(n / 2); i++) {
+      [2 * i + 1, 2 * i + 2].forEach(h => {
+        if (h >= n) return;
+        const bad = better(A[h], A[i]);
+        if (bad) ok = false;
+        rows += `<tr><td class="mono">${i} → ${h}</td><td>padre <b>${esc(A[i])}</b>, hijo <b>${esc(A[h])}</b></td><td>${bad ? '<b style="color:#F5B5B5">VIOLA</b>' : 'cumple'}</td></tr>`;
+      });
+    }
+    const cls = {}; for (let i = 0; i < Math.floor(n / 2); i++) [2 * i + 1, 2 * i + 2].forEach(h => { if (h < n && better(A[h], A[i])) { cls[i] = 'hl'; cls[h] = 'hl'; } });
+    let h = step('Arreglo como árbol', arr(A, cls) + treeSVG(A, n, cls));
+    h += note(`Se revisa cada padre i &lt; n//2 = ${Math.floor(n / 2)} contra sus hijos 2i+1 y 2i+2. En un ${type === 'min' ? 'min' : 'max'}-heap ningún hijo puede ser ${cmpWord(type)} que su padre.`);
+    h += '<div class="tr-tw"><table class="tr-table"><thead><tr><th>padre → hijo</th><th>Valores</th><th>¿Cumple?</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    h += step('Respuesta', ok ? `<b>SÍ</b> es un montículo ${word(type)}.` : `<b>NO</b> es un montículo ${word(type)} (ver las parejas marcadas).`, 'ok');
+    return { html: h };
+  }
+
+  function heapHeapifyOne(A0, i0, type) {
+    const A = A0.slice(), better = heapLess(type);
+    let h = step(`Arreglo inicial (heapify en la posición ${i0})`, arr(A, { [i0]: 'hl' }) + treeSVG(A, A.length, { [i0]: 'hl' }));
+    const log = []; siftDown(A, A.length, i0, better, log);
+    h += note('El nodo baja intercambiándose con su hijo ' + cmpWord(type) + ' mientras haga falta:<br>' + (log.join('<br>') || '—'));
+    h += step('Después del heapify', arr(A) + treeSVG(A), 'ok');
+    return { A, html: h };
+  }
+
+  function heapInsertAll(L, type) {
+    const H = [], better = heapLess(type); let rows = '';
+    L.forEach(x => {
+      H.push(x); const log = []; siftUp(H, H.length - 1, better, log);
+      rows += `<tr><td class="mono">${esc(x)}</td><td>${log.filter(t => /sube/.test(t)).length ? log.filter(t => /sube/.test(t)).join('<br>') : 'se queda en la hoja'}</td><td>${lst(H)}</td></tr>`;
+    });
+    let h = note('Se empieza con el montículo vacío. Cada llave entra al <b>final</b> y <b>sube</b> mientras sea ' + cmpWord(type) + ' que su padre <code>(i − 1)//2</code>.');
+    h += '<div class="tr-tw"><table class="tr-table"><thead><tr><th>Llave</th><th>Subidas</th><th>Arreglo</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    h += step('Montículo final (compáralo con el de Build-Heap: puede ser distinto)', arr(H) + treeSVG(H), 'ok');
+    return { A: H, html: h };
+  }
+
+  function quickHoare(A0) {
+    const A = A0.slice(); let rows = '', cnt = 0;
+    const part = (p, r) => {
+      const x = A[p]; let i = p - 1, j = r + 1; const sw = [];
+      while (true) {
+        do j--; while (A[j] > x);
+        do i++; while (A[i] < x);
+        if (i < j) { sw.push(`${esc(A[i])}↔${esc(A[j])}`); [A[i], A[j]] = [A[j], A[i]]; } else return [j, x, sw];
+      }
+    };
+    const qs = (p, r) => {
+      if (p >= r) return;
+      const sub = A.slice(p, r + 1); const [q, x, sw] = part(p, r); cnt++;
+      const cls = {}; for (let t = 0; t < A.length; t++) cls[t] = t < p || t > r ? 'dim' : t <= q ? 'piv' : '';
+      rows += `<tr><td class="mono">${cnt}</td><td class="mono">[${p}..${r}]</td><td>${lst(sub)}</td><td>x = <b>${esc(x)}</b><br>${sw.length ? 'swaps: ' + sw.join(', ') : 'sin swaps'}<br>devuelve j = ${q}</td><td>${arr(A, cls)}</td></tr>`;
+      qs(p, q); qs(q + 1, r);
+    };
+    qs(0, A.length - 1);
+    let h = note('Partición de <b>Hoare</b>: x = A[p]. <code>j</code> baja hasta encontrar A[j] ≤ x, <code>i</code> sube hasta A[i] ≥ x; si i &lt; j se intercambian, si no se devuelve j. Luego se ordena [p..j] y [j+1..r] (morado = lado izquierdo).');
+    h += '<div class="tr-tw"><table class="tr-table tr-qs"><thead><tr><th>#</th><th>Rango</th><th>Subarreglo</th><th>Partición</th><th>Arreglo después</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    h += step('Resultado', arr(A), 'ok');
+    return { A, html: h };
+  }
+
+  function quickHybrid(A0, t, mode) {
+    const A = A0.slice(); const lines = []; let rows = '';
+    const part = (p, r) => { const pv = A[r]; let i = p - 1; for (let j = p; j < r; j++) if (A[j] <= pv) { i++; [A[i], A[j]] = [A[j], A[i]]; } [A[i + 1], A[r]] = [A[r], A[i + 1]]; return i + 1; };
+    const sel = (p, r) => { if (r - p + 1 >= 2) { lines.push(['selection', A.slice(p, r + 1)]); let m = p; for (let k = p + 1; k <= r; k++) if (A[k] > A[m]) m = k; [A[m], A[r]] = [A[r], A[m]]; sel(p, r - 1); } };
+    const ins = (p, r) => { if (r - p + 1 >= 2) lines.push(['insertion', A.slice(p, r + 1)]); for (let j = p + 1; j <= r; j++) { const k = A[j]; let i = j - 1; while (i >= p && A[i] > k) { A[i + 1] = A[i]; i--; } A[i + 1] = k; } };
+    const qs = (p, r) => { if (r - p + 1 <= t) { mode === 'insertion' ? ins(p, r) : sel(p, r); } else { const q = part(p, r); lines.push(['pivote', A[q]]); qs(p, q - 1); qs(q + 1, r); } };
+    qs(0, A.length - 1);
+    lines.forEach(([k, v]) => { rows += `<tr><td>${k === 'pivote' ? 'Pivote' : k === 'selection' ? 'Selection sort' : 'Insertion sort'}</td><td class="mono">${k === 'pivote' ? '<b>' + esc(v) + '</b>' : v.map(esc).join(' ')}</td></tr>`; });
+    let h = note(`Si el subarreglo tiene <b>≤ ${t}</b> elementos se ordena con <b>${mode === 'insertion' ? 'insertion sort' : 'selection sort recursivo (mayor al final)'}</b>; si no, se particiona (Lomuto) y se imprime el pivote. Cada fila es una línea que imprimiría el programa del lab.`);
+    h += '<div class="tr-tw"><table class="tr-table"><thead><tr><th>Qué pasa</th><th>Línea impresa</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    h += step('Última línea: arreglo ordenado', arr(A), 'ok');
+    return { A, html: h };
+  }
+
+  function quickSelectTrace(A0, k) {
+    const A = A0.slice(); let p = 0, r = A.length - 1, rows = '', ans = null; const kk = k - 1;
+    while (ans === null) {
+      if (p === r) { ans = A[p]; rows += `<tr><td class="mono">[${p}..${r}]</td><td colspan="2">Un solo elemento: es la respuesta.</td></tr>`; break; }
+      const pv = A[r]; let i = p - 1; for (let j = p; j < r; j++) if (A[j] <= pv) { i++; [A[i], A[j]] = [A[j], A[i]]; } [A[i + 1], A[r]] = [A[r], A[i + 1]]; const q = i + 1;
+      const cls = {}; for (let t = 0; t < A.length; t++) cls[t] = t < p || t > r ? 'dim' : t === q ? 'piv' : '';
+      const dec = kk === q ? '¡q = k − 1! encontrado' : kk < q ? `k − 1 = ${kk} &lt; ${q}: sigo a la IZQUIERDA` : `k − 1 = ${kk} &gt; ${q}: sigo a la DERECHA`;
+      rows += `<tr><td class="mono">[${p}..${r}]</td><td>pivote <b>${esc(pv)}</b> → pos ${q}<br>${dec}</td><td>${arr(A, cls)}</td></tr>`;
+      if (kk === q) ans = A[q]; else if (kk < q) r = q - 1; else p = q + 1;
+    }
+    let h = note(`Buscamos el <b>${k}º menor</b> = la posición <b>${kk}</b> del arreglo ordenado. Se particiona y solo se sigue por el lado donde cae esa posición.`);
+    h += '<div class="tr-tw"><table class="tr-table tr-qs"><thead><tr><th>Rango</th><th>Decisión</th><th>Arreglo</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    h += step('Respuesta', `El ${k}º menor es <b>${esc(ans)}</b>`, 'ok');
+    return { html: h };
+  }
+
+  function dpMCM(p) {
+    const n = p.length - 1, m = Array.from({ length: n + 1 }, () => new Array(n + 1).fill('')), s = Array.from({ length: n + 1 }, () => new Array(n + 1).fill(''));
+    for (let i = 1; i <= n; i++) m[i][i] = 0;
+    for (let L = 2; L <= n; L++) for (let i = 1; i <= n - L + 1; i++) { const j = i + L - 1; m[i][j] = INF; for (let k = i; k < j; k++) { const q = m[i][k] + m[k + 1][j] + p[i - 1] * p[k] * p[j]; if (q < m[i][j]) { m[i][j] = q; s[i][j] = k; } } }
+    const par = (i, j) => i === j ? 'A' + i : '(' + par(i, s[i][j]) + par(s[i][j] + 1, j) + ')';
+    const sub = a => a.slice(1).map(r => r.slice(1));
+    const hdr = Array.from({ length: n }, (_, i) => 'j=' + (i + 1)), rh = Array.from({ length: n }, (_, i) => 'i=' + (i + 1));
+    let h = note(`Matrices A<sub>i</sub> de tamaño p<sub>i−1</sub> × p<sub>i</sub> con p = ⟨${p.join(', ')}⟩. <code>m[i][j] = min<sub>k</sub> (m[i][k] + m[k+1][j] + p<sub>i−1</sub>·p<sub>k</sub>·p<sub>j</sub>)</code>, llenando por largo de cadena (diagonales). <code>s[i][j]</code> = mejor k.`);
+    h += step('Tabla m', table(rh, hdr, sub(m), { ['0,' + (n - 1)]: 'ok' }, ''));
+    h += step('Tabla s', table(rh, hdr, sub(s), {}, ''));
+    h += step('Respuesta', `<b>${m[1][n]}</b> multiplicaciones escalares con <code>${par(1, n)}</code>`, 'ok');
+    return { html: h };
+  }
+
+  function dpEdit(X, Y) {
+    const n = X.length, m = Y.length, dp = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) dp[i][j] = X[i - 1] === Y[j - 1] ? dp[i - 1][j - 1] : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+    let h = note('<code>dp[i][j]</code> = operaciones para convertir los primeros i de X en los primeros j de Y. Iguales: diagonal. Distintos: 1 + min(arriba = borrar, izquierda = insertar, diagonal = reemplazar).');
+    h += table(['∅'].concat(X.split('')), ['∅'].concat(Y.split('')), dp, { [n + ',' + m]: 'ok' }, 'X \\ Y');
+    h += step('Respuesta', `Distancia de edición = <b>${dp[n][m]}</b>`, 'ok');
+    return { html: h };
+  }
+
   /* ------------------------------------------------------------ despachador */
   function run(cfg) {
     const L = cfg.list != null ? parseList(cfg.list) : null;
@@ -362,6 +480,14 @@
       case 'dp-robber': return dpLinear('robber', L.vals);
       case 'dp-kadane': return dpLinear('kadane', L.vals);
       case 'dp-mincost': return dpLinear('mincost', L.vals);
+      case 'heap-check': return heapCheck(L.vals, cfg.type || 'max');
+      case 'heap-heapify': return heapHeapifyOne(L.vals, +cfg.i, cfg.type || 'max');
+      case 'heap-insert-all': return heapInsertAll(L.vals, cfg.type || 'min');
+      case 'quick-hoare': return quickHoare(L.vals);
+      case 'quick-hybrid': return quickHybrid(L.vals, +cfg.t || 7, cfg.mode || 'selection');
+      case 'quickselect': return quickSelectTrace(L.vals, +cfg.k);
+      case 'dp-mcm': return dpMCM(L.vals);
+      case 'dp-edit': return dpEdit(String(cfg.X).trim(), String(cfg.Y).trim());
       case 'dp-stairs': return dpStairs(+cfg.n, parseList(cfg.list).vals);
     }
     throw new Error('algoritmo desconocido ' + cfg.algo);
@@ -394,6 +520,14 @@
     'radix': { label: 'Radix LSD', fields: [['list', 'Lista (enteros, decimales o palabras)', '170 45 75 90 802 24 2 66']] },
     'bucket': { label: 'Bucket Sort', fields: [['list', 'Decimales en [0, 1)', '0.78 0.17 0.39 0.26 0.72 0.94 0.21 0.12 0.23 0.68'], ['mode', 'Casillero', 'digit', ['digit', 'n']]] },
     'quick': { label: 'QuickSort', fields: [['list', 'Lista', 'd i j s S l B w o f e C k K H x'], ['strat', 'Pivote', 'last', ['last', 'first', 'median']]] },
+    'heap-check': { label: '¿Es montículo?', fields: [['list', 'Arreglo', '33 19 20 15 13 10 2 13 16 12'], ['type', 'Tipo', 'max', ['max', 'min']]] },
+    'heap-heapify': { label: 'Un solo heapify(i)', fields: [['list', 'Arreglo', '27 17 3 16 13 10 1 5 7 12 4 8 9 0'], ['i', 'Posición i (desde 0)', '2'], ['type', 'Tipo', 'max', ['max', 'min']]] },
+    'heap-insert-all': { label: 'Montículo insertando una por una', fields: [['list', 'Llaves', 'Q H X J W S U C R P V E M'], ['type', 'Tipo', 'min', ['min', 'max']]] },
+    'quick-hoare': { label: 'QuickSort (Hoare)', fields: [['list', 'Lista', '13 19 9 5 12 8 7 4 11 2 6 21']] },
+    'quick-hybrid': { label: 'QuickSort híbrido', fields: [['list', 'Lista', '7 -1 9 1 5 0 6 2 8 3 4'], ['t', 'Tamaño máximo', '7'], ['mode', 'Ordenar pequeños con', 'selection', ['selection', 'insertion']]] },
+    'quickselect': { label: 'Quickselect (k-ésimo menor)', fields: [['list', 'Lista', '7 10 4 3 20 15 8 1 12'], ['k', 'k', '5']] },
+    'dp-mcm': { label: 'PD: cadena de matrices', fields: [['list', 'Dimensiones p0 … pn', '5 10 3 12 5 50 6']] },
+    'dp-edit': { label: 'PD: distancia de edición', fields: [['X', 'Cadena X', 'SABADO'], ['Y', 'Cadena Y', 'DOMINGO']] },
     'dp-coins-min': { label: 'PD: mínimo de monedas', fields: [['list', 'Monedas', '1 3 4'], ['M', 'Monto', '10']] },
     'dp-coins-ways': { label: 'PD: formas de pagar', fields: [['list', 'Monedas', '1 2 5'], ['M', 'Monto', '8']] },
     'dp-stairs': { label: 'PD: escaleras', fields: [['n', 'Escalones', '6'], ['list', 'Pasos permitidos', '1 2']] },
@@ -405,7 +539,7 @@
     'dp-knap': { label: 'PD: mochila 0-1', fields: [['items', 'Objetos "valor peso; …"', '3 2; 4 3; 5 4; 6 5'], ['W', 'Capacidad', '5']] },
     'dp-lcs': { label: 'PD: LCS', fields: [['X', 'Cadena X', 'ABCBDAB'], ['Y', 'Cadena Y', 'BDCABA']] }
   };
-  const OPT_LABEL = { min: 'mínimo', max: 'máximo', digit: 'primer decimal (10 casilleros)', n: '⌊n·x⌋ (n casilleros)', last: 'último', first: 'primero → final', median: 'mediana de tres' };
+  const OPT_LABEL = { min: 'mínimo', max: 'máximo', digit: 'primer decimal (10 casilleros)', n: '⌊n·x⌋ (n casilleros)', last: 'último', first: 'primero → final', median: 'mediana de tres', selection: 'selection sort', insertion: 'insertion sort' };
 
   function mountVerifier() {
     const root = document.getElementById('verificador');
