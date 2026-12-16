@@ -4,16 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grafos: BFS, DFS y Topológico | Portal Algoritmos UNAL</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/tw.css?v=20261218">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="assets/eos.css?v=20261214">
-  <script defer src="assets/eos.js?v=20261214"></script>
+  <script src="assets/icons.js?v=20261218"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261218">
+  <script defer src="assets/eos.js?v=20261218"></script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
     body {
       background-color: #11161D;
       color: #F2F0EC;
@@ -59,7 +61,7 @@
       </nav>
 
       <a href="quiz.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-[#D9B08C]/12 text-[#D9B08C] hover:bg-[#D9B08C]/25 transition border border-[#D9B08C]/20 flex items-center gap-1.5">
-        <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#D9B08C]"></i> Probar Quiz
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-help-circle w-3.5 h-3.5 text-[#D9B08C]"><circle cx="12" cy="12" r="10" /><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></svg> Probar Quiz
       </a>
     </div>
   </header>
@@ -111,10 +113,10 @@ M[u][v] = 1</code></pre>
     <section id="bfs" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
         <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
-          <i data-lucide="waves" class="w-6 h-6"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-waves w-6 h-6"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /></svg>
         </div>
         <div>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">2. Búsqueda en Amplitud (BFS) &amp; Componentes Conexas</h2> <a href="vpl-python.html#bfs" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">2. Búsqueda en Amplitud (BFS) &amp; Componentes Conexas</h2> <a href="vpl-python.html#bfs" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-play-circle w-3.5 h-3.5"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg> Ver animación</a>
           <span class="text-xs text-[#9BA6B5] font-mono">Complejidad: \(O(V + E)\) usando Cola (FIFO)</span>
         </div>
       </div>
@@ -158,10 +160,10 @@ M[u][v] = 1</code></pre>
     <section id="dfs" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
         <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
-          <i data-lucide="git-commit" class="w-6 h-6"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-git-commit w-6 h-6"><circle cx="12" cy="12" r="3" /><line x1="3" x2="9" y1="12" y2="12" /><line x1="15" x2="21" y1="12" y2="12" /></svg>
         </div>
         <div>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">3. DFS, Ordenamiento Topológico y Componentes Fuertemente Conexas</h2> <a href="vpl-python.html#dfs_topo" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">3. DFS, Ordenamiento Topológico y Componentes Fuertemente Conexas</h2> <a href="vpl-python.html#dfs_topo" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-play-circle w-3.5 h-3.5"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg> Ver animación</a>
           <span class="text-xs text-[#9BA6B5] font-mono">Complejidad: \(O(V + E)\) usando Pila / Recursión (LIFO)</span>
         </div>
       </div>
@@ -188,7 +190,7 @@ M[u][v] = 1</code></pre>
     <section id="kosaraju" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
         <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
-          <i data-lucide="git-merge" class="w-6 h-6"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-git-merge w-6 h-6"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M6 21V9a9 9 0 0 0 9 9" /></svg>
         </div>
         <div>
           <h2 class="text-2xl font-bold text-[#F2F0EC]">4. Código en papel: DFS con tiempos y Kosaraju (CFC)</h2>

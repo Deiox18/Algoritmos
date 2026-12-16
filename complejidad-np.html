@@ -4,16 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Complejidad P, NP y NP-Completo | Portal Algoritmos UNAL</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/tw.css?v=20261218">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="assets/eos.css?v=20261214">
-  <script defer src="assets/eos.js?v=20261214"></script>
+  <script src="assets/icons.js?v=20261218"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261218">
+  <script defer src="assets/eos.js?v=20261218"></script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
     body {
       background-color: #11161D;
       color: #F2F0EC;
@@ -60,7 +62,7 @@
       </nav>
 
       <a href="quiz.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-[#D9B08C]/12 text-[#D9B08C] hover:bg-[#D9B08C]/25 transition border border-[#D9B08C]/20 flex items-center gap-1.5">
-        <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#D9B08C]"></i> Probar Quiz
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-help-circle w-3.5 h-3.5 text-[#D9B08C]"><circle cx="12" cy="12" r="10" /><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></svg> Probar Quiz
       </a>
     </div>
   </header>
@@ -131,7 +133,7 @@
     <section id="reducciones" class="ocean-card p-8 md:p-10 mb-16 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
         <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
-          <i data-lucide="arrow-right-left" class="w-6 h-6"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right-left w-6 h-6"><path d="m16 3 4 4-4 4" /><path d="M20 7H4" /><path d="m8 21-4-4 4-4" /><path d="M4 17h16" /></svg>
         </div>
         <div>
           <h2 class="text-2xl font-bold text-[#F2F0EC]">¿Cómo funciona una Reducción Polinomial (\(A \le_p B\))?</h2>

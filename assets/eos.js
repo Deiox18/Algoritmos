@@ -100,7 +100,7 @@
       ticking = false;
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
+    requestAnimationFrame(update);
   }
 
   /* ---------------- Revelado al hacer scroll ---------------- */
@@ -116,12 +116,14 @@
         if (e.isIntersecting) { e.target.classList.add('eos-in'); io.unobserve(e.target); }
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
-    targets.forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.top < innerHeight * 0.96) return; // ya visible: no lo escondas
-      if (r.height > innerHeight * 1.5) return; // bloques muy altos: sin animación (evita que queden ocultos)
-      const sibs = Array.from(el.parentElement ? el.parentElement.children : []);
-      const i = Math.max(0, sibs.indexOf(el));
+    const vh = innerHeight;
+    const rects = Array.from(targets, el => el.getBoundingClientRect());   // solo lecturas
+    targets.forEach((el, k) => {                                          // solo escrituras
+      const r = rects[k];
+      if (r.top < vh * 0.96) return; // ya visible: no lo escondas
+      if (r.height > vh * 1.5) return; // bloques muy altos: sin animación
+      const sibs = el.parentElement ? el.parentElement.children : [];
+      const i = Math.max(0, Array.prototype.indexOf.call(sibs, el));
       el.style.setProperty('--eos-delay', Math.min(i, 6) * 70 + 'ms');
       el.classList.add('eos-reveal');
       io.observe(el);
@@ -229,17 +231,25 @@
 
   /* ---------------- Bloques de código: resaltado + botón copiar ---------------- */
   function setupCode() {
+    const paint = code => {
+      if (code.dataset.hl) return;
+      code.dataset.hl = '1';
+      const text = code.textContent;
+      if (/\b(def|for|while|if|return|print)\b|=/.test(text)) code.innerHTML = highlightPython(text);
+    };
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { paint(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '800px 0px' }) : null;
     document.querySelectorAll('pre > code').forEach(code => {
       if (code.id === 'codeDisplay' || code.closest('.viz-root')) return;
       const pre = code.parentElement;
-      const text = code.textContent;
-      if (/\b(def|for|while|if|return|print)\b|=/.test(text)) code.innerHTML = highlightPython(text);
       const b = document.createElement('button');
       b.className = 'eos-copy';
       b.type = 'button';
       b.textContent = 'Copiar';
-      b.addEventListener('click', () => copyText(text, b));
+      b.addEventListener('click', () => copyText(code.textContent, b));
       pre.appendChild(b);
+      if (io) io.observe(code); else paint(code);
     });
   }
 

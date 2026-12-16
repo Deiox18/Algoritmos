@@ -4,16 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Heaps, QuickSort y Lineales | Portal Algoritmos UNAL</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/tw.css?v=20261218">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="assets/eos.css?v=20261214">
-  <script defer src="assets/eos.js?v=20261214"></script>
+  <script src="assets/icons.js?v=20261218"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261218">
+  <script defer src="assets/eos.js?v=20261218"></script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
     body {
       background-color: #11161D;
       color: #F2F0EC;
@@ -59,7 +61,7 @@
       </nav>
 
       <a href="quiz.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 bg-[#D9B08C]/12 text-[#D9B08C] hover:bg-[#D9B08C]/25 transition border border-[#D9B08C]/20 flex items-center gap-1.5">
-        <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#D9B08C]"></i> Probar Quiz
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-help-circle w-3.5 h-3.5 text-[#D9B08C]"><circle cx="12" cy="12" r="10" /><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></svg> Probar Quiz
       </a>
     </div>
   </header>
@@ -83,7 +85,7 @@
     <section id="heaps" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
         <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
-          <i data-lucide="git-branch" class="w-6 h-6"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-git-branch w-6 h-6"><path d="M15 6a9 9 0 0 0-9 9V3" /><circle cx="18" cy="6" r="3" /><circle cx="6" cy="18" r="3" /></svg>
         </div>
         <div>
           <h2 class="text-2xl font-bold text-[#F2F0EC]">1.4 Montículos (Heaps) &amp; Colas de Prioridad</h2>
@@ -103,7 +105,7 @@
         </div>
 
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <strong class="text-[#D9B08C] text-sm block mb-2">Complejidades de Heapsort y Cola de Prioridad</strong> <a href="vpl-python.html#heapsort" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Complejidades de Heapsort y Cola de Prioridad</strong> <a href="vpl-python.html#heapsort" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-play-circle w-3.5 h-3.5"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg> Ver animación</a>
           <ul class="space-y-1.5 leading-relaxed">
             <li>• <strong>MAX-HEAPIFY:</strong> \(O(\lg n)\) — baja un elemento mal ubicado hasta su lugar.</li>
             <li>• <strong>BUILD-MAX-HEAP:</strong> \(O(n)\) lineal — construye el heap desde <code>n//2 - 1</code> hasta <code>0</code>.</li>
@@ -144,10 +146,10 @@ def insertar_heap(A, clave):
     <section id="quicksort" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
         <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
-          <i data-lucide="split" class="w-6 h-6"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-split w-6 h-6"><path d="M16 3h5v5" /><path d="M8 3H3v5" /><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" /><path d="m15 9 6-6" /></svg>
         </div>
         <div>
-          <h2 class="text-2xl font-bold text-[#F2F0EC]">QuickSort: Pivoteo Determinista vs Aleatorio</h2> <a href="vpl-python.html#quicksort" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
+          <h2 class="text-2xl font-bold text-[#F2F0EC]">QuickSort: Pivoteo Determinista vs Aleatorio</h2> <a href="vpl-python.html#quicksort" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-play-circle w-3.5 h-3.5"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg> Ver animación</a>
           <span class="text-xs text-[#9BA6B5] font-mono">Divide y Vencerás donde el trabajo pesado ocurre en la partición</span>
         </div>
       </div>
@@ -176,7 +178,7 @@ def insertar_heap(A, clave):
     <section id="lineales" class="ocean-card p-8 md:p-10 mb-14 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
         <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 text-[#D9B08C] flex items-center justify-center">
-          <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-bar-chart-3 w-6 h-6"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>
         </div>
         <div>
           <h2 class="text-2xl font-bold text-[#F2F0EC]">1.5 Ordenamiento en Tiempo Lineal</h2>
@@ -191,7 +193,7 @@ def insertar_heap(A, clave):
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#9BA6B5]">
         <div class="p-5 rounded-xl bg-[#11161D]/85 border border-[#D9B08C]/15">
-          <strong class="text-[#D9B08C] text-sm block mb-2">Counting Sort</strong> <a href="vpl-python.html#counting" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Ver animación</a>
+          <strong class="text-[#D9B08C] text-sm block mb-2">Counting Sort</strong> <a href="vpl-python.html#counting" class="eos-anim-link inline-flex items-center gap-1.5 mt-1 mb-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D9B08C]/12 border border-[#D9B08C]/35 text-[#F3D5B5] hover:bg-[#D9B08C] hover:text-[#11161D] transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-play-circle w-3.5 h-3.5"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg> Ver animación</a>
           <p class="mb-2"><strong>Complejidad:</strong> \(\Theta(n + k)\) donde \(k = \max(A)\).</p>
           <p class="leading-relaxed">Solo sirve para enteros en un rango pequeño \([0..k]\). Es <strong>estable</strong> porque llena el arreglo de salida de atrás hacia adelante.</p>
         </div>

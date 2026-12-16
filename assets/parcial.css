@@ -172,9 +172,7 @@
 .ex-code .cc-io pre { max-height: 320px; overflow: auto; }
 .code-card { scroll-margin-top: 96px; }
 /* ---- etiqueta Nuevo y labs del profe ---- */
-.pf-new { display: inline-block; font: 800 9px 'JetBrains Mono', monospace; font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: #11161D; background: #7FD1AE; padding: 2px 7px; border-radius: 999px; vertical-align: middle; margin-left: 4px; box-shadow: 0 0 0 0 rgba(127,209,174,.6); animation: pf-ping 2.4s ease-out infinite; }
-@keyframes pf-ping { 0% { box-shadow: 0 0 0 0 rgba(127,209,174,.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(127,209,174,0); } }
-@media (prefers-reduced-motion: reduce) { .pf-new { animation: none; } }
+.pf-new { display: inline-block; font: 800 9px 'JetBrains Mono', monospace; font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: #11161D; background: #7FD1AE; padding: 2px 7px; border-radius: 999px; vertical-align: middle; margin-left: 4px; }
 .pf-toc a .pf-new { font-size: 8px; padding: 1px 5px; }
 .code-card .cc-tag.new { color: #11161D; background: #7FD1AE; border-color: transparent; }
 #labs { border-color: rgba(127,209,174,.4); box-shadow: 0 0 0 1px rgba(127,209,174,.12), 0 20px 50px -24px rgba(127,209,174,.25); }

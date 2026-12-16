@@ -4,19 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal de Algoritmos UNAL | Parcial 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/tw.css?v=20261218">
   <!-- KaTeX -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="assets/eos.css?v=20261214">
-  <script defer src="assets/eos.js?v=20261214"></script>
+  <script src="assets/icons.js?v=20261218"></script>
+  <link rel="stylesheet" href="assets/eos.css?v=20261218">
+  <script defer src="assets/eos.js?v=20261218"></script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
     
     :root {
       --eos-bg: #11161D;
@@ -95,7 +97,7 @@
 
       <div class="flex items-center shrink-0">
         <a href="quiz.html" class="px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold btn-eos active:scale-95 flex items-center gap-1.5 whitespace-nowrap">
-          <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-help-circle w-3.5 h-3.5 shrink-0"><circle cx="12" cy="12" r="10" /><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></svg>
           <span class="hidden sm:inline">Simulador Parcial 3</span>
           <span class="sm:hidden">Simulador</span>
         </a>
@@ -133,7 +135,7 @@
         <div class="flex flex-wrap items-center gap-6">
           <a href="#modulos" class="inline-flex items-center gap-4 group">
             <span class="w-12 h-12 rounded-full border border-white/30 group-hover:border-[#D9B08C] group-hover:bg-[#D9B08C]/10 flex items-center justify-center transition-all">
-              <i data-lucide="arrow-right" class="w-4 h-4 text-[#F2F0EC] group-hover:text-[#D9B08C] group-hover:translate-x-0.5 transition-all"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4 text-[#F2F0EC] group-hover:text-[#D9B08C] group-hover:translate-x-0.5 transition-all"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
             </span>
             <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F2F0EC] group-hover:text-[#D9B08C] transition-colors">
               Explorar Módulos
@@ -141,10 +143,10 @@
           </a>
 
           <a href="parcial-final.html" class="px-5 py-2.5 rounded-full text-xs font-bold btn-eos flex items-center gap-2">
-            <i data-lucide="graduation-cap" class="w-4 h-4"></i> Parcial final desde 0
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-graduation-cap w-4 h-4"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg> Parcial final desde 0
           </a>
           <a href="vpl-python.html" class="px-5 py-2.5 rounded-full text-xs font-bold border border-[#D9B08C]/40 text-[#F3D5B5] hover:bg-[#D9B08C]/10 transition flex items-center gap-2">
-            <i data-lucide="terminal" class="w-4 h-4"></i> Los 12 códigos
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-terminal w-4 h-4"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></svg> Los 12 códigos
           </a>
         </div>
       </div>
@@ -176,14 +178,14 @@
     <!-- PARCIAL FINAL DESTACADO -->
     <a href="parcial-final.html" class="eos-card p-7 md:p-9 mb-10 flex flex-col md:flex-row md:items-center gap-6 group border-[#D9B08C]/50 bg-gradient-to-br from-[#D9B08C]/12 via-[#18202B] to-[#18202B]">
       <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#D9B08C] text-[#11161D] flex items-center justify-center group-hover:scale-105 transition-transform">
-        <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-graduation-cap w-8 h-8"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg>
       </div>
       <div class="flex-1 min-w-0">
         <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D9B08C] mb-1 flex items-center gap-2"><span class="eos-pulse"></span> Nuevo · Parcial final · <span data-countdown="2026-12-16"></span></div>
         <h2 class="text-2xl md:text-3xl font-extrabold text-[#F2F0EC] group-hover:text-[#F3D5B5] transition-colors">Todo para el parcial, desde cero</h2>
         <p class="text-[#9BA6B5] text-sm mt-2 leading-relaxed">Montículos y Heapsort, Counting Sort estable, Radix, Bucket, QuickSort con pivotes y Programación Dinámica. <b class="text-[#F2F0EC]">Taller 3 resuelto paso a paso</b>, ejercicios extra, códigos base + variaciones para Moodle y un verificador.</p>
       </div>
-      <span class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full btn-eos text-xs font-bold">Empezar <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i></span>
+      <span class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full btn-eos text-xs font-bold">Empezar <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4 group-hover:translate-x-0.5 transition-transform"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
     </a>
 
     <!-- BENTO GRID MODULAR -->
@@ -194,7 +196,7 @@
         <div>
           <div class="flex items-start justify-between mb-6">
             <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/15 border border-[#D9B08C]/35 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-              <i data-lucide="terminal" class="w-7 h-7"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-terminal w-7 h-7"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></svg>
             </div>
             <span class="px-3 py-1 rounded-full bg-[#D9B08C]/15 border border-[#D9B08C]/30 text-[#F3D5B5] text-[10px] font-mono font-bold uppercase tracking-wider">
               Prioridad Papel &amp; VPL
@@ -217,7 +219,7 @@
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
           <span>Abrir guía paso a paso de los 12 códigos →</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </div>
       </a>
 
@@ -226,7 +228,7 @@
         <div>
           <div class="flex items-start justify-between mb-6">
             <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-              <i data-lucide="layers" class="w-7 h-7"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-layers w-7 h-7"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>
             </div>
             <span class="text-[10px] font-mono text-[#9BA6B5] uppercase">1.4 &amp; 1.5</span>
           </div>
@@ -241,7 +243,7 @@
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
           <span>Estudiar ordenamientos y trazas →</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </div>
       </a>
 
@@ -250,7 +252,7 @@
         <div>
           <div class="flex items-start justify-between mb-6">
             <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-              <i data-lucide="share-2" class="w-7 h-7"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-share-2 w-7 h-7"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>
             </div>
             <span class="text-[10px] font-mono text-[#9BA6B5] uppercase">Unidad 1.6</span>
           </div>
@@ -265,7 +267,7 @@
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
           <span>Dominar grafos y sus códigos →</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </div>
       </a>
 
@@ -274,7 +276,7 @@
         <div>
           <div class="flex items-start justify-between mb-6">
             <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-              <i data-lucide="zap" class="w-7 h-7"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-zap w-7 h-7"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>
             </div>
             <span class="text-[10px] font-mono text-[#9BA6B5] uppercase">Unidad 1.7</span>
           </div>
@@ -289,7 +291,7 @@
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
           <span>Ver algoritmos voraces paso a paso →</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </div>
       </a>
 
@@ -298,7 +300,7 @@
         <div>
           <div class="flex items-start justify-between mb-6">
             <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-              <i data-lucide="table" class="w-7 h-7"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-table w-7 h-7"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></svg>
             </div>
             <span class="text-[10px] font-mono text-[#9BA6B5] uppercase">Unidad 1.8</span>
           </div>
@@ -313,7 +315,7 @@
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
           <span>Aprender a llenar tablas DP →</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </div>
       </a>
 
@@ -322,7 +324,7 @@
         <div>
           <div class="flex items-start justify-between mb-6">
             <div class="w-14 h-14 rounded-2xl bg-[#D9B08C]/10 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-              <i data-lucide="cpu" class="w-7 h-7"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-cpu w-7 h-7"><path d="M12 20v2" /><path d="M12 2v2" /><path d="M17 20v2" /><path d="M17 2v2" /><path d="M2 12h2" /><path d="M2 17h2" /><path d="M2 7h2" /><path d="M20 12h2" /><path d="M20 17h2" /><path d="M20 7h2" /><path d="M7 20v2" /><path d="M7 2v2" /><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="8" y="8" width="8" height="8" rx="1" /></svg>
             </div>
             <span class="text-[10px] font-mono text-[#9BA6B5] uppercase">Unidad 1.9</span>
           </div>
@@ -337,7 +339,7 @@
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#D9B08C] font-bold group-hover:translate-x-1 transition-transform">
           <span>Entender P vs NP y reducciones →</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </div>
       </a>
 
@@ -345,7 +347,7 @@
       <a href="quiz.html" class="md:col-span-12 eos-card p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group border-[#D9B08C]/35">
         <div class="flex items-start gap-5">
           <div class="w-14 h-14 shrink-0 rounded-2xl bg-[#D9B08C] text-[#11161D] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform">
-            <i data-lucide="help-circle" class="w-7 h-7"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-help-circle w-7 h-7"><circle cx="12" cy="12" r="10" /><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></svg>
           </div>
           <div>
             <span class="text-[10px] font-mono uppercase tracking-widest text-[#D9B08C] font-bold">Entrenamiento Final • 20 Preguntas</span>
@@ -358,7 +360,7 @@
           </div>
         </div>
         <div class="shrink-0 px-5 py-3 rounded-full btn-eos text-xs font-bold flex items-center gap-2 whitespace-nowrap">
-          Iniciar Simulador <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          Iniciar Simulador <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </div>
       </a>
 
@@ -369,7 +371,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-[#D9B08C]/12 border border-[#D9B08C]/25 text-[#D9B08C] flex items-center justify-center">
-            <i data-lucide="list-checks" class="w-6 h-6"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-list-checks w-6 h-6"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>
           </div>
           <div>
             <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#D9B08C] font-bold">Repaso de última noche</span>

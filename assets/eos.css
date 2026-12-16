@@ -30,10 +30,7 @@ body {
 }
 
 /* Entrada de página */
-body.eos-ready main,
-body.eos-ready > section {
-  animation: eos-page-in 0.7s var(--ease-out) both;
-}
+/* (sin animación de entrada: el contenido se pinta de inmediato, mejor LCP) */
 body.eos-leaving main,
 body.eos-leaving > section {
   opacity: 0;

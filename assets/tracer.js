@@ -494,13 +494,20 @@
   }
 
   /* ------------------------------------------------------------ montaje en la página */
+  // ejecuta fn cuando el elemento se acerca a la pantalla (no bloquea la carga)
+  function whenNear(el, fn) {
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '600px 0px' });
+    io.observe(el);
+  }
+
   function mountSolutions() {
     document.querySelectorAll('[data-trace]').forEach(el => {
       const cfg = JSON.parse(el.getAttribute('data-trace'));
       const btn = el.querySelector('.tr-toggle'), out = el.querySelector('.tr-out');
       let done = false;
       const render = () => { if (!done) { try { out.innerHTML = run(cfg).html; } catch (e) { out.textContent = 'Error: ' + e.message; } done = true; } };
-      if (!btn) { render(); return; }
+      if (!btn) { whenNear(el, render); return; }
       btn.addEventListener('click', () => {
         render();
         const open = out.hasAttribute('hidden');
@@ -560,7 +567,7 @@
     };
     sel.addEventListener('change', build);
     root.querySelector('.vf-go').addEventListener('click', go);
-    build();
+    whenNear(root, build);
   }
 
   window.TRACER = { run, parseList };
