@@ -21,13 +21,16 @@
 html, body { overflow-x: clip !important; }
 
 /* ---------- Fondo con profundidad sutil ---------- */
-body {
-  background-image:
+body { -webkit-font-smoothing: antialiased; }
+/* el degradado va en una capa fija propia: no obliga a repintar toda la página al hacer scroll */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
     radial-gradient(1200px 600px at 85% -10%, rgba(217, 176, 140, 0.07), transparent 60%),
     radial-gradient(900px 500px at -10% 30%, rgba(140, 184, 232, 0.05), transparent 60%);
-  background-attachment: fixed;
-  -webkit-font-smoothing: antialiased;
 }
+/* rendimiento: las tarjetas ya son casi opacas, el blur de fondo no se notaba y costaba mucho */
+.ocean-card { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background-color: rgba(24, 32, 43, 0.94) !important; }
 
 /* Entrada de página */
 /* (sin animación de entrada: el contenido se pinta de inmediato, mejor LCP) */
