@@ -91,16 +91,19 @@
     top.innerHTML = icon('arrow-up');
     top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
     document.body.appendChild(top);
-    let ticking = false;
+    // la altura del documento se lee con ResizeObserver (después del layout), nunca forzando un reflow
+    let docH = 0, ticking = false;
     const update = () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      const p = h > 0 ? Math.min(1, scrollY / h) : 0;
+      const h = docH - innerHeight;
+      const y = scrollY;
+      const p = h > 0 ? Math.min(1, y / h) : 0;
       bar.style.transform = 'scaleX(' + p + ')';
-      top.classList.toggle('show', scrollY > 600);
+      top.classList.toggle('show', y > 600);
       ticking = false;
     };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    requestAnimationFrame(update);
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    if ('ResizeObserver' in window) new ResizeObserver(es => { docH = es[0].contentRect.height; queue(); }).observe(document.documentElement);
+    addEventListener('scroll', queue, { passive: true });
   }
 
   /* ---------------- Revelado al hacer scroll ---------------- */
@@ -111,23 +114,25 @@
     });
     const targets = document.querySelectorAll('.eos-card, .ocean-card, .eos-mini, .eos-pager a, [data-reveal]');
     if (reduceMotion || !('IntersectionObserver' in window)) return;
+    // sin getBoundingClientRect: el primer aviso del IntersectionObserver trae la posición ya calculada
+    const seen = new WeakSet();
     const io = new IntersectionObserver(entries => {
+      const vh = innerHeight;
       entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('eos-in'); io.unobserve(e.target); }
+        const el = e.target;
+        if (!seen.has(el)) {                       // primera vez: decidir si se anima
+          seen.add(el);
+          const r = e.boundingClientRect;
+          if (e.isIntersecting || r.top < vh * 0.96 || r.height > vh * 1.5) { io.unobserve(el); return; }
+          const sibs = el.parentElement ? el.parentElement.children : [];
+          el.style.setProperty('--eos-delay', Math.min(Math.max(0, Array.prototype.indexOf.call(sibs, el)), 6) * 70 + 'ms');
+          el.classList.add('eos-reveal');
+          return;
+        }
+        if (e.isIntersecting) { el.classList.add('eos-in'); io.unobserve(el); }
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
-    const vh = innerHeight;
-    const rects = Array.from(targets, el => el.getBoundingClientRect());   // solo lecturas
-    targets.forEach((el, k) => {                                          // solo escrituras
-      const r = rects[k];
-      if (r.top < vh * 0.96) return; // ya visible: no lo escondas
-      if (r.height > vh * 1.5) return; // bloques muy altos: sin animación
-      const sibs = el.parentElement ? el.parentElement.children : [];
-      const i = Math.max(0, Array.prototype.indexOf.call(sibs, el));
-      el.style.setProperty('--eos-delay', Math.min(i, 6) * 70 + 'ms');
-      el.classList.add('eos-reveal');
-      io.observe(el);
-    });
+    targets.forEach(el => io.observe(el));
   }
 
   /* ---------------- Brillo que sigue al cursor ---------------- */

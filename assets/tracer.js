@@ -494,20 +494,13 @@
   }
 
   /* ------------------------------------------------------------ montaje en la página */
-  // ejecuta fn cuando el elemento se acerca a la pantalla (no bloquea la carga)
-  function whenNear(el, fn) {
-    if (!('IntersectionObserver' in window)) { fn(); return; }
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '600px 0px' });
-    io.observe(el);
-  }
-
   function mountSolutions() {
     document.querySelectorAll('[data-trace]').forEach(el => {
       const cfg = JSON.parse(el.getAttribute('data-trace'));
       const btn = el.querySelector('.tr-toggle'), out = el.querySelector('.tr-out');
       let done = false;
       const render = () => { if (!done) { try { out.innerHTML = run(cfg).html; } catch (e) { out.textContent = 'Error: ' + e.message; } done = true; } };
-      if (!btn) { whenNear(el, render); return; }
+      if (!btn) { if (!out.innerHTML.trim()) render(); return; }   // las demos vienen prerenderizadas
       btn.addEventListener('click', () => {
         render();
         const open = out.hasAttribute('hidden');
@@ -548,29 +541,35 @@
   };
   const OPT_LABEL = { min: 'mínimo', max: 'máximo', digit: 'primer decimal (10 casilleros)', n: '⌊n·x⌋ (n casilleros)', last: 'último', first: 'primero → final', median: 'mediana de tres', selection: 'selection sort', insertion: 'insertion sort' };
 
+  function fieldsHTML(algo) {
+    return FORMS[algo].fields.map(([k, l, d, opts]) => '<label class="vf-field"><span>' + l + '</span>' + (opts ? '<select data-k="' + k + '">' + opts.map(o => '<option value="' + o + '"' + (o === d ? ' selected' : '') + '>' + OPT_LABEL[o] + '</option>').join('') + '</select>' : '<input data-k="' + k + '" value="' + esc(d) + '">') + '</label>').join('');
+  }
+  // HTML inicial del verificador (se genera al construir la página: así no hay saltos al cargar)
+  function verifierInitial() {
+    const algo = Object.keys(FORMS)[0], cfg = { algo };
+    FORMS[algo].fields.forEach(([k, , d]) => { cfg[k] = d; });
+    return { options: Object.keys(FORMS).map(k => '<option value="' + k + '">' + FORMS[k].label + '</option>').join(''), fields: fieldsHTML(algo), out: run(cfg).html };
+  }
+
   function mountVerifier() {
     const root = document.getElementById('verificador');
     if (!root) return;
     const sel = root.querySelector('.vf-algo'), fields = root.querySelector('.vf-fields'), out = root.querySelector('.vf-out');
-    sel.innerHTML = Object.keys(FORMS).map(k => '<option value="' + k + '">' + FORMS[k].label + '</option>').join('');
-    const build = () => {
-      const F = FORMS[sel.value];
-      fields.innerHTML = F.fields.map(([k, l, d, opts]) => '<label class="vf-field"><span>' + l + '</span>' + (opts ? '<select data-k="' + k + '">' + opts.map(o => '<option value="' + o + '"' + (o === d ? ' selected' : '') + '>' + OPT_LABEL[o] + '</option>').join('') + '</select>' : '<input data-k="' + k + '" value="' + esc(d) + '">') + '</label>').join('');
-      fields.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
-      go();
-    };
+    const wire = () => fields.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+    const build = () => { fields.innerHTML = fieldsHTML(sel.value); wire(); go(); };
     const go = () => {
       const cfg = { algo: sel.value };
       fields.querySelectorAll('[data-k]').forEach(i => { cfg[i.dataset.k] = i.value; });
       try { out.innerHTML = run(cfg).html; out.classList.remove('tr-fade'); void out.offsetWidth; out.classList.add('tr-fade'); }
       catch (e) { out.innerHTML = '<p class="tr-note">Revisa la entrada: ' + esc(e.message) + '</p>'; }
     };
+    if (!sel.options.length) sel.innerHTML = verifierInitial().options;
     sel.addEventListener('change', build);
     root.querySelector('.vf-go').addEventListener('click', go);
-    whenNear(root, build);
+    if (fields.children.length) wire(); else build();   // ya viene prerenderizado
   }
 
-  window.TRACER = { run, parseList };
+  window.TRACER = { run, parseList, verifierInitial };
   const init = () => { mountSolutions(); mountVerifier(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
